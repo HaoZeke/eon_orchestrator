@@ -90,7 +90,7 @@ html_sidebars = {
     ],
 }
 
-html_baseurl = "neb-orchestrator.rgoswami.me"
+html_baseurl = "https://neb-orchestrator.rgoswami.me/"
 
 # -- Sphinx Sitemap Configuration -------------------------------------------
 sitemap_url_scheme = "{link}"

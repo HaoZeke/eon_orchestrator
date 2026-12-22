@@ -383,6 +383,35 @@ use rule * from neb_orchestrator as neb_*
 
 
 @needs_eonclient
+def test_lj_example_finds_the_saddle_point(project):
+    run = run_snakemake(
+        project,
+        "results/neb/lj7_cluster/results.dat",
+        "--configfile", "examples/lj7_cluster/config.yaml",
+    )
+    assert run.returncode == 0, run.stdout
+    _, energies = band(project / "results" / "neb" / "lj7_cluster")
+
+    # Stationary points of LJ7 from an eigenvector-following search on the bare
+    # potential, and the smallest curvature at each of them.
+    reactant, product, saddle = -16.505384, -15.935043, -15.444734
+    k_reactant, k_product, k_saddle = 34.6, 30.6, 10.0
+    # Every run stops below this norm of the force F. The energy of a structure
+    # is then within F^2 / 2k of the stationary point, to second order.
+    force = 0.0514221
+
+    def bound(k, k_other):
+        return force**2 / 2 * (1 / k + 1 / k_other)
+
+    assert max(energies) == pytest.approx(
+        saddle - reactant, abs=bound(k_saddle, k_reactant)
+    )
+    assert energies[-1] == pytest.approx(
+        product - reactant, abs=bound(k_product, k_reactant)
+    )
+
+
+@needs_eonclient
 @pytest.mark.skipif(shutil.which("xtb") is None, reason="needs the xtb program")
 def test_xtb_energies_are_those_of_the_xtb_program(project):
     run = snakemake(project, {"type": "xtb"}, "results/neb/hcn_isom/results.dat")

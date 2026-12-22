@@ -1,0 +1,14 @@
+# LJ7 cluster rearrangement: pentagonal bipyramid -> capped octahedron
+# Lennard-Jones potential in reduced units, no model to download
+
+systems:
+  lj7_cluster:
+    reactant: examples/lj7_cluster/reactant.xyz
+    product: examples/lj7_cluster/product.xyz
+    use_ira: false  # The endpoints share their atom order
+
+model:
+  type: lj
+
+plotting:
+  title: "LJ7: pentagonal bipyramid to capped octahedron"

@@ -73,8 +73,6 @@ The TS should show:
 * Running the Example
 
 #+begin_src bash
-cd /home/rgoswami/Git/Github/epfl/pixi_envs/repro/eon_orchestrator
-
 # Dry-run first
 pixi run -e eon validate
 

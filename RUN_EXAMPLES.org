@@ -16,7 +16,6 @@ pixi install --feature eon
 ** Validate Workflow (Dry-Run)
 
 #+begin_src bash
-cd /home/rgoswami/Git/Github/epfl/pixi_envs/repro/eon_orchestrator
 pixi run validate
 #+end_src
 

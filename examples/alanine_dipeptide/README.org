@@ -65,8 +65,6 @@ The transition traces a path on the Ramachandran plot:
 * Running the Example
 
 #+begin_src bash
-cd /home/rgoswami/Git/Github/epfl/pixi_envs/repro/eon_orchestrator
-
 # Dry-run first
 pixi run -e eon validate
 

@@ -35,6 +35,7 @@ and this project adheres to [[https://semver.org/spec/v2.0.0.html][Semantic Vers
 - =model.name= is only read by =upet=. The PET-MAD types follow from =type= and
   =version=, and a =name= that contradicts them is an error.
 - A changed potential reruns the minimizations and the NEB
+- eOn 2.15 replaces 2.12, whose =lj= energies depend on uninitialized memory
 
 ** Deprecated
 - None yet

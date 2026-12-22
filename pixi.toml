@@ -47,7 +47,11 @@ scipy = ">=1.14"
 snakemake = ">=9.0"
 
 [feature.eon.dependencies]
-eon = ">=2.12.0,<3"
+# 2.12 subtracts a shift from the energies of `lj` that it never sets, so they
+# depend on what is in memory. 2.16 needs MKL 2026, whose eigenvalue solver
+# divides by zero for linear molecules with xTB. A 2.x client traps the division
+# and then repeats it forever.
+eon = ">=2.14.0,<2.16"
 
 [feature.eon.pypi-dependencies]
 torch = ">=2.5"

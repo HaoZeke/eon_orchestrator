@@ -486,7 +486,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/brotli-python-1.2.0-py312hdb49522_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/bzip2-1.0.8-hda65f42_9.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/c-ares-1.34.6-hb03c661_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/capnproto-1.3.0-h791c776_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/capnproto-1.4.0-h791c776_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/cffi-2.0.0-py312h460c074_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/conda-26.1.1-py312h7900ff3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/cpp-expected-1.3.1-h171cf75_0.conda
@@ -496,7 +496,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/cuda-nvtx-12.9.79-hecca717_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/cudnn-9.10.2.21-hbcb9cd8_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/dftd4-3.7.0-hd37a5e2_4.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/eon-2.12.0-np2py312h38695f1_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/eon-2.15.0-np2py312h890fa24_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/fmt-12.1.0-hff5e90c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/frozendict-2.4.7-py312h4c3975b_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/icu-78.2-h33c6efd_0.conda
@@ -935,19 +935,23 @@ packages:
   purls: []
   size: 989514
   timestamp: 1766415934926
-- conda: https://conda.anaconda.org/conda-forge/linux-64/capnproto-1.3.0-h791c776_1.conda
-  sha256: 14a4445a2af39123ae3841f15da7380bfeee1092ade0d9181bd29816c64d7ca5
-  md5: c6ffbe272726693f7b833e10aafcc129
+- conda: https://conda.anaconda.org/conda-forge/linux-64/capnproto-1.4.0-h791c776_0.conda
+  sha256: 3c70cb2b6133315bc3dfc155a3b744114ff3aed4ba3b6d16675cb29c2e464ad8
+  md5: e312f4c761df8b434c1cdf3073b0838f
   depends:
-  - __glibc >=2.17,<3.0.a0
-  - libgcc >=14
   - libstdcxx >=14
+  - libgcc >=14
+  - __glibc >=2.17,<3.0.a0
   - libzlib >=1.3.1,<2.0a0
   - openssl >=3.5.5,<4.0a0
   license: MIT
+  license_family: MIT
   purls: []
-  size: 4184704
-  timestamp: 1773416650601
+  run_exports:
+    weak:
+    - capnproto >=1.4.0,<1.4.1.0a0
+  size: 4186283
+  timestamp: 1773686734540
 - conda: https://conda.anaconda.org/conda-forge/linux-64/cffi-2.0.0-py312h460c074_1.conda
   sha256: 7dafe8173d5f94e46cf9cd597cc8ff476a8357fbbd4433a8b5697b2864845d9c
   md5: 648ee28dcd4e07a1940a17da62eccd40
@@ -1147,9 +1151,9 @@ packages:
   purls: []
   size: 72318177
   timestamp: 1772779924149
-- conda: https://conda.anaconda.org/conda-forge/linux-64/eon-2.12.0-np2py312h38695f1_0.conda
-  sha256: 5cc8bf1f469d6bd67963b76726531e10ddd5527918df1fcb15e4ec2db22d1239
-  md5: de077420967d8158779161b9374882d0
+- conda: https://conda.anaconda.org/conda-forge/linux-64/eon-2.15.0-np2py312h890fa24_0.conda
+  sha256: 8b0b0baec772274f5d698d676b793fd2c5aa8ac324c3d854ce648028858f6b6c
+  md5: 3121a92dcec74df3a781819392a03360
   depends:
   - python
   - pyyaml
@@ -1159,28 +1163,31 @@ packages:
   - capnproto
   - libmetatomic-torch >=0.1.7,<0.2
   - libmetatensor-torch
+  - libstdcxx >=14
+  - libgcc >=14
   - libgfortran5 >=14.3.0
   - libgfortran
-  - libgcc >=14
   - __glibc >=2.17,<3.0.a0
-  - libstdcxx >=14
-  - liblapacke >=3.9.0,<4.0a0
-  - libmetatensor-torch >=0.8.3,<0.9.0a0
-  - liblapack >=3.9.0,<4.0a0
-  - capnproto >=1.3.0,<1.3.1.0a0
-  - xtb >=6.7.1,<6.8.0a0
-  - libblas >=3.9.0,<4.0a0
-  - numpy >=1.23,<3
-  - libtorch >=2.9.1,<2.10.0a0
   - libmetatomic-torch >=0.1.7,<0.2.0a0
+  - libtorch >=2.9.1,<2.10.0a0
+  - capnproto >=1.4.0,<1.4.1.0a0
+  - libmetatensor >=0.1.20,<0.2.0a0
+  - libmetatensor-torch >=0.8.3,<0.9.0a0
   - python_abi 3.12.* *_cp312
+  - libblas >=3.9.0,<4.0a0
+  - xtb >=6.7.1,<6.8.0a0
+  - liblapacke >=3.9.0,<4.0a0
+  - numpy >=1.25,<3
+  - liblapack >=3.9.0,<4.0a0
   - libcblas >=3.9.0,<4.0a0
-  - libmetatensor >=0.1.19,<0.2.0a0
+  constrains:
+  - __glibc >=2.17
   license: BSD-3-Clause
   license_family: BSD
   purls: []
-  size: 1578301
-  timestamp: 1772975950585
+  run_exports: {}
+  size: 15755528
+  timestamp: 1782375855627
 - conda: https://conda.anaconda.org/conda-forge/linux-64/epoxy-1.5.10-hb03c661_2.conda
   sha256: a5b51e491fec22bcc1765f5b2c8fff8a97428e9a5a7ee6730095fb9d091b0747
   md5: 057083b06ccf1c2778344b6dabace38b

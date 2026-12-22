@@ -10,6 +10,7 @@ from pathlib import Path
 
 import pytest
 import yaml
+from ase.calculators.lj import LennardJones
 from ase.io import read, write
 from eon_schema.config import read_ini
 from snakemake.exceptions import WorkflowError
@@ -216,7 +217,7 @@ def planned_rules(run):
 
 
 def band(directory):
-    """Images of a finished NEB, and their energies relative to the first."""
+    """Images of a finished NEB, their energies relative to the first, and its energy."""
     values = {}
     for line in (directory / "results.dat").read_text().splitlines():
         fields = line.split()
@@ -224,7 +225,7 @@ def band(directory):
             values[fields[1]] = fields[0]
     images = read(directory / "neb.con", index=":", format="eon")
     energies = [float(values[f"image{i}_energy"]) for i in range(len(images))]
-    return images, energies
+    return images, energies, float(values["energy_reference"])
 
 
 @pytest.mark.parametrize("case", SELECTIONS)
@@ -390,7 +391,16 @@ def test_lj_example_finds_the_saddle_point(project):
         "--configfile", "examples/lj7_cluster/config.yaml",
     )
     assert run.returncode == 0, run.stdout
-    _, energies = band(project / "results" / "neb" / "lj7_cluster")
+    images, energies, reference = band(project / "results" / "neb" / "lj7_cluster")
+
+    # ASE's potential is the same: both shift every pair to zero at the cutoff
+    # of 15, 7.4e-6 for the 21 pairs. results.dat has six decimals, so each of
+    # the two terms is off by up to 5e-7.
+    calculator = LennardJones(epsilon=1.0, sigma=1.0, rc=15.0)
+    for image, energy in zip(images, energies):
+        assert reference + energy == pytest.approx(
+            calculator.get_potential_energy(image), abs=1e-6
+        )
 
     # Stationary points of LJ7 from an eigenvector-following search on the bare
     # potential, and the smallest curvature at each of them.
@@ -416,7 +426,7 @@ def test_lj_example_finds_the_saddle_point(project):
 def test_xtb_energies_are_those_of_the_xtb_program(project):
     run = snakemake(project, {"type": "xtb"}, "results/neb/hcn_isom/results.dat")
     assert run.returncode == 0, run.stdout
-    images, energies = band(project / "results" / "neb" / "hcn_isom")
+    images, energies, _ = band(project / "results" / "neb" / "hcn_isom")
 
     def hartree(atoms):
         write(project / "image.xyz", atoms, format="xyz")

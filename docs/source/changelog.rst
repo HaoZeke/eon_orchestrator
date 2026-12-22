@@ -60,6 +60,8 @@ and this project adheres to `Semantic Versioning <https://semver.org/spec/v2.0.0
 
 - A changed potential reruns the minimizations and the NEB
 
+- eOn 2.15 replaces 2.12, whose ``lj`` energies depend on uninitialized memory
+
 2.3 Deprecated
 ~~~~~~~~~~~~~~
 

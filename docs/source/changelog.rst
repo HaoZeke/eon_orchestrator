@@ -62,6 +62,9 @@ and this project adheres to `Semantic Versioning <https://semver.org/spec/v2.0.0
 
 - eOn 2.15 replaces 2.12, whose ``lj`` energies depend on uninitialized memory
 
+- metatrain stays below 2026.3, because eOn 2.15 aborts on the models of later
+  releases
+
 2.3 Deprecated
 ~~~~~~~~~~~~~~
 

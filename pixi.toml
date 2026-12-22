@@ -57,7 +57,8 @@ eon = ">=2.14.0,<2.16"
 torch = ">=2.5"
 metatomic-torch = ">=0.1.7"
 metatensor-torch = ">=0.8"
-metatrain = ">=2026.2.1"
+# eOn 2.15 aborts on the models that metatrain 2026.3.1 and later export.
+metatrain = ">=2026.2.1,<2026.3"
 vesin = ">=0.4"
 vesin-torch = ">=0.4"
 

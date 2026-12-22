@@ -76,7 +76,7 @@ python -m chemparseplot.scripts.plt_neb \
 * Expected Outputs
 
 ** HCN Isomerization
-- Barrier: ~1.8 eV (PET-MAD-XS v1.5.0)
+- Barrier: 2.46 eV (PET-MAD-XS v1.5.0)
 - Linear → Linear isomerization
 - Simple 2D landscape (3 atoms)
 

@@ -72,41 +72,109 @@ Dictionary of chemical systems to process.
 3.1 ``model``
 ~~~~~~~~~~~~~
 
-Machine learning potential settings.
+The potential for every rule that evaluates energies and forces: the endpoint
+minimizations and the NEB.
 
 3.1.1 Parameters
 ^^^^^^^^^^^^^^^^
 
 .. table::
 
-    +-------------+--------+----------+--------------------+--------------------------------------+
-    | Parameter   | Type   | Required | Default            | Description                          |
-    +=============+========+==========+====================+======================================+
-    | ``name``    | string | Yes      | ``pet-mad-v1.1.0`` | Model filename                       |
-    +-------------+--------+----------+--------------------+--------------------------------------+
-    | ``version`` | string | Yes      | ``v1.1.0``         | HuggingFace version tag              |
-    +-------------+--------+----------+--------------------+--------------------------------------+
-    | ``type``    | string | No       | ``pet-mad``        | Model type (``pet-mad`` or ``upet``) |
-    +-------------+--------+----------+--------------------+--------------------------------------+
+    +-------------+---------+-----------------------------------------------------------+----------------+-------------------------------------------- [... omitted end of long line]
+    | Parameter   | Type    | Read by                                                   | Default        | Description                                 [... omitted end of long line]
+    +=============+=========+===========================================================+================+============================================ [... omitted end of long line]
+    | ``type``    | string  | all                                                       | ``pet-mad-xs`` | Potential, see the next table               [... omitted end of long line]
+    +-------------+---------+-----------------------------------------------------------+----------------+-------------------------------------------- [... omitted end of long line]
+    | ``version`` | string  | ``pet-mad``, ``pet-mad-xs``, ``pet-mad-s``, ``pet-mad-m`` | ``v1.5.0``     | Release of the model                        [... omitted end of long line]
+    +-------------+---------+-----------------------------------------------------------+----------------+-------------------------------------------- [... omitted end of long line]
+    | ``name``    | string  | ``upet``                                                  | -              | Checkpoint in ``models/`` of the repository [... omitted end of long line]
+    +-------------+---------+-----------------------------------------------------------+----------------+-------------------------------------------- [... omitted end of long line]
+    | ``path``    | string  | ``metatomic``                                             | -              | Exported model (``.pt``)                    [... omitted end of long line]
+    +-------------+---------+-----------------------------------------------------------+----------------+-------------------------------------------- [... omitted end of long line]
+    | ``options`` | mapping | all but ``lj``                                            | -              | Settings of the potential, see below        [... omitted end of long line]
+    +-------------+---------+-----------------------------------------------------------+----------------+-------------------------------------------- [... omitted end of long line]
 
-3.1.2 Available Models
-^^^^^^^^^^^^^^^^^^^^^^
+3.1.2 Types
+^^^^^^^^^^^
 
-- ``pet-mad-v1.1.0``: PET-MAD v1.1.0 (recommended)
+.. table::
 
-- ``pet-mad-v1.0.0``: PET-MAD v1.0.0 (legacy)
+    +----------------------------------------------+--------------------------------------------------------------------------------------+----------- [... omitted end of long line]
+    | ``type``                                     | Potential                                                                            | eOn potent [... omitted end of long line]
+    +==============================================+======================================================================================+=========== [... omitted end of long line]
+    | ``pet-mad``                                  | PET-MAD release from `lab-cosmo/pet-mad <https://huggingface.co/lab-cosmo/pet-mad>`_ | ``metatomi [... omitted end of long line]
+    +----------------------------------------------+--------------------------------------------------------------------------------------+----------- [... omitted end of long line]
+    | ``pet-mad-xs``, ``pet-mad-s``, ``pet-mad-m`` | PET-MAD by size from `lab-cosmo/upet <https://huggingface.co/lab-cosmo/upet>`_       | ``metatomi [... omitted end of long line]
+    +----------------------------------------------+--------------------------------------------------------------------------------------+----------- [... omitted end of long line]
+    | ``upet``                                     | Any checkpoint of `lab-cosmo/upet <https://huggingface.co/lab-cosmo/upet>`_          | ``metatomi [... omitted end of long line]
+    +----------------------------------------------+--------------------------------------------------------------------------------------+----------- [... omitted end of long line]
+    | ``metatomic``                                | Your own exported metatomic model                                                    | ``metatomi [... omitted end of long line]
+    +----------------------------------------------+--------------------------------------------------------------------------------------+----------- [... omitted end of long line]
+    | ``xtb``                                      | GFN-xTB                                                                              | ``xtb``    [... omitted end of long line]
+    +----------------------------------------------+--------------------------------------------------------------------------------------+----------- [... omitted end of long line]
+    | ``lj``                                       | Lennard-Jones in reduced units (epsilon = sigma = 1)                                 | ``lj``     [... omitted end of long line]
+    +----------------------------------------------+--------------------------------------------------------------------------------------+----------- [... omitted end of long line]
 
-- ``upet``: Universal PET (experimental)
+The workflow downloads and exports the first three. The other types download
+nothing.
 
-3.1.3 Example
+An unknown type, an unknown option, a value outside its range or a missing
+``version``, ``name`` or ``path`` stops the workflow before any job starts. A key that
+the selected type does not read has no effect, so a configuration that only
+changes ``type`` works.
+
+3.1.3 Options
 ^^^^^^^^^^^^^
+
+``options`` takes the keys of the potential's section in eOn's ``config.ini``, as
+defined by eon-schema:
+
+``xtb``
+    ``[XTBPot]``: ``paramset`` (``GFNFF``, ``GFN0xTB``, ``GFN1xTB`` or ``GFN2xTB``),
+    ``accuracy``, ``electronic_temperature``, ``max_iterations``, ``uhf``, ``charge``.
+
+metatomic types
+    ``[Metatomic]``: for example ``variant_base``,
+    ``check_consistency`` or ``non_conservative``. ``compute.device`` sets the device and
+    the workflow sets ``model_path``.
+
+The workflow uses GFN2-xTB (`Bannwarth et al. 2019 <https://doi.org/10.1021/acs.jctc.8b01176>`_) unless ``paramset`` says
+otherwise. eOn's own default, GFN-FF (`Spicher and Grimme 2020 <https://doi.org/10.1002/anie.202004239>`_), takes the bonds
+from the first structure, so it cannot describe a reaction that forms one.
+
+With eOn 2.12.0 the self-consistent charges of GFN1-xTB do not converge on the
+paths of the HCN and vinyl alcohol examples, and the NEB stops with an error.
+GFN2-xTB converges on both.
+
+3.1.4 Examples
+^^^^^^^^^^^^^^
+
+A PET-MAD release:
 
 .. code:: yaml
 
     model:
-      name: pet-mad-v1.1.0
-      version: v1.1.0
-      type: pet-mad
+      type: pet-mad-s
+      version: v1.5.0
+
+GFN2-xTB for an anion:
+
+.. code:: yaml
+
+    model:
+      type: xtb
+      options:
+        charge: -1
+
+Your own model, evaluated with its PBEsol variant:
+
+.. code:: yaml
+
+    model:
+      type: metatomic
+      path: /data/model.pt
+      options:
+        variant_base: pbesol
 
 4 Compute Settings
 ------------------
@@ -114,18 +182,18 @@ Machine learning potential settings.
 4.1 ``compute``
 ~~~~~~~~~~~~~~~
 
-Hardware and device configuration.
+Device of the metatomic potentials. ``xtb`` and ``lj`` run on the CPU.
 
 4.1.1 Parameters
 ^^^^^^^^^^^^^^^^
 
 .. table::
 
-    +------------+--------+----------+----------+----------------------------+
-    | Parameter  | Type   | Required | Default  | Options                    |
-    +============+========+==========+==========+============================+
-    | ``device`` | string | No       | ``cuda`` | ``cuda``, ``cpu``, ``mps`` |
-    +------------+--------+----------+----------+----------------------------+
+    +------------+--------+----------+---------+----------------------------+
+    | Parameter  | Type   | Required | Default | Options                    |
+    +============+========+==========+=========+============================+
+    | ``device`` | string | No       | ``cpu`` | ``cuda``, ``cpu``, ``mps`` |
+    +------------+--------+----------+---------+----------------------------+
 
 4.1.2 Device Selection
 ^^^^^^^^^^^^^^^^^^^^^^
@@ -511,9 +579,8 @@ Output directory structure.
         use_ira: true
 
     model:
-      name: pet-mad-v1.1.0
-      version: v1.1.0
-      type: pet-mad
+      type: pet-mad-xs
+      version: v1.5.0
 
     compute:
       device: cuda

@@ -87,7 +87,7 @@ pixi run -e eon diels-alder
 | Atoms | 3 | 6 | 16 |
 | Molecules | 1 | 2 (ion + neutral) | 2 (neutral) |
 | IRA value | Minor | Moderate | *Critical* |
-| Barrier | ~1.8 eV | ~1.1 eV | ~1.2 eV |
+| Barrier | 2.46 eV | ~1.1 eV | ~1.2 eV |
 | Complexity | Linear | Backside attack | Ring closure |
 
 The Diels-Alder reaction is the most realistic test of IRA alignment because:

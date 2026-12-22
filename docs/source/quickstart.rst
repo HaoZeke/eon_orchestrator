@@ -52,17 +52,19 @@ Expected: Shows DAG with ~10 jobs
 
 .. table::
 
-    +-----------------------------------+-------------+-------+--------+
-    | Command                           | System      | Atoms | Time   |
-    +===================================+=============+=======+========+
-    | ``pixi run -e eon hcn``           | HCN → HNC   |     3 | 2 min  |
-    +-----------------------------------+-------------+-------+--------+
-    | ``pixi run -e eon sn2``           | F⁻ + CH₃F   |     6 | 3 min  |
-    +-----------------------------------+-------------+-------+--------+
-    | ``pixi run -e eon vinyl-alcohol`` | Enol → Keto |     8 | 5 min  |
-    +-----------------------------------+-------------+-------+--------+
-    | ``pixi run -e eon diels-alder``   | Diels-Alder |    16 | 10 min |
-    +-----------------------------------+-------------+-------+--------+
+    +-----------------------------------+-----------------------+-------+--------+
+    | Command                           | System                | Atoms | Time   |
+    +===================================+=======================+=======+========+
+    | ``pixi run -e eon hcn``           | HCN → HNC             |     3 | 2 min  |
+    +-----------------------------------+-----------------------+-------+--------+
+    | ``pixi run -e eon sn2``           | F⁻ + CH₃F             |     6 | 3 min  |
+    +-----------------------------------+-----------------------+-------+--------+
+    | ``pixi run -e eon vinyl-alcohol`` | Enol → Keto           |     8 | 5 min  |
+    +-----------------------------------+-----------------------+-------+--------+
+    | ``pixi run -e eon diels-alder``   | Diels-Alder           |    16 | 10 min |
+    +-----------------------------------+-----------------------+-------+--------+
+    | ``pixi run -e eon lj7``           | LJ7 cluster, no model |     7 | 1 min  |
+    +-----------------------------------+-----------------------+-------+--------+
 
 6 Your Own System
 -----------------
@@ -83,15 +85,25 @@ Expected: Shows DAG with ~10 jobs
         product: /path/to/product.con
         use_ira: true
 
+1. Choose the potential, if PET-MAD-XS does not fit:
+
+.. code:: yaml
+
+    model:
+      type: xtb  # or pet-mad-s, upet, metatomic, lj
+
 1. Run:
 
-#+begin\ :sub:`src`\ bash
-snakemake --configfile my\ :sub:`system.yaml`\ -c4#+end\ :sub:`src`\
+.. code:: bash
+
+    snakemake --configfile my_system.yaml -c4
 
 7 Next Steps
 ------------
 
 - `HCN Tutorial <tutorials/hcn.rst>`_ - Detailed walkthrough
+
+- `Configuration Reference <reference/configuration.rst>`_ - All potentials and their options
 
 - `Parameter Guide <parameter_guide.rst>`_ - Choosing NEB parameters
 

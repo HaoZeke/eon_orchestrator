@@ -24,8 +24,16 @@ then work through increasing complexity.
 - [[file:hcn.org][HCN → HNC Isomerization]]
   - 3 atoms, linear H-transfer
   - Validates installation
-  - Expected barrier: ~1.8 eV
+  - Expected barrier: 2.46 eV
   - Run: =pixi run -e eon hcn=
+
+** Without a Model
+
+- [[https://github.com/HaoZeke/eon_orchestrator/tree/main/examples/lj7_cluster][LJ7 Cluster Rearrangement]]
+  - 7 atoms, Lennard-Jones potential
+  - Downloads nothing, runs in seconds
+  - Expected barrier: 1.0607 epsilon
+  - Run: =pixi run -e eon lj7=
 
 ** Intermediate (6-10 atoms)
 

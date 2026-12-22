@@ -11,7 +11,8 @@
 * Overview
 
 {{workflow}} is a modular Snakemake workflow for automated Nudged Elastic Band (NEB)
-calculations using eOn with machine learning potentials (PET-MAD/uPET).
+calculations using eOn with machine learning potentials (PET-MAD/uPET), GFN-xTB
+or Lennard-Jones.
 
 The workflow orchestrates the complete NEB pipeline:
 1. Automatic ML potential retrieval from HuggingFace
@@ -23,7 +24,8 @@ The workflow orchestrates the complete NEB pipeline:
 
 - *Modular Design*: Each workflow stage is a separate, reusable rule module
 - *Automated Dependencies*: pixi environments for reproducibility
-- *ML-Powered*: Uses PET-MAD/uPET machine learning potentials
+- *Selectable Potential*: PET-MAD/uPET, your own metatomic model, GFN-xTB or
+  Lennard-Jones, chosen by =model.type=
 - *Production-Ready*: Tested on molecular isomerization reactions
 - *Extensible*: Easy to add new systems or modify parameters
 
@@ -81,8 +83,8 @@ ls results/plots/*/
 Edit =config/config.yaml= to define:
 
 1. *Systems*: Reactant and product .con file paths
-2. *Model*: PET-MAD version (default: v1.5.0)
-3. *Compute*: Device (cuda/cpu)
+2. *Model*: Potential for the minimizations and the NEB (default: PET-MAD-XS v1.5.0)
+3. *Compute*: Device (cuda/cpu) of the machine learning potentials
 4. *NEB Parameters*: Images, convergence, springs
 
 Example minimal config:
@@ -95,12 +97,28 @@ systems:
     use_ira: true
 
 model:
-  name: pet-mad-xs-v1.5.0
+  type: pet-mad-xs
   version: v1.5.0
 
 compute:
   device: cuda
 #+end_src
+
+** Potentials
+
+=model.type= selects the potential for every rule that evaluates energies and
+forces:
+
+| =model.type=                                      | Potential                                      |
+|---------------------------------------------------+------------------------------------------------|
+| =pet-mad=, =pet-mad-xs=, =pet-mad-s=, =pet-mad-m= | PET-MAD release, by size and =model.version=   |
+| =upet=                                            | Any checkpoint of =lab-cosmo/upet=, by =model.name= |
+| =metatomic=                                       | Your own exported model, at =model.path=       |
+| =xtb=                                             | GFN-xTB (GFN2-xTB by default), no model file   |
+| =lj=                                              | Lennard-Jones, no model file                   |
+
+An unknown type, option or value stops the workflow before any job starts. See
+the [[file:docs/orgmode/reference/configuration.org][Configuration Reference]] for the options of each potential.
 
 ** Workflow Targets
 
@@ -131,7 +149,7 @@ snakemake --configfile examples/hcn_isom/config.yaml -n
 #+end_src
 
 This dry-run should show a DAG with ~10 jobs including:
-- =get_model=: Download PET-MAD model
+- =get_upet_model=: Download the PET-MAD model
 - =align_endpoints=: IRA alignment for reactant and product
 - =minimize_endpoints=: Minimize both endpoints
 - =run_neb=: NEB optimization
@@ -156,6 +174,7 @@ eon_orchestrator/
 ├── workflow/
 │   ├── Snakefile              # Main entry point
 │   ├── rules/
+│   │   ├── potential.smk      # Potential selection
 │   │   ├── get_model.smk      # ML potential retrieval
 │   │   ├── align_endpoints.smk # IRA alignment
 │   │   ├── minimize.smk       # Endpoint minimization
@@ -172,7 +191,7 @@ eon_orchestrator/
 
 * Examples
 
-Two examples are provided, demonstrating different use cases:
+Three of the examples demonstrate different use cases:
 
 ** HCN Isomerization (Quick Start)
 
@@ -180,7 +199,7 @@ The =examples/hcn_isom/= example is a simple 3-atom reaction that:
 - Runs in seconds on CPU or GPU
 - Validates basic workflow functionality
 - Shows standard IRA alignment for linear molecules
-- Expected barrier: ~1.8 eV with PET-MAD
+- Expected barrier: 2.46 eV with PET-MAD-XS v1.5.0
 
 Use this to:
 - Test your installation
@@ -198,6 +217,13 @@ The =examples/sn2_f_ch3f/= example shows a classic backside attack reaction:
 For reactions with large rotations, inversions, or complex rearrangements, IRA
 alignment is critical for obtaining correct initial paths. See the S_N2 example
 README for detailed discussion.
+
+** LJ7 Cluster
+
+The =examples/lj7_cluster/= example rearranges a cluster of seven Lennard-Jones
+atoms:
+- Needs no model download and runs in seconds on one CPU core
+- Barrier of 1.0607 epsilon, known from a direct saddle point search
 
 
 * Example Results

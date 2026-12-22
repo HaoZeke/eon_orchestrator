@@ -17,7 +17,7 @@ Linear hydrogen cyanide isomerizes to hydrogen isocyanide:
 
 HCN (reactant) → [TS] → HNC (product)
 
-Expected barrier: ~1.8 eV with PET-MAD-XS v1.5.0
+Expected barrier: 2.46 eV with PET-MAD-XS v1.5.0
 
 3 Running the Example
 ---------------------
@@ -48,7 +48,7 @@ Should show:
 
 - Barrier around image 9-10 (climbing image)
 
-- Energy ~0.07-0.09 eV above reactant
+- Energy 2.46 eV above the reactant at the climbing image, 0.57 eV at the product
 
 4.2 Plots
 ~~~~~~~~~

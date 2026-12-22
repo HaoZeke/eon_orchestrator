@@ -18,7 +18,8 @@ NEB Orchestrator
       :alt: License: MIT
 
 Modular Snakemake workflow for automated Nudged Elastic Band (NEB) calculations
-using eOn with machine learning potentials (PET-MAD/uPET).
+using eOn with machine learning potentials (PET-MAD/uPET), GFN-xTB or
+Lennard-Jones.
 
 Quick Start
 -----------
@@ -42,11 +43,12 @@ Features
 
 - pixi manages all dependencies for reproducibility
 
-- PET-MAD/uPET machine learning potentials from HuggingFace
+- One setting selects the potential: PET-MAD/uPET from HuggingFace, your own
+  metatomic model, GFN-xTB or Lennard-Jones
 
 - 1D energy profiles and 2D RMSD landscape visualization
 
-- Tested on five example systems (3 to 22 atoms)
+- Tested on six example systems (3 to 22 atoms)
 
 System Applicability
 --------------------

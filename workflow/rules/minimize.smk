@@ -1,6 +1,6 @@
 # -*- mode: snakemake; -*-
 """
-Endpoint minimization using eOn with metatomic potential.
+Endpoint minimization using eOn with the potential selected in config['model'].
 
 Minimizes reactant and product structures to local minima before NEB
 path generation. Uses LBFGS optimizer with force convergence criterion.
@@ -24,7 +24,7 @@ rule minimize_endpoints:
     Minimize reactant and product structures to local minima.
 
     This rule performs geometry optimization on both endpoints using:
-    - Metatomic potential with ML model
+    - Potential of config['model'] (see potential.smk)
     - LBFGS optimizer
     - Force convergence: 0.0514221 eV/Å (10^-3 Ha/Bohr)
     - Maximum 2000 iterations per endpoint
@@ -45,11 +45,11 @@ rule minimize_endpoints:
     """
     input:
         endpoint=config['paths']['endpoints'] + '/{system}/{endpoint}_pre_aligned.con',
-        model=f"{config['paths']['models']}/{config['model']['name']}.pt",
+        model=POTENTIAL["file"] or [],
     output:
         endpoint=config['paths']['endpoints'] + '/{system}/{endpoint}_minimized.con',
     params:
-        device=config['compute']['device'],
+        potential=POTENTIAL["sections"],
         max_iterations=config.get('neb', {}).get('minimization', {}).get('max_iterations', 2000),
         converged_force=config.get('neb', {}).get('minimization', {}).get('converged_force', 0.0514221),
         opt_method=config.get('neb', {}).get('minimization', {}).get('opt_method', 'lbfgs'),
@@ -62,13 +62,7 @@ rule minimize_endpoints:
                 "job": "minimization",
                 "random_seed": 706253457,  # Reproducible random seed
             },
-            "Potential": {
-                "potential": "metatomic",
-            },
-            "Metatomic": {
-                "model_path": str(Path(input.model).absolute()),
-                "device": params.device,
-            },
+            **potential_sections(params.potential, input.model),
             "Optimizer": {
                 "max_iterations": params.max_iterations,
                 "opt_method": params.opt_method,

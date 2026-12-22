@@ -21,12 +21,28 @@ systems: {}
 # =============================================================================
 # Model Configuration
 # =============================================================================
-# PET-MAD or uPET machine learning potential settings
+# model.type selects the potential for every rule that evaluates energies and
+# forces (endpoint minimization and NEB). Unknown values stop the workflow.
+#
+#   type        potential                                       also reads
+#   ----------  ----------------------------------------------  ----------
+#   pet-mad     PET-MAD release, huggingface lab-cosmo/pet-mad  version
+#   pet-mad-xs  PET-MAD by size, huggingface lab-cosmo/upet     version
+#   pet-mad-s   (same)                                          version
+#   pet-mad-m   (same)                                          version
+#   upet        any checkpoint of huggingface lab-cosmo/upet    name
+#   metatomic   your own exported metatomic model (.pt)         path
+#   xtb         GFN-xTB, GFN2-xTB unless options say otherwise
+#   lj          Lennard-Jones, reduced units (epsilon = sigma = 1)
 
 model:
-  name: pet-mad-xs-v1.5.0  # Model name (used in output filename)
-  version: v1.5.0           # HuggingFace version tag
-  type: pet-mad-xs          # Options: pet-mad-xs, upet
+  type: pet-mad-xs
+  version: v1.5.0             # Release of a PET-MAD model
+  # name: pet-omad-xs-v1.0.0  # Checkpoint, for type upet
+  # path: /path/to/model.pt   # Exported model, for type metatomic
+  # options:                  # Keys of the potential's section in config.ini:
+  #   paramset: GFN2xTB       # [XTBPot] for xtb, [Metatomic] for the others
+  #   charge: -1
 
 
 # =============================================================================
@@ -35,6 +51,7 @@ model:
 
 compute:
   device: cpu          # Options: cuda, cpu, mps (Apple Silicon)
+                       # Read by the metatomic potentials; xtb and lj use CPUs
 
 
 # =============================================================================

@@ -31,6 +31,9 @@ jobs:
       - name: Dry-run workflow
         run: pixi run validate
 
+      - name: Test potential selection
+        run: pixi run test
+
       - name: Validate example configs
         run: |
           pixi run -- python -c "

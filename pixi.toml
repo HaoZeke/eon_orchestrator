@@ -12,6 +12,7 @@ plot-diels = "python -m rgpycrumbs.cli eon plt-neb --con-file results/neb/diels_
 plot-vinyl = "python -m rgpycrumbs.cli eon plt-neb --con-file results/neb/vinyl_alcohol/neb.con --plot-type landscape --project-path --show-pts --landscape-path all --plot-structures crit_points --surface-type grad_imq --ira-kmax 14 --show-legend"
 clean = "rm -rf results/"
 lint = "yamllint config/config.yaml examples/*/config.yaml"
+test = "pytest tests"
 
 # Eon environment tasks (requires eonclient)
 [feature.eon.tasks]

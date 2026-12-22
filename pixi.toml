@@ -26,14 +26,16 @@ archive = "snakemake -c4 archive"
 python = ">=3.11,<3.13"
 pip = "*"
 conda = ">=26.1.1,<27"
+pytest = ">=8"
 yamllint = "*"
 
 [pypi-dependencies]
 jax = "*"
 jaxlib = "*"
-chemparseplot = ">=1.4.2"
+chemparseplot = ">=1.9.17"
+eon-schema = ">=0.2"
 h5py = "*"
-rgpycrumbs = ">=1.4.1"
+rgpycrumbs = { version = ">=1.10.4", extras = ["eon"] }
 polars = "*"
 adjustText = "*"
 ase = ">=3.24"

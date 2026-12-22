@@ -28,17 +28,18 @@ pixi run -e eon lj7
 
 * Expected Results
 
-| Quantity               | Workflow (eOn 2.12.0) | Direct saddle search |
+| Quantity               | Workflow (eOn 2.15.0) | Direct saddle search |
 |------------------------+-----------------------+----------------------|
-| Energy of the reactant |            -16.505384 |           -16.505384 |
-| Barrier                |              1.060654 |             1.060650 |
+| Energy of the reactant |            -16.505377 |           -16.505384 |
+| Barrier                |              1.060603 |             1.060650 |
 | Energy of the product  |              0.570341 |             0.570341 |
 
 The barrier and the energy of the product are relative to the reactant. The
 second column follows from an eigenvector-following search on the bare
 potential, which finds the four minima of LJ7 (-16.505384, -15.935043,
 -15.593211 and -15.533060) and the saddle point at -15.444734 between the two
-lowest.
+lowest. eOn shifts the potential to zero at its cutoff of 15, which raises every
+energy of the cluster by 7.4e-6 and leaves the differences as they are.
 
 The NEB stops when the force on the climbing image falls below
 =neb.optimization.converged_force=. Its energy is then within F^2/(2k) of the

@@ -142,9 +142,10 @@ The workflow uses GFN2-xTB (`Bannwarth et al. 2019 <https://doi.org/10.1021/acs.
 otherwise. eOn's own default, GFN-FF (`Spicher and Grimme 2020 <https://doi.org/10.1002/anie.202004239>`_), takes the bonds
 from the first structure, so it cannot describe a reaction that forms one.
 
-With eOn 2.12.0 the self-consistent charges of GFN1-xTB do not converge on the
-paths of the HCN and vinyl alcohol examples, and the NEB stops with an error.
-GFN2-xTB converges on both.
+The self-consistent charges of GFN1-xTB do not converge on the paths of the HCN
+and vinyl alcohol examples. The NEB then stops with an error, or runs into its
+iteration limit, which ``results.dat`` reports as ``BAD_MAX_ITERATIONS``. GFN2-xTB
+converges on both.
 
 3.1.4 Examples
 ^^^^^^^^^^^^^^

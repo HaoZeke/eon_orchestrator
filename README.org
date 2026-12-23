@@ -126,18 +126,22 @@ the [[file:docs/orgmode/reference/configuration.org][Configuration Reference]] f
 # Dry run (validate DAG)
 snakemake -n --configfile my_config.yaml
 
-# Run specific system
-snakemake prepare_endpoints --wildcards system=hcn_isom --configfile my_config.yaml
+# Aligned and minimized end points of the system hcn_isom
+snakemake -c4 --configfile my_config.yaml -- results/endpoints/hcn_isom/{reactant,product}.con
 
-# Run NEB only
-snakemake run_neb_for_system --wildcards system=hcn_isom --configfile my_config.yaml
+# Its NEB, after what that needs
+snakemake -c4 --configfile my_config.yaml -- results/neb/hcn_isom/results.dat
 
-# Generate plots only
-snakemake visualize_for_system --wildcards system=hcn_isom --configfile my_config.yaml
+# Its plots, after what they need
+snakemake -c4 --configfile my_config.yaml -- results/plots/hcn_isom/.neb_plots.done
 
-# Clean outputs
-snakemake clean --configfile my_config.yaml
+# Remove all results, only the models, or all but models and end points
+snakemake -c1 clean --configfile my_config.yaml
+snakemake -c1 clean_models --configfile my_config.yaml
+snakemake -c1 clean_neb --configfile my_config.yaml
 #+end_src
+
+The directories are those of =paths= in the configuration.
 
 * Quick Validation
 
@@ -258,8 +262,11 @@ not guarantee correct permutations along the entire path. For reactions with:
 Small permutation errors can lead to qualitatively different saddle points.
 Users should:
 
-1. *Visualize the initial IDPP path*: =ase gui results/idpp/*/path/*.xyz=
-2. *Check for collisions*: Run =snakemake check_path_collisions=
+1. *Visualize the initial IDPP path*: the target
+   =results/cache/SYSTEM/.validation_done= writes its images to
+   =results/cache/SYSTEM/validation/=
+2. *Check for collisions*: the target =results/cache/SYSTEM/collision_report.txt=
+   lists the pairs of atoms that are too close
 3. *Compare multiple IRA kmax values* (1.5, 2.0, 3.0) for ambiguous cases
 4. *Validate saddles* with dimer searches when uncertain
 

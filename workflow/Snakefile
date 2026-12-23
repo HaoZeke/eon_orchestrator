@@ -18,6 +18,10 @@ Usage
 Standalone:
     snakemake -c4 --configfile examples/hcn_isom/config.yaml
 
+One stage of one system, by the file it ends with:
+    snakemake -c4 --configfile examples/hcn_isom/config.yaml -- \
+        results/neb/hcn_isom/results.dat
+
 As a module in your workflow:
     # In your Snakefile:
     module neb_orchestrator:
@@ -92,42 +96,6 @@ rule get_model:
     """
     input:
         POTENTIAL["file"] or [],
-
-
-rule prepare_endpoints:
-    """
-    Prepare endpoints for a specific system.
-
-    This rule orchestrates the complete endpoint preparation:
-    1. Pre-alignment (IRA matching)
-    2. Minimization (geometry optimization)
-    3. Post-alignment (ensure consistent atom mapping)
-
-    Usage: snakemake prepare_endpoints --configfile config.yaml --wildcards system=YourSystem
-    """
-    input:
-        reactant=config['paths']['endpoints'] + '/{system}/reactant.con',
-        product=config['paths']['endpoints'] + '/{system}/product.con',
-
-
-rule run_neb_for_system:
-    """
-    Run NEB optimization for a specific system.
-
-    Usage: snakemake run_neb_for_system --configfile config.yaml --wildcards system=YourSystem
-    """
-    input:
-        config['paths']['neb'] + '/{system}/results.dat',
-
-
-rule visualize_for_system:
-    """
-    Generate all visualizations for a specific system.
-
-    Usage: snakemake visualize_for_system --configfile config.yaml --wildcards system=YourSystem
-    """
-    input:
-        config['paths']['plots'] + '/{system}/.neb_plots.done',
 
 
 # =============================================================================

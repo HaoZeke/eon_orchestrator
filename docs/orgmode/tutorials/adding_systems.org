@@ -136,9 +136,14 @@ If barrier > 5 eV, check:
 Most likely cause: wrong atom permutation
 
 Solution:
-1. Visualize IDPP path: =ase gui results/idpp/my_reaction/path/*.xyz=
-2. Check for atomic collisions
-3. Manually reorder atoms if needed
+1. Write the IDPP path and look for atoms that are too close:
+   #+begin_src bash
+   snakemake -c1 --configfile my_system.yaml -- \
+       results/cache/my_reaction/.validation_done \
+       results/cache/my_reaction/collision_report.txt
+   ase gui results/cache/my_reaction/validation/*.xyz
+   #+end_src
+2. Manually reorder atoms if needed
 
 ** NEB Doesn't Converge
 

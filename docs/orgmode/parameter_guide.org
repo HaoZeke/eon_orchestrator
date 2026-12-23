@@ -77,7 +77,7 @@ Start with defaults for your system size
         ↓
 Run workflow with default parameters
         ↓
-Visualize IDPP path (ase gui results/idpp/*/path/*.xyz)
+Visualize IDPP path (ase gui results/cache/*/validation/*.xyz)
         ↓
     ┌───┴───┐
     │       │
@@ -137,14 +137,17 @@ None of these apply to typical NEB workflow usage.
 Simple grid search with visual inspection:
 
 #+begin_src bash
-# Try 3 kmax values
+# Try 3 kmax values, each with its own results
 for kmax in 1.5 2.0 2.5; do
-    snakemake --config alignment.kmax=$kmax \
-              --wildcards system=YourSystem
+    results=results/kmax_$kmax
+    snakemake -c4 --configfile my_config.yaml \
+              --config "alignment={kmax: $kmax}" \
+                       "paths={endpoints: $results/endpoints, idpp: $results/idpp, cache: $results/cache}" \
+              -- $results/cache/YourSystem/.validation_done
 done
 
 # Inspect all 3 paths
-ase gui results/idpp/YourSystem_kmax*/path/*.xyz
+ase gui results/kmax_1.5/cache/YourSystem/validation/*.xyz  # and 2.0, 2.5
 
 # Pick best, run full NEB
 #+end_src

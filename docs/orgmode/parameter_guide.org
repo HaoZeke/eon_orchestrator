@@ -275,5 +275,5 @@ neb:
 * See Also
 
 - [[https://github.com/HaoZeke/eon_orchestrator#readme][README]], section "Permutation Sensitivity" - Limitations of the alignment
-- [[https://github.com/HaoZeke/eon_orchestrator/blob/main/examples/wip/claisen/README.org][Claisen Example]] - Case study in permutation challenges
+- [[https://github.com/HaoZeke/eon_orchestrator/blob/main/examples/claisen/README.org][Claisen Example]] - Case study in permutation challenges
 - [[https://rgpycrumbs.rgoswami.me][rgpycrumbs documentation]] - IRA alignment implementation details

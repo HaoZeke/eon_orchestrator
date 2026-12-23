@@ -277,13 +277,13 @@ Users should:
 3. *Compare multiple IRA kmax values* (1.5, 2.0, 3.0) for ambiguous cases
 4. *Validate saddles* with dimer searches when uncertain
 
-See the [[file:examples/wip/claisen/README.org][Claisen example]] for a detailed discussion and a test case.
+See the [[file:examples/claisen/README.org][Claisen example]] for a detailed discussion and a test case.
 
 ** Scope
 
 This workflow focuses on *orchestration of best practices* for NEB calculations.
 Advanced permutation algorithms (substructure matching, CSHDA integration, etc.)
-are active research topics and not included. See examples/wip/claisen/ for
+are active research topics and not included. See examples/claisen/ for
 experimental tools and discussion.
 
 

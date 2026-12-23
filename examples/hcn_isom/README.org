@@ -159,5 +159,5 @@ For complete module usage instructions, see:
 * Related Examples
 
 For complex reactions with non-trivial atom mapping (e.g., bond breaking,
-sigmatropic rearrangements), see [[file:../wip/claisen/README.org][the Claisen rearrangement example]], which
+sigmatropic rearrangements), see [[file:../claisen/README.org][the Claisen rearrangement example]], which
 demonstrates permutation screening.

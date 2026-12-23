@@ -23,6 +23,7 @@ vinyl-alcohol = "snakemake --configfile examples/vinyl_alcohol/config.yaml -c4"
 alanine = "snakemake --configfile examples/alanine_dipeptide/config.yaml -c4"
 lj7 = "snakemake --configfile examples/lj7_cluster/config.yaml -c4"
 archive = "snakemake -c4 archive"
+claisen = "python examples/claisen/screen_permutations.py --config examples/claisen/config.yaml --output results/claisen/candidates.txt"
 
 [dependencies]
 python = ">=3.11,<3.13"

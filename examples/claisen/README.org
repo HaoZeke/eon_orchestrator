@@ -3,52 +3,36 @@
 
 * Overview
 
-The shipped files are allyl vinyl ether and 4-pentenal. This command
-reads both:
+Allyl vinyl ether rearranges to 4-pentenal. Both files hold the same 14 atoms
+(C5H8O), but the order of the atoms in the two files does not correspond, and a
+band between them needs a map from each reactant atom to a product atom. This
+example ranks such maps before a band is built. It does not run a band.
 
-#+begin_src bash
-pixi run python -c "from ase.io import read
-for name in ('reactant', 'product'):
-    atoms = read('examples/claisen/%s.con' % name, format='eon')
-    lengths = [float(x) for x in atoms.cell.lengths()]
-    periodic = [bool(x) for x in atoms.pbc]
-    print(name, len(atoms), atoms.get_chemical_formula(), lengths, periodic)"
-#+end_src
+Each candidate is one linear assignment per element, either of the centred
+coordinates or of the sorted distances from each atom to every element, which do
+not change under rotation and translation. Further candidates come from proper
+rotations of the product, drawn with the seed of the configuration. A reflection
+is not a candidate. Each distinct assignment is superposed on the reactant by a
+proper rotation.
 
-It printed:
+The rank is the energy of the Cartesian midpoint minus the energy of the
+reactant. The energy of the product cannot rank an assignment, because neither a
+relabelling of equal atoms nor a rigid motion changes it. The midpoint energy is
+not a barrier.
 
-#+begin_example
-reactant 14 C5H8O [25.0, 25.0, 25.0] [False, False, False]
-product 14 C5H8O [25.0, 25.0, 25.0] [False, False, False]
-#+end_example
+The calculator is the one that the configuration names; the file here selects
+GFN2-xTB from =tblite=. The script runs the library on one thread, because a
+parallel reduction changes the last digits, and one seed would not repeat the
+same report.
 
-The example ranks assignments of the product atoms onto the reactant. It
-stops there. A band was not run: a band uses the =eon= environment, and this
-screening does not need it.
-
-Each candidate is one linear assignment per element of the centred
-coordinates, or of distance rows that do not change under rotation and
-translation. Further candidates come from proper rotations drawn from the
-seed in the configuration. A reflection is not a candidate. Each distinct
-assignment is then superposed by a proper rotation. The rank is the energy
-of the Cartesian midpoint minus the energy of the reactant. The energy of
-the product cannot rank a permutation, because a rigid motion leaves it
-unchanged.
-
-The calculator is whatever the configuration names. The file shipped here
-names =tblite.ase.TBLite= with method =GFN2-xTB=. The script runs that
-library on one thread. A parallel reduction changes the last digits of the
-same geometry, so one seed would not repeat the same bytes.
-
-=use_ira= is false. The screening chooses the atom order, and the workflow
-must leave that order alone. The environments do not hold the IRA library
-in any case.
+=use_ira= is false: the screening chooses the order of the atoms, and the
+workflow keeps it.
 
 * Files
 
 - =reactant.con=: allyl vinyl ether
 - =product.con=: 4-pentenal
-- =config.yaml=: workflow system, =model.type: xtb=, and the screening
+- =config.yaml=: the system, =model.type: xtb=, and the settings of the screening
 - =screen_permutations.py=: the ranking
 
 * Running the Example
@@ -57,72 +41,34 @@ in any case.
 pixi run claisen
 #+end_src
 
-The task runs in the default environment. It writes
-=results/claisen/candidates.txt= and =results/claisen/candidates_best.con=,
-the superposed product of the first candidate.
-
-Bash =time= of that command reported real 0.988 s, user 0.837 s and sys
-0.140 s. A second run reported real 0.927 s, user 0.808 s and sys 0.120 s.
-The two reports were the same bytes, and the two =candidates_best.con=
-files were the same bytes.
+The task writes =results/claisen/candidates.txt= and
+=results/claisen/candidates_best.con=, the superposed product of the first
+candidate, in about one second on one core.
 
 * Expected Results
 
-The block is =results/claisen/candidates.txt= from that command. Distances
-are in angstrom and energies are in eV. The relative energy is the midpoint
-minus the reactant. It is not a barrier.
+The first candidates of =results/claisen/candidates.txt= for seed 1 and 16
+rotations, with numpy 2.4.3, scipy 1.17.1, ase 3.27.0, rgpycrumbs 1.19.0 and
+tblite 0.8.0. The report has 18 candidates and all digits.
 
-#+begin_example
-seed: 1
-rotations: 16
-ranking: midpoint energy relative to the reactant
-reactant: examples/claisen/reactant.con
-product: examples/claisen/product.con
-calculator: tblite.ase.TBLite
-calculator_kwargs: method=GFN2-xTB verbosity=0
-python: 3.12.13
-numpy: 2.4.3
-scipy: 1.17.1
-ase: 3.27.0
-rgpycrumbs: 1.19.0
-tblite: 0.8.0
-reactant_energy_eV: -5.1088949681426686e+02
-candidates: 18
-rank kind assignment rmsd_A midpoint_eV relative_eV
-1 rotation-005 3,4,0,1,2,5,11,13,12,8,7,10,9,6 1.4960716254335114e+00 -4.8546205428395234e+02 2.5427442530314522e+01
-2 rotation-014 0,1,2,4,3,5,6,7,11,8,9,13,12,10 1.8113859024189491e+00 -4.8396708243106525e+02 2.6922414383201613e+01
-3 rotation-006 3,4,0,2,1,5,6,13,11,7,10,12,8,9 2.0391514510946651e+00 -4.8130164134459699e+02 2.9587855469669876e+01
-4 rotation-012 3,1,4,0,2,5,12,8,9,7,11,6,10,13 2.1408307075360669e+00 -4.8003793180043550e+02 3.0851565013831362e+01
-5 rotation-013 3,4,2,0,1,5,11,13,10,9,12,7,8,6 2.0674916273160573e+00 -4.7825330452750427e+02 3.2636192286762594e+01
-6 rotation-004 3,4,0,2,1,5,13,12,11,6,10,8,7,9 1.8651195269280214e+00 -4.7629836996437979e+02 3.4591126849887075e+01
-7 rotation-009 2,1,0,3,4,5,13,9,10,8,12,11,7,6 1.8963671704046996e+00 -4.7235740192696142e+02 3.8532094887305448e+01
-8 rotation-001 2,1,3,0,4,5,9,8,12,13,10,7,11,6 1.5272852532553776e+00 -4.7092737231894171e+02 3.9962124495325156e+01
-9 rotation-007 2,3,1,0,4,5,9,13,6,10,8,12,11,7 1.9990685631360121e+00 -4.7018222460040283e+02 4.0707272213864030e+01
-10 rotation-003 0,3,4,1,2,5,6,11,13,12,7,10,9,8 1.5277945492076856e+00 -4.6743967104591303e+02 4.3449825768353833e+01
-11 rotation-000 2,1,0,4,3,5,8,9,7,11,12,13,6,10 1.8187163561126076e+00 -4.6658431901906476e+02 4.4305177795202098e+01
-12 distances 2,1,0,4,3,5,7,10,8,13,12,9,11,6 2.4679040364605886e+00 -4.4456627312817221e+02 6.6323223686094650e+01
-13 rotation-010 3,4,0,1,2,5,13,8,12,11,6,9,7,10 1.9182121300364159e+00 -4.3083444555244847e+02 8.0055051261818392e+01
-14 rotation-015 2,0,1,3,4,5,10,6,7,8,9,12,11,13 1.5826550801297701e+00 -4.2449048378380184e+02 8.6399013030465028e+01
-15 unrotated 2,1,0,4,3,5,9,10,6,7,8,13,11,12 1.3757920436507427e+00 -3.4044429476085389e+02 1.7044520205341297e+02
-16 rotation-008 2,1,3,4,0,5,9,8,12,11,13,6,7,10 1.8626489397908632e+00 -3.3240388484431816e+02 1.7848561196994871e+02
-17 rotation-011 2,0,1,3,4,5,9,10,6,7,8,12,11,13 1.5094426554820766e+00 -2.0468815484328093e+02 3.0620134197098594e+02
-18 rotation-002 4,1,0,3,2,5,12,8,9,7,6,13,10,11 2.0498161197359384e+00 -1.7820567914918030e+02 3.3268381766508656e+02
-#+end_example
+| Rank | Candidate    | RMSD (angstrom) | Midpoint minus reactant (eV) |
+|------+--------------+-----------------+------------------------------|
+|    1 | rotation-005 |           1.496 |                        25.43 |
+|    2 | rotation-014 |           1.811 |                        26.92 |
+|    3 | rotation-006 |           2.039 |                        29.59 |
+|    4 | rotation-012 |           2.141 |                        30.85 |
+|    5 | rotation-013 |           2.067 |                        32.64 |
+|   12 | distances    |           2.468 |                        66.32 |
+|   15 | unrotated    |           1.376 |                       170.45 |
+
+The candidate with the smallest root mean square distance, =unrotated=, has rank
+15: a small distance between the end points does not keep atoms apart at the
+midpoint.
 
 * Another Calculator
 
-The same script builds any ASE calculator from =module=, =class= and
-=kwargs=. One published checkpoint of the PET-MAD potential, version
-1.1.0, is
-
-https://huggingface.co/lab-cosmo/pet-mad/resolve/v1.1.0/models/pet-mad-v1.1.0.ckpt
-
-=curl -fL= downloaded that file. =sha256sum= printed
-=8d5e1588c70f7a4998940e7b535ab84aeb42c0f2253c889d4af23a1a8c6fd553= and
-=wc -c= printed 13105110. This example does not export the checkpoint and
-does not evaluate it. The workflow's =mtt export= writes a =.pt= file when
-=model.type= is =pet-mad=. A configuration can then name the calculator
-the example used before this ranking:
+The script builds any ASE calculator from =module=, =class= and =kwargs=, for
+example an exported metatomic model:
 
 #+begin_src yaml
 screening:
@@ -134,28 +80,25 @@ screening:
       device: cpu
 #+end_src
 
-That configuration was not run.
+=mtt export= writes such a =.pt= file from the published
+[[https://huggingface.co/lab-cosmo/pet-mad/resolve/v1.1.0/models/pet-mad-v1.1.0.ckpt][checkpoint of PET-MAD 1.1.0]].
 
 * References
 
-- W. Kabsch, "A solution for the best rotation to relate two sets of
-  vectors", Acta Cryst. A 32, 922 (1976).
-  doi: [[https://doi.org/10.1107/S0567739476001873][10.1107/S0567739476001873]]
-- W. Kabsch, "A discussion of the solution for the best rotation to relate
-  two sets of vectors", Acta Cryst. A 34, 827 (1978).
-  doi: [[https://doi.org/10.1107/S0567739478001680][10.1107/S0567739478001680]]
-- R. Jonker and A. Volgenant, "A shortest augmenting path algorithm for
-  dense and sparse linear assignment problems", Computing 38, 325 (1987).
-  doi: [[https://doi.org/10.1007/BF02278710][10.1007/BF02278710]]
-- D. F. Crouse, "On implementing the Hungarian method for linear assignment
-  problems", IEEE Trans. Aerosp. Electron. Syst. 52, 1679 (2016).
-  doi: [[https://doi.org/10.1109/TAES.2016.140952][10.1109/TAES.2016.140952]]
-- F. Mezzadri, "How to generate random matrices from the classical compact
-  groups", arXiv:math-ph/0609050.
-  doi: [[https://doi.org/10.48550/arXiv.math-ph/0609050][10.48550/arXiv.math-ph/0609050]]
-
-The superposition is =align_structure_robust= from
-=rgpycrumbs.geom.api.alignment=, with IRA turned off. The assignment is
-=scipy.optimize.linear_sum_assignment=, which implements the modified
-Jonker-Volgenant algorithm of Crouse. The orientations are
-=scipy.stats.special_ortho_group=.
+- The assignment is =scipy.optimize.linear_sum_assignment=, a modified
+  Jonker-Volgenant algorithm: D. F. Crouse, "On implementing 2D rectangular
+  assignment algorithms", IEEE Trans. Aerosp. Electron. Syst. 52, 1679 (2016),
+  doi: [[https://doi.org/10.1109/TAES.2016.140952][10.1109/TAES.2016.140952]];
+  R. Jonker and A. Volgenant, "A shortest augmenting path algorithm for dense and
+  sparse linear assignment problems", Computing 38, 325 (1987),
+  doi: [[https://doi.org/10.1007/BF02278710][10.1007/BF02278710]].
+- The superposition is =align_structure_robust= of
+  =rgpycrumbs.geom.api.alignment=: W. Kabsch, "A solution for the best rotation to
+  relate two sets of vectors", Acta Cryst. A 32, 922 (1976),
+  doi: [[https://doi.org/10.1107/S0567739476001873][10.1107/S0567739476001873]];
+  W. Kabsch, "A discussion of the solution for the best rotation to relate two sets
+  of vectors", Acta Cryst. A 34, 827 (1978),
+  doi: [[https://doi.org/10.1107/S0567739478001680][10.1107/S0567739478001680]].
+- The orientations are =scipy.stats.special_ortho_group=: F. Mezzadri, "How to
+  generate random matrices from the classical compact groups", Not. Am. Math. Soc.
+  54, 592 (2007), [[https://arxiv.org/abs/math-ph/0609050][arXiv:math-ph/0609050]].

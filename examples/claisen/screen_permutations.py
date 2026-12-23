@@ -69,11 +69,7 @@ class Ranking:
 
 
 def read_con(path) -> Atoms:
-    """Read one eOn .con image.
-
-    The finished examples read this format with ASE. espresso-in is a
-    different file and ASE rejects it here.
-    """
+    """Read one eOn .con image."""
     atoms = read(path, format="eon")
     if isinstance(atoms, list):
         if len(atoms) != 1:

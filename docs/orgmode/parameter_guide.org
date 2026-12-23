@@ -243,7 +243,7 @@ neb:
 
 ** Problem: NEB doesn't converge**
 
-*Symptoms*: Max iterations reached, forces still high
+*Symptoms*: The workflow stops with =BAD_MAX_ITERATIONS=, forces still high
 
 *Solutions*:
 1. Increase max_iterations (2000, 3000)

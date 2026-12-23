@@ -28,7 +28,6 @@ References
 from pathlib import Path
 from rgpycrumbs.eon.helpers import write_eon_config
 import shutil
-import subprocess
 import os
 
 
@@ -174,5 +173,8 @@ rule run_neb:
         shutil.copy2(os.path.abspath(input.reactant), out_path / "reactant.con")
         shutil.copy2(os.path.abspath(input.product), out_path / "product.con")
 
-        # Run NEB optimization
-        subprocess.run(["eonclient"], cwd=out_path, check=True)
+        run_eonclient(
+            out_path,
+            f"The band of {wildcards.system}",
+            limit=f"neb.optimization.max_iterations = {params.max_iterations}",
+        )

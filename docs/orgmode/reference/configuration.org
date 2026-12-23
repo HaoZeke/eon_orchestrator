@@ -101,8 +101,7 @@ from the first structure, so it cannot describe a reaction that forms one.
 
 The self-consistent charges of GFN1-xTB do not converge on the paths of the HCN
 and vinyl alcohol examples. The NEB then stops with an error, or runs into its
-iteration limit, which =results.dat= reports as =BAD_MAX_ITERATIONS=. GFN2-xTB
-converges on both.
+iteration limit, which stops the workflow. GFN2-xTB converges on both.
 
 *** Examples
 
@@ -189,6 +188,11 @@ alignment:
 ** =neb=
 
 Complete NEB calculation settings.
+
+The workflow stops with an error when a minimization or the NEB reaches its
+=max_iterations=, and removes the files the rule declares. The band of the last
+iteration stays in =results/neb/SYSTEM/=, as the =neb_*.dat= and
+=neb_path_*.con= with the highest number.
 
 *** =neb.minimization=
 

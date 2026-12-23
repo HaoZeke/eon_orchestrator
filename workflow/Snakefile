@@ -32,9 +32,10 @@ For more information, see README.org and config/config.yaml.
 # Load default configuration (example configs override via --configfile)
 configfile: "config/config.yaml"
 
-# Include all rule modules (potential.smk first: it resolves config['model'] for
-# the others)
+# Include all rule modules (potential.smk and eonclient.smk first: the others use
+# what they define)
 include: "rules/potential.smk"
+include: "rules/eonclient.smk"
 include: "rules/get_model.smk"
 include: "rules/align_endpoints.smk"
 include: "rules/minimize.smk"

@@ -16,7 +16,6 @@ provides:
 from pathlib import Path
 from rgpycrumbs.eon.helpers import write_eon_config
 import shutil
-import subprocess
 
 
 rule minimize_endpoints:
@@ -74,5 +73,9 @@ rule minimize_endpoints:
         # Write configuration and run minimization
         write_eon_config(Path("."), min_settings)
         shutil.copy(input.endpoint, "pos.con")
-        subprocess.run(["eonclient"], check=True)
+        run_eonclient(
+            Path("."),
+            f"The minimization of the {wildcards.endpoint} of {wildcards.system}",
+            limit=f"neb.minimization.max_iterations = {params.max_iterations}",
+        )
         shutil.copy("min.con", output.endpoint)

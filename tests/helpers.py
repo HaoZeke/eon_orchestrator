@@ -13,16 +13,25 @@ ROOT = Path(__file__).resolve().parents[1]
 PATHS = ("models", "endpoints", "neb", "idpp", "plots", "cache")
 
 # Stands in for eonclient: keeps the configuration it is started with and
-# writes the files the rules declare.
+# writes the files the rules read. The job named by EON_UNCONVERGED ends at its
+# iteration limit, which eonclient only tells in results.dat.
 RECORDING_CLIENT = """#!/bin/sh
 set -e
 cp config.ini "$EON_RECORD/$$.ini"
-if grep -q '^job = minimization' config.ini; then
+job=$(sed -n 's/^job = //p' config.ini)
+if [ "$job" = minimization ]; then
     cp pos.con min.con
+    code=1 reason=FAIL_MAX_ITERATIONS
 else
     cp reactant.con neb.con
-    touch results.dat neb.dat
+    touch neb.dat
+    code=2 reason=BAD_MAX_ITERATIONS
 fi
+if [ "$job" != "$EON_UNCONVERGED" ]; then
+    code=0 reason=GOOD
+fi
+echo "$code termination_reason" > results.dat
+echo "$reason termination_reason_text" >> results.dat
 """
 
 needs_eonclient = pytest.mark.skipif(

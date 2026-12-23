@@ -58,10 +58,7 @@
                 <span>rgpycrumbs</span>
                 <small>Alignment and visualization tools</small>
               </a></li></ul>
-      </li><li class="link">
-          <a href="https://pypi.org/project/eon-orchestrator/">
-            <span>PyPI</span><i class="i-lucide external-link"></i></a>
-        </li></ul></nav>
+      </li></ul></nav>
       <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
   <input type="text" name="q" placeholder="Search" />
   <kbd>/</kbd>
@@ -339,11 +336,12 @@ data-aria-dark="Switch to auto color mode">
 </section>
 <section id="set-up-development-environment">
 <h3><a class="toc-backref" href="#id8" role="doc-backlink">3.2 Set Up Development Environment</a><a class="headerlink" href="#set-up-development-environment" title="Link to this heading">¶</a></h3>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="c1"># Install development dependencies</span>
-</span><span data-line="2">pip<span class="w"> </span>install<span class="w"> </span>snakemake&gt;<span class="o">=</span><span class="m">7</span>.0<span class="w"> </span>pre-commit
+<p><a class="reference external" href="https://pixi.sh">pixi</a> installs everything from <code class="docutils literal notranslate"><span class="pre">pixi.lock</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="c1"># Validation, plots and tests</span>
+</span><span data-line="2">pixi<span class="w"> </span>install
 </span><span data-line="3">
-</span><span data-line="4"><span class="c1"># Install pre-commit hooks</span>
-</span><span data-line="5">pre-commit<span class="w"> </span>install
+</span><span data-line="4"><span class="c1"># Also eOn, to run the examples</span>
+</span><span data-line="5">pixi<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>eon
 </span></pre></div>
 </div>
 </section>
@@ -375,12 +373,12 @@ data-aria-dark="Switch to auto color mode">
 <section id="pull-requests">
 <h3><a class="toc-backref" href="#id12" role="doc-backlink">4.3 Pull Requests</a><a class="headerlink" href="#pull-requests" title="Link to this heading">¶</a></h3>
 <ol class="arabic simple">
-<li><p>Create a feature branch from <code class="docutils literal notranslate"><span class="pre">main</span></code></p></li>
+<li><p>Create a feature branch from <code class="docutils literal notranslate"><span class="pre">develop</span></code></p></li>
 <li><p>Make your changes</p></li>
 <li><p>Write or update tests</p></li>
 <li><p>Update documentation</p></li>
-<li><p>Run pre-commit checks</p></li>
-<li><p>Submit PR with clear description</p></li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">pixi</span> <span class="pre">run</span> <span class="pre">lint</span></code>, <code class="docutils literal notranslate"><span class="pre">pixi</span> <span class="pre">run</span> <span class="pre">validate</span></code> and <code class="docutils literal notranslate"><span class="pre">pixi</span> <span class="pre">run</span> <span class="pre">test</span></code></p></li>
+<li><p>Submit PR to <code class="docutils literal notranslate"><span class="pre">develop</span></code> with clear description</p></li>
 </ol>
 </section>
 </section>
@@ -423,42 +421,40 @@ data-aria-dark="Switch to auto color mode">
 <li><p>Include comprehensive docstring</p></li>
 <li><p>Define clear inputs and outputs</p></li>
 <li><p>Use parameters for configurability</p></li>
-<li><p>Add conda environment in <code class="docutils literal notranslate"><span class="pre">workflow/envs/</span></code></p></li>
+<li><p>Add the packages it needs to <code class="docutils literal notranslate"><span class="pre">pixi.toml</span></code></p></li>
 <li><p>Update main Snakefile</p></li>
-<li><p>Document in <code class="docutils literal notranslate"><span class="pre">docs/orgmode/reference/rules.org</span></code></p></li>
+<li><p>Document its parameters in <code class="docutils literal notranslate"><span class="pre">docs/orgmode/reference/configuration.org</span></code></p></li>
 <li><p>Add tests in <code class="docutils literal notranslate"><span class="pre">tests/</span></code></p></li>
 </ol>
 <section id="example-rule-structure">
 <h3><a class="toc-backref" href="#id18" role="doc-backlink">6.1 Example Rule Structure</a><a class="headerlink" href="#example-rule-structure" title="Link to this heading">¶</a></h3>
 <div class="highlight-snakemake notranslate"><div class="highlight"><pre><span></span><span data-line="1"># -*- mode: snakemake; -*-
-</span><span data-line="2">&quot;&quot;&quot;
+</span><span data-line="2">"""
 </span><span data-line="3">Rule description with purpose and methodology.
 </span><span data-line="4">
 </span><span data-line="5">References
 </span><span data-line="6">----------
 </span><span data-line="7">- Citation 1
 </span><span data-line="8">- Citation 2
-</span><span data-line="9">&quot;&quot;&quot;
+</span><span data-line="9">"""
 </span><span data-line="10">
 </span><span data-line="11">rule your_rule_name:
-</span><span data-line="12">    &quot;&quot;&quot;
+</span><span data-line="12">    """
 </span><span data-line="13">    Detailed rule docstring.
 </span><span data-line="14">
 </span><span data-line="15">    Parameters
 </span><span data-line="16">    ----------
-</span><span data-line="17">    config[&#39;your_param&#39;] : type
+</span><span data-line="17">    config['your_param'] : type
 </span><span data-line="18">        Description with default value
-</span><span data-line="19">    &quot;&quot;&quot;
+</span><span data-line="19">    """
 </span><span data-line="20">    input:
 </span><span data-line="21">        # Input files
 </span><span data-line="22">    output:
 </span><span data-line="23">        # Output files
 </span><span data-line="24">    params:
 </span><span data-line="25">        # Parameters from config
-</span><span data-line="26">    conda:
-</span><span data-line="27">        &quot;envs/your_env.yaml&quot;
-</span><span data-line="28">    run:
-</span><span data-line="29">        # Implementation
+</span><span data-line="26">    run:
+</span><span data-line="27">        # Implementation
 </span></pre></div>
 </div>
 </section>
@@ -477,9 +473,8 @@ data-aria-dark="Switch to auto color mode">
 </section>
 <section id="example-testing">
 <h3><a class="toc-backref" href="#id21" role="doc-backlink">7.2 Example Testing</a><a class="headerlink" href="#example-testing" title="Link to this heading">¶</a></h3>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="c1"># Test with HCN example</span>
-</span><span data-line="2"><span class="nb">cd</span><span class="w"> </span>examples/hcn_isom
-</span><span data-line="3">snakemake<span class="w"> </span>-n<span class="w"> </span>--configfile<span class="w"> </span>config.yaml
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="c1"># Test with HCN example, from the root of the repository</span>
+</span><span data-line="2">snakemake<span class="w"> </span>-n<span class="w"> </span>--configfile<span class="w"> </span>examples/hcn_isom/config.yaml
 </span></pre></div>
 </div>
 </section>
@@ -488,11 +483,12 @@ data-aria-dark="Switch to auto color mode">
 <h2><a class="toc-backref" href="#id22" role="doc-backlink">8 Documentation</a><a class="headerlink" href="#documentation" title="Link to this heading">¶</a></h2>
 <section id="building-documentation">
 <h3><a class="toc-backref" href="#id23" role="doc-backlink">8.1 Building Documentation</a><a class="headerlink" href="#building-documentation" title="Link to this heading">¶</a></h3>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nb">cd</span><span class="w"> </span>docs/source
-</span><span data-line="2">pip<span class="w"> </span>install<span class="w"> </span>sphinx<span class="w"> </span>shibuya
-</span><span data-line="3">sphinx-build<span class="w"> </span>-b<span class="w"> </span>html<span class="w"> </span>.<span class="w"> </span>_build/html
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">pixi<span class="w"> </span>run<span class="w"> </span>-e<span class="w"> </span>docs<span class="w"> </span>docbld
 </span></pre></div>
 </div>
+<p>This writes the pages of <code class="docutils literal notranslate"><span class="pre">docs/source/</span></code> from the files in <code class="docutils literal notranslate"><span class="pre">docs/orgmode/</span></code> and
+builds the site in <code class="docutils literal notranslate"><span class="pre">docs/build/</span></code>. Edit the files in <code class="docutils literal notranslate"><span class="pre">docs/orgmode/</span></code> and commit
+both.</p>
 </section>
 <section id="documentation-standards">
 <h3><a class="toc-backref" href="#id24" role="doc-backlink">8.2 Documentation Standards</a><a class="headerlink" href="#documentation-standards" title="Link to this heading">¶</a></h3>
@@ -519,7 +515,7 @@ data-aria-dark="Switch to auto color mode">
 <section id="license">
 <h2><a class="toc-backref" href="#id27" role="doc-backlink">11 License</a><a class="headerlink" href="#license" title="Link to this heading">¶</a></h2>
 <p>By contributing, you agree that your contributions will be licensed under the
-MIT License. See <a class="reference external" href="../../LICENSE">LICENSE</a> file for details.</p>
+MIT License. See <a class="reference external" href="https://github.com/HaoZeke/eon_orchestrator/blob/main/LICENSE">LICENSE</a> file for details.</p>
 </section>
 </section>
 

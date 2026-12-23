@@ -58,10 +58,7 @@
                 <span>rgpycrumbs</span>
                 <small>Alignment and visualization tools</small>
               </a></li></ul>
-      </li><li class="link">
-          <a href="https://pypi.org/project/eon-orchestrator/">
-            <span>PyPI</span><i class="i-lucide external-link"></i></a>
-        </li></ul></nav>
+      </li></ul></nav>
       <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="search.html" method="get">
   <input type="text" name="q" placeholder="Search" />
   <kbd>/</kbd>
@@ -226,7 +223,7 @@ data-aria-dark="Switch to auto color mode">
 <dd class="field-odd"><p><a class="reference external" href="https://rgoswami.me">Rohit Goswami</a></p>
 </dd>
 <dt class="field-even">Version<span class="colon">:</span></dt>
-<dd class="field-even"><p>0.1.0</p>
+<dd class="field-even"><p>0.2.0</p>
 </dd>
 <dt class="field-odd">License<span class="colon">:</span></dt>
 <dd class="field-odd"><p>MIT</p>
@@ -239,7 +236,8 @@ data-aria-dark="Switch to auto color mode">
 </a>
 </div>
 <p>Modular Snakemake workflow for automated Nudged Elastic Band (NEB) calculations
-using eOn with machine learning potentials (PET-MAD/uPET).</p>
+using eOn with machine learning potentials (PET-MAD/uPET), GFN-xTB or
+Lennard-Jones.</p>
 <section id="quick-start">
 <h2>Quick Start<a class="headerlink" href="#quick-start" title="Link to this heading">¶</a></h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">git<span class="w"> </span>clone<span class="w"> </span>https://github.com/HaoZeke/eon_orchestrator.git
@@ -259,9 +257,10 @@ using eOn with machine learning potentials (PET-MAD/uPET).</p>
 <ul class="simple">
 <li><p>Each workflow stage is a separate, reusable Snakemake rule module</p></li>
 <li><p>pixi manages all dependencies for reproducibility</p></li>
-<li><p>PET-MAD/uPET machine learning potentials from HuggingFace</p></li>
+<li><p>One setting selects the potential: PET-MAD/uPET from HuggingFace, your own
+metatomic model, GFN-xTB or Lennard-Jones</p></li>
 <li><p>1D energy profiles and 2D RMSD landscape visualization</p></li>
-<li><p>Tested on five example systems (3 to 22 atoms)</p></li>
+<li><p>Tested on six example systems (3 to 22 atoms)</p></li>
 </ul>
 </section>
 <section id="system-applicability">

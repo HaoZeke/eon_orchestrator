@@ -58,10 +58,7 @@
                 <span>rgpycrumbs</span>
                 <small>Alignment and visualization tools</small>
               </a></li></ul>
-      </li><li class="link">
-          <a href="https://pypi.org/project/eon-orchestrator/">
-            <span>PyPI</span><i class="i-lucide external-link"></i></a>
-        </li></ul></nav>
+      </li></ul></nav>
       <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="search.html" method="get">
   <input type="text" name="q" placeholder="Search" />
   <kbd>/</kbd>
@@ -131,27 +128,25 @@ data-aria-dark="Switch to auto color mode">
     </button>
     <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
 <li><a class="reference internal" href="#id1">1 Changelog</a></li>
-<li><a class="reference internal" href="#unreleased">2 [Unreleased]</a><ul>
+<li><a class="reference internal" href="#id2">2 [0.2.0] - 2026-12-23</a><ul>
 <li><a class="reference internal" href="#added">2.1 Added</a></li>
 <li><a class="reference internal" href="#changed">2.2 Changed</a></li>
-<li><a class="reference internal" href="#deprecated">2.3 Deprecated</a></li>
-<li><a class="reference internal" href="#removed">2.4 Removed</a></li>
-<li><a class="reference internal" href="#fixed">2.5 Fixed</a></li>
-<li><a class="reference internal" href="#security">2.6 Security</a></li>
+<li><a class="reference internal" href="#removed">2.3 Removed</a></li>
+<li><a class="reference internal" href="#fixed">2.4 Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id2">3 [0.1.0] - 2026-03-13</a><ul>
-<li><a class="reference internal" href="#id3">3.1 Added</a></li>
+<li><a class="reference internal" href="#id3">3 [0.1.0] - 2026-03-13</a><ul>
+<li><a class="reference internal" href="#id4">3.1 Added</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#version-history">4 Version History</a></li>
 <li><a class="reference internal" href="#upcoming-features-roadmap">5 Upcoming Features (Roadmap)</a><ul>
-<li><a class="reference internal" href="#planned-for-v0-2-0">5.1 Planned for v0.2.0</a></li>
+<li><a class="reference internal" href="#planned">5.1 Planned</a></li>
 <li><a class="reference internal" href="#under-consideration">5.2 Under Consideration</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#migration-guide">6 Migration Guide</a><ul>
-<li><a class="reference internal" href="#from-v0-1-0-to-v0-2-0-planned">6.1 From v0.1.0 to v0.2.0 (Planned)</a></li>
+<li><a class="reference internal" href="#from-v0-1-0-to-v0-2-0">6.1 From v0.1.0 to v0.2.0</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#contributors">7 Contributors</a></li>
@@ -248,7 +243,7 @@ data-aria-dark="Switch to auto color mode">
 <blockquote>
 <div><dl class="field-list simple">
 <dt class="field-odd">Date<span class="colon">:</span></dt>
-<dd class="field-odd"><p>2026-03-13</p>
+<dd class="field-odd"><p>2026-12-23</p>
 </dd>
 </dl>
 </div></blockquote>
@@ -258,62 +253,80 @@ data-aria-dark="Switch to auto color mode">
 <p>The format is based on <a class="reference external" href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>,
 and this project adheres to <a class="reference external" href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
 </section>
-<section id="unreleased">
-<h2>2 [Unreleased]<a class="headerlink" href="#unreleased" title="Link to this heading">¶</a></h2>
+<section id="id2">
+<h2>2 [0.2.0] - 2026-12-23<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <section id="added">
 <h3>2.1 Added<a class="headerlink" href="#added" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p>Initial workflow structure with modular Snakemake rules</p></li>
-<li><p>PET-MAD/uPET model retrieval from HuggingFace</p></li>
-<li><p>IRA alignment for endpoint preparation</p></li>
-<li><p>CI-NEB optimization with energy-weighted springs</p></li>
-<li><p>MMF refinement at climbing image</p></li>
-<li><p>1D and 2D visualization with rgpycrumbs</p></li>
-<li><p>Example HCN isomerization system</p></li>
-<li><p>GitHub Actions CI/CD workflows</p></li>
-<li><p>Sphinx documentation with Shibuya theme</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">model.type</span></code> selects the potential of every rule: PET-MAD (<code class="docutils literal notranslate"><span class="pre">pet-mad</span></code>,
+<code class="docutils literal notranslate"><span class="pre">pet-mad-xs</span></code>, <code class="docutils literal notranslate"><span class="pre">pet-mad-s</span></code>, <code class="docutils literal notranslate"><span class="pre">pet-mad-m</span></code>), any other <code class="docutils literal notranslate"><span class="pre">lab-cosmo/upet</span></code> checkpoint
+(<code class="docutils literal notranslate"><span class="pre">upet</span></code>), your own exported model (<code class="docutils literal notranslate"><span class="pre">metatomic</span></code>), GFN-xTB (<code class="docutils literal notranslate"><span class="pre">xtb</span></code>) and
+Lennard-Jones (<code class="docutils literal notranslate"><span class="pre">lj</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">model.options</span></code> sets the options of the potential, checked by eon-schema</p></li>
+<li><p>Example LJ7 cluster rearrangement, which needs no model download</p></li>
+<li><p>Rule <code class="docutils literal notranslate"><span class="pre">archive</span></code> for the data of the examples</p></li>
+<li><p>Tests of the potential selection and of the rules (<code class="docutils literal notranslate"><span class="pre">pixi</span> <span class="pre">run</span> <span class="pre">test</span></code>)</p></li>
 </ul>
 </section>
 <section id="changed">
 <h3>2.2 Changed<a class="headerlink" href="#changed" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p>None yet</p></li>
-</ul>
-</section>
-<section id="deprecated">
-<h3>2.3 Deprecated<a class="headerlink" href="#deprecated" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p>None yet</p></li>
+<li><p>An unknown <code class="docutils literal notranslate"><span class="pre">model.type</span></code>, a missing <code class="docutils literal notranslate"><span class="pre">version</span></code>, <code class="docutils literal notranslate"><span class="pre">name</span></code> or <code class="docutils literal notranslate"><span class="pre">path</span></code> and a wrong
+option stop the workflow before any job starts. <code class="docutils literal notranslate"><span class="pre">model.type</span></code> had no effect
+before, <code class="docutils literal notranslate"><span class="pre">model.name</span></code> selected the model.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">model.name</span></code> is only read by <code class="docutils literal notranslate"><span class="pre">upet</span></code>. The PET-MAD types follow from <code class="docutils literal notranslate"><span class="pre">type</span></code> and
+<code class="docutils literal notranslate"><span class="pre">version</span></code>, and a <code class="docutils literal notranslate"><span class="pre">name</span></code> that contradicts them is an error.</p></li>
+<li><p>A changed potential reruns the minimizations and the NEB</p></li>
+<li><p>A minimization or an NEB that ends at its iteration limit stops the workflow
+and names the setting of the limit. Such structures passed as results before.</p></li>
+<li><p>A 2D landscape that cannot be drawn stops the workflow. An empty image took its
+place before.</p></li>
+<li><p>The alignment prints a warning when <code class="docutils literal notranslate"><span class="pre">use_ira</span></code> is true and the IRA library is
+missing. The environments do not hold it, so the atoms keep their order.</p></li>
+<li><p>eOn 2.15 replaces 2.12, whose <code class="docutils literal notranslate"><span class="pre">lj</span></code> energies depend on uninitialized memory</p></li>
+<li><p>metatrain stays below 2026.3, because eOn 2.15 aborts on the models of later
+releases</p></li>
+<li><p>The environments hold the packages that the 2D landscape and its structures
+need</p></li>
 </ul>
 </section>
 <section id="removed">
-<h3>2.4 Removed<a class="headerlink" href="#removed" title="Link to this heading">¶</a></h3>
+<h3>2.3 Removed<a class="headerlink" href="#removed" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p>None yet</p></li>
+<li><p>The rules <code class="docutils literal notranslate"><span class="pre">prepare_endpoints</span></code>, <code class="docutils literal notranslate"><span class="pre">run_neb_for_system</span></code> and
+<code class="docutils literal notranslate"><span class="pre">visualize_for_system</span></code>, which Snakemake refused to run. The README names the
+file that ends each stage instead.</p></li>
 </ul>
 </section>
 <section id="fixed">
-<h3>2.5 Fixed<a class="headerlink" href="#fixed" title="Link to this heading">¶</a></h3>
+<h3>2.4 Fixed<a class="headerlink" href="#fixed" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p>None yet</p></li>
+<li><p>The model conversion no longer moves every <code class="docutils literal notranslate"><span class="pre">.pt</span></code> file of the working directory</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">clean</span></code>, <code class="docutils literal notranslate"><span class="pre">clean_models</span></code> and <code class="docutils literal notranslate"><span class="pre">clean_neb</span></code> stopped with a <code class="docutils literal notranslate"><span class="pre">NameError</span></code></p></li>
+<li><p>A new NEB removes the iterations of an earlier one. The plots showed both.</p></li>
+<li><p>The IDPP path of ASE, its validation and its collision check could not run.
+The collision check now compares every pair of atoms with its limits.</p></li>
+<li><p>A <code class="docutils literal notranslate"><span class="pre">kmax</span></code> from the command line reaches the alignment as a number</p></li>
+<li><p>Expected barrier of the HCN example, 2.46 eV with PET-MAD-XS v1.5.0</p></li>
+<li><p>Links, references and commands in the documentation that led nowhere</p></li>
 </ul>
 </section>
-<section id="security">
-<h3>2.6 Security<a class="headerlink" href="#security" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p>None yet</p></li>
-</ul>
 </section>
-</section>
-<section id="id2">
-<h2>3 [0.1.0] - 2026-03-13<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <section id="id3">
-<h3>3.1 Added<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<h2>3 [0.1.0] - 2026-03-13<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<section id="id4">
+<h3>3.1 Added<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Initial release</p></li>
 <li><p>Core workflow orchestration</p></li>
+<li><p>PET-MAD/uPET model retrieval from HuggingFace</p></li>
+<li><p>IRA alignment for endpoint preparation</p></li>
+<li><p>CI-NEB optimization with energy-weighted springs</p></li>
+<li><p>MMF refinement at climbing image</p></li>
+<li><p>1D and 2D visualization with rgpycrumbs</p></li>
+<li><p>GitHub Actions CI/CD workflows</p></li>
+<li><p>Sphinx documentation with Shibuya theme</p></li>
 <li><p>Seven modular rule files</p></li>
-<li><p>Six conda environment specifications</p></li>
 <li><p>Comprehensive configuration with defaults</p></li>
 <li><p>Tutorial documentation (Diataxis structure)</p></li>
 <li><p>Reference documentation</p></li>
@@ -332,7 +345,11 @@ and this project adheres to <a class="reference external" href="https://semver.o
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>0.1.0</p></td>
+<tr class="row-even"><td><p>0.2.0</p></td>
+<td><p>2026-12-23</p></td>
+<td><p>One setting selects the potential of every rule</p></td>
+</tr>
+<tr class="row-odd"><td><p>0.1.0</p></td>
 <td><p>2026-03-13</p></td>
 <td><p>Initial release</p></td>
 </tr>
@@ -342,8 +359,8 @@ and this project adheres to <a class="reference external" href="https://semver.o
 </section>
 <section id="upcoming-features-roadmap">
 <h2>5 Upcoming Features (Roadmap)<a class="headerlink" href="#upcoming-features-roadmap" title="Link to this heading">¶</a></h2>
-<section id="planned-for-v0-2-0">
-<h3>5.1 Planned for v0.2.0<a class="headerlink" href="#planned-for-v0-2-0" title="Link to this heading">¶</a></h3>
+<section id="planned">
+<h3>5.1 Planned<a class="headerlink" href="#planned" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>DFT single-point validation step</p></li>
 <li><p>Multiple model ensemble support</p></li>
@@ -365,9 +382,21 @@ and this project adheres to <a class="reference external" href="https://semver.o
 </section>
 <section id="migration-guide">
 <h2>6 Migration Guide<a class="headerlink" href="#migration-guide" title="Link to this heading">¶</a></h2>
-<section id="from-v0-1-0-to-v0-2-0-planned">
-<h3>6.1 From v0.1.0 to v0.2.0 (Planned)<a class="headerlink" href="#from-v0-1-0-to-v0-2-0-planned" title="Link to this heading">¶</a></h3>
-<p>No breaking changes expected. New features will be additive.</p>
+<section id="from-v0-1-0-to-v0-2-0">
+<h3>6.1 From v0.1.0 to v0.2.0<a class="headerlink" href="#from-v0-1-0-to-v0-2-0" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">model.type</span></code> now has an effect. v0.1.0 used the checkpoint in <code class="docutils literal notranslate"><span class="pre">model.name</span></code>,
+whatever <code class="docutils literal notranslate"><span class="pre">type</span></code> said. A PET-MAD release needs <code class="docutils literal notranslate"><span class="pre">type</span></code> and <code class="docutils literal notranslate"><span class="pre">version</span></code> only. For
+any other checkpoint of <code class="docutils literal notranslate"><span class="pre">lab-cosmo/upet</span></code>, set <code class="docutils literal notranslate"><span class="pre">type:</span> <span class="pre">upet</span></code> and <code class="docutils literal notranslate"><span class="pre">name</span></code>.</p></li>
+<li><p>A minimization or an NEB that does not converge stops the workflow. Raise
+<code class="docutils literal notranslate"><span class="pre">max_iterations</span></code> in <code class="docutils literal notranslate"><span class="pre">neb.minimization</span></code> or <code class="docutils literal notranslate"><span class="pre">neb.optimization</span></code>, or look at the
+last band in <code class="docutils literal notranslate"><span class="pre">results/neb/SYSTEM/</span></code>.</p></li>
+<li><p>Replace the target <code class="docutils literal notranslate"><span class="pre">prepare_endpoints</span></code> by
+<code class="docutils literal notranslate"><span class="pre">results/endpoints/SYSTEM/{reactant,product}.con</span></code>, <code class="docutils literal notranslate"><span class="pre">run_neb_for_system</span></code> by
+<code class="docutils literal notranslate"><span class="pre">results/neb/SYSTEM/results.dat</span></code> and <code class="docutils literal notranslate"><span class="pre">visualize_for_system</span></code> by
+<code class="docutils literal notranslate"><span class="pre">results/plots/SYSTEM/.neb_plots.done</span></code>.</p></li>
+<li><p>Snakemake computes the results of v0.1.0 again, because the rules changed.</p></li>
+</ul>
 </section>
 </section>
 <section id="contributors">

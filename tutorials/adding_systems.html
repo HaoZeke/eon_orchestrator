@@ -58,10 +58,7 @@
                 <span>rgpycrumbs</span>
                 <small>Alignment and visualization tools</small>
               </a></li></ul>
-      </li><li class="link">
-          <a href="https://pypi.org/project/eon-orchestrator/">
-            <span>PyPI</span><i class="i-lucide external-link"></i></a>
-        </li></ul></nav>
+      </li></ul></nav>
       <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
   <input type="text" name="q" placeholder="Search" />
   <kbd>/</kbd>
@@ -328,17 +325,16 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="5"><span class="w">    </span><span class="nt">use_ira</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">  </span><span class="c1"># Enable IRA alignment</span>
 </span><span data-line="6">
 </span><span data-line="7"><span class="nt">model</span><span class="p">:</span>
-</span><span data-line="8"><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pet-mad-xs-v1.5.0</span>
+</span><span data-line="8"><span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pet-mad-xs</span><span class="w">  </span><span class="c1"># or pet-mad-s, upet, metatomic, xtb, lj</span>
 </span><span data-line="9"><span class="w">  </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1.5.0</span>
-</span><span data-line="10"><span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pet-mad-xs</span>
-</span><span data-line="11">
-</span><span data-line="12"><span class="nt">compute</span><span class="p">:</span>
-</span><span data-line="13"><span class="w">  </span><span class="nt">device</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cpu</span><span class="w">  </span><span class="c1"># or cuda if you have GPU</span>
-</span><span data-line="14">
-</span><span data-line="15"><span class="c1"># Adjust for your system size</span>
-</span><span data-line="16"><span class="nt">neb</span><span class="p">:</span>
-</span><span data-line="17"><span class="w">  </span><span class="nt">optimization</span><span class="p">:</span>
-</span><span data-line="18"><span class="w">    </span><span class="nt">images</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">18</span><span class="w">  </span><span class="c1"># 12-16 for small, 18-24 for medium, 24-30 for large</span>
+</span><span data-line="10">
+</span><span data-line="11"><span class="nt">compute</span><span class="p">:</span>
+</span><span data-line="12"><span class="w">  </span><span class="nt">device</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cpu</span><span class="w">  </span><span class="c1"># or cuda if you have GPU</span>
+</span><span data-line="13">
+</span><span data-line="14"><span class="c1"># Adjust for your system size</span>
+</span><span data-line="15"><span class="nt">neb</span><span class="p">:</span>
+</span><span data-line="16"><span class="w">  </span><span class="nt">optimization</span><span class="p">:</span>
+</span><span data-line="17"><span class="w">    </span><span class="nt">images</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">18</span><span class="w">  </span><span class="c1"># 12-16 for small, 18-24 for medium, 24-30 for large</span>
 </span></pre></div>
 </div>
 </section>
@@ -355,8 +351,10 @@ data-aria-dark="Switch to auto color mode">
 </section>
 <section id="step-4-run-neb-calculation">
 <h2>6 Step 4: Run NEB Calculation<a class="headerlink" href="#step-4-run-neb-calculation" title="Link to this heading">¶</a></h2>
-<p>#+begin<sub>src</sub>bash</p>
-<p>snakemake –configfile my<sub>system.yaml</sub>-c4#+end<sub>src</sub></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="c1"># Full calculation (requires eOn)</span>
+</span><span data-line="2">snakemake<span class="w"> </span>--configfile<span class="w"> </span>my_system.yaml<span class="w"> </span>-c4
+</span></pre></div>
+</div>
 </section>
 <section id="step-5-check-results">
 <h2>7 Step 5: Check Results<a class="headerlink" href="#step-5-check-results" title="Link to this heading">¶</a></h2>
@@ -407,9 +405,15 @@ data-aria-dark="Switch to auto color mode">
 <h3>8.1 High Barrier (&gt;5 eV)<a class="headerlink" href="#high-barrier-5-ev" title="Link to this heading">¶</a></h3>
 <p>Most likely cause: wrong atom permutation</p>
 <p>Solution:</p>
-<ol class="arabic simple">
-<li><p>Visualize IDPP path: <code class="docutils literal notranslate"><span class="pre">ase</span> <span class="pre">gui</span> <span class="pre">results/idpp/my_reaction/path/*.xyz</span></code></p></li>
-<li><p>Check for atomic collisions</p></li>
+<ol class="arabic">
+<li><p>Write the IDPP path and look for atoms that are too close:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">snakemake<span class="w"> </span>-c1<span class="w"> </span>--configfile<span class="w"> </span>my_system.yaml<span class="w"> </span>--<span class="w"> </span><span class="se">\</span>
+</span><span data-line="2"><span class="w">    </span>results/cache/my_reaction/.validation_done<span class="w"> </span><span class="se">\</span>
+</span><span data-line="3"><span class="w">    </span>results/cache/my_reaction/collision_report.txt
+</span><span data-line="4">ase<span class="w"> </span>gui<span class="w"> </span>results/cache/my_reaction/validation/*.xyz
+</span></pre></div>
+</div>
+</li>
 <li><p>Manually reorder atoms if needed</p></li>
 </ol>
 </section>
@@ -448,7 +452,7 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="5"><span class="w">    </span><span class="nt">use_ira</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </span><span data-line="6">
 </span><span data-line="7"><span class="nt">model</span><span class="p">:</span>
-</span><span data-line="8"><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pet-mad-xs-v1.5.0</span>
+</span><span data-line="8"><span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pet-mad-xs</span>
 </span><span data-line="9"><span class="w">  </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1.5.0</span>
 </span><span data-line="10">
 </span><span data-line="11"><span class="nt">compute</span><span class="p">:</span>
@@ -462,8 +466,9 @@ data-aria-dark="Switch to auto color mode">
 </section>
 <section id="run">
 <h3>9.3 3. Run<a class="headerlink" href="#run" title="Link to this heading">¶</a></h3>
-<p>#+begin<sub>src</sub>bash
-snakemake –configfile formaldehyde/config.yaml -c4#+end<sub>src</sub></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">snakemake<span class="w"> </span>--configfile<span class="w"> </span>formaldehyde/config.yaml<span class="w"> </span>-c4
+</span></pre></div>
+</div>
 </section>
 </section>
 <section id="next-steps">

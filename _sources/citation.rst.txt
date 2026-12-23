@@ -103,8 +103,8 @@ cite:[bigiMetatensorMetatomicFoundational2026]
 See Also
 ~~~~~~~~
 
-- `Main Documentation <../index.rst>`_
+- `Main Documentation <index.rst>`_
 
 - `Tutorials <tutorials/index.rst>`_
 
-- `README <../README.rst>`_
+- `README <https://github.com/HaoZeke/eon_orchestrator#readme>`_

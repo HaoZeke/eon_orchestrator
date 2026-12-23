@@ -58,10 +58,7 @@
                 <span>rgpycrumbs</span>
                 <small>Alignment and visualization tools</small>
               </a></li></ul>
-      </li><li class="link">
-          <a href="https://pypi.org/project/eon-orchestrator/">
-            <span>PyPI</span><i class="i-lucide external-link"></i></a>
-        </li></ul></nav>
+      </li></ul></nav>
       <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="search.html" method="get">
   <input type="text" name="q" placeholder="Search" />
   <kbd>/</kbd>
@@ -133,7 +130,8 @@ data-aria-dark="Switch to auto color mode">
 <li><a class="reference internal" href="#extending-the-workflow">1 Extending the Workflow</a><ul>
 <li><a class="reference internal" href="#adding-new-rules">1.1 Adding New Rules</a></li>
 <li><a class="reference internal" href="#rule-categories">1.2 Rule Categories</a></li>
-<li><a class="reference internal" href="#adding-to-target-rule">1.3 Adding to Target Rule</a></li>
+<li><a class="reference internal" href="#rules-that-evaluate-a-potential">1.3 Rules that Evaluate a Potential</a></li>
+<li><a class="reference internal" href="#adding-to-target-rule">1.4 Adding to Target Rule</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#modifying-parameters">2 Modifying Parameters</a><ul>
@@ -150,7 +148,7 @@ data-aria-dark="Switch to auto color mode">
 </ul>
 </li>
 <li><a class="reference internal" href="#directory-structure">4 Directory Structure</a></li>
-<li><a class="reference internal" href="#conda-environments">5 Conda Environments</a><ul>
+<li><a class="reference internal" href="#environments">5 Environments</a><ul>
 <li><a class="reference internal" href="#adding-dependencies">5.1 Adding Dependencies</a></li>
 </ul>
 </li>
@@ -161,7 +159,8 @@ data-aria-dark="Switch to auto color mode">
 </li>
 <li><a class="reference internal" href="#testing">7 Testing</a><ul>
 <li><a class="reference internal" href="#validate-configuration">7.1 Validate Configuration</a></li>
-<li><a class="reference internal" href="#test-single-system">7.2 Test Single System</a></li>
+<li><a class="reference internal" href="#test-the-potential-selection">7.2 Test the Potential Selection</a></li>
+<li><a class="reference internal" href="#test-single-system">7.3 Test Single System</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#citation">8 Citation</a></li>
@@ -277,35 +276,37 @@ data-aria-dark="Switch to auto color mode">
 <li><p>Have clear docstring explaining purpose</p></li>
 <li><p>Use wildcards for system-agnostic operation</p></li>
 <li><p>Specify inputs/outputs explicitly</p></li>
-<li><p>Use conda environments for reproducibility</p></li>
+<li><p>Take its packages from <code class="docutils literal notranslate"><span class="pre">pixi.toml</span></code></p></li>
 </ol>
 <p>Example rule template:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">rule</span> <span class="n">my_new_rule</span><span class="p">:</span>
-</span><span data-line="2"><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="2"><span class="w">    </span><span class="sd">"""</span>
 </span><span data-line="3"><span class="sd">    Description of what this rule does.</span>
 </span><span data-line="4">
 </span><span data-line="5"><span class="sd">    Inputs:</span>
 </span><span data-line="6"><span class="sd">        - input1: Description</span>
 </span><span data-line="7"><span class="sd">    Outputs:</span>
 </span><span data-line="8"><span class="sd">        - output1: Description</span>
-</span><span data-line="9"><span class="sd">    &quot;&quot;&quot;</span>
+</span><span data-line="9"><span class="sd">    """</span>
 </span><span data-line="10">    <span class="nb">input</span><span class="p">:</span>
-</span><span data-line="11">        <span class="n">input1</span><span class="o">=</span><span class="n">config</span><span class="p">[</span><span class="s1">&#39;paths&#39;</span><span class="p">][</span><span class="s1">&#39;neb&#39;</span><span class="p">]</span> <span class="o">+</span> <span class="s1">&#39;/</span><span class="si">{system}</span><span class="s1">/input.con&#39;</span><span class="p">,</span>
+</span><span data-line="11">        <span class="n">input1</span><span class="o">=</span><span class="n">config</span><span class="p">[</span><span class="s1">'paths'</span><span class="p">][</span><span class="s1">'neb'</span><span class="p">]</span> <span class="o">+</span> <span class="s1">'/</span><span class="si">{system}</span><span class="s1">/input.con'</span><span class="p">,</span>
 </span><span data-line="12">    <span class="n">output</span><span class="p">:</span>
-</span><span data-line="13">        <span class="n">output1</span><span class="o">=</span><span class="n">config</span><span class="p">[</span><span class="s1">&#39;paths&#39;</span><span class="p">][</span><span class="s1">&#39;neb&#39;</span><span class="p">]</span> <span class="o">+</span> <span class="s1">&#39;/</span><span class="si">{system}</span><span class="s1">/output.dat&#39;</span><span class="p">,</span>
+</span><span data-line="13">        <span class="n">output1</span><span class="o">=</span><span class="n">config</span><span class="p">[</span><span class="s1">'paths'</span><span class="p">][</span><span class="s1">'neb'</span><span class="p">]</span> <span class="o">+</span> <span class="s1">'/</span><span class="si">{system}</span><span class="s1">/output.dat'</span><span class="p">,</span>
 </span><span data-line="14">    <span class="n">params</span><span class="p">:</span>
 </span><span data-line="15">        <span class="c1"># Parameters from config</span>
-</span><span data-line="16">        <span class="n">param1</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;my_section&#39;</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;param1&#39;</span><span class="p">,</span> <span class="s1">&#39;default&#39;</span><span class="p">),</span>
+</span><span data-line="16">        <span class="n">param1</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'my_section'</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'param1'</span><span class="p">,</span> <span class="s1">'default'</span><span class="p">),</span>
 </span><span data-line="17">    <span class="n">shell</span><span class="p">:</span>
-</span><span data-line="18"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="18"><span class="w">        </span><span class="sd">"""</span>
 </span><span data-line="19"><span class="sd">        my_command {input.input1} {output.output1} --param {params.param1}</span>
-</span><span data-line="20"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="20"><span class="sd">        """</span>
 </span></pre></div>
 </div>
 </section>
 <section id="rule-categories">
 <h3>1.2 Rule Categories<a class="headerlink" href="#rule-categories" title="Link to this heading">¶</a></h3>
 <ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">potential.smk</span></code> - Potential selection, included before the others</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">eonclient.smk</span></code> - Start of eonclient, check of its result</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">get_model.smk</span></code> - Model retrieval</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">align_endpoints.smk</span></code> - IRA alignment</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">minimize.smk</span></code> - Geometry optimization</p></li>
@@ -315,17 +316,43 @@ data-aria-dark="Switch to auto color mode">
 <li><p><code class="docutils literal notranslate"><span class="pre">validate_path.smk</span></code> - Path validation</p></li>
 </ul>
 </section>
+<section id="rules-that-evaluate-a-potential">
+<h3>1.3 Rules that Evaluate a Potential<a class="headerlink" href="#rules-that-evaluate-a-potential" title="Link to this heading">¶</a></h3>
+<p>No rule names a potential. <code class="docutils literal notranslate"><span class="pre">potential.smk</span></code> resolves the <code class="docutils literal notranslate"><span class="pre">model</span></code> section of the
+configuration to <code class="docutils literal notranslate"><span class="pre">POTENTIAL</span></code>, and a rule that starts eOn uses it like this:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">rule</span> <span class="n">my_eon_rule</span><span class="p">:</span>
+</span><span data-line="2">    <span class="nb">input</span><span class="p">:</span>
+</span><span data-line="3">        <span class="n">structure</span><span class="o">=</span><span class="n">config</span><span class="p">[</span><span class="s1">'paths'</span><span class="p">][</span><span class="s1">'endpoints'</span><span class="p">]</span> <span class="o">+</span> <span class="s1">'/</span><span class="si">{system}</span><span class="s1">/reactant.con'</span><span class="p">,</span>
+</span><span data-line="4">        <span class="n">model</span><span class="o">=</span><span class="n">POTENTIAL</span><span class="p">[</span><span class="s2">"file"</span><span class="p">]</span> <span class="ow">or</span> <span class="p">[],</span>
+</span><span data-line="5">    <span class="n">output</span><span class="p">:</span>
+</span><span data-line="6">        <span class="n">results</span><span class="o">=</span><span class="n">config</span><span class="p">[</span><span class="s1">'paths'</span><span class="p">][</span><span class="s1">'neb'</span><span class="p">]</span> <span class="o">+</span> <span class="s1">'/</span><span class="si">{system}</span><span class="s1">/my_results.dat'</span><span class="p">,</span>
+</span><span data-line="7">    <span class="n">params</span><span class="p">:</span>
+</span><span data-line="8">        <span class="n">potential</span><span class="o">=</span><span class="n">POTENTIAL</span><span class="p">[</span><span class="s2">"sections"</span><span class="p">],</span>
+</span><span data-line="9">    <span class="n">run</span><span class="p">:</span>
+</span><span data-line="10">        <span class="n">write_eon_config</span><span class="p">(</span>
+</span><span data-line="11">            <span class="n">Path</span><span class="p">(</span><span class="s2">"."</span><span class="p">),</span>
+</span><span data-line="12">            <span class="p">{</span>
+</span><span data-line="13">                <span class="s2">"Main"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"job"</span><span class="p">:</span> <span class="s2">"point"</span><span class="p">},</span>
+</span><span data-line="14">                <span class="o">**</span><span class="n">potential_sections</span><span class="p">(</span><span class="n">params</span><span class="o">.</span><span class="n">potential</span><span class="p">,</span> <span class="nb">input</span><span class="o">.</span><span class="n">model</span><span class="p">),</span>
+</span><span data-line="15">            <span class="p">},</span>
+</span><span data-line="16">        <span class="p">)</span>
+</span></pre></div>
+</div>
+<p>To add a potential, add its type to <code class="docutils literal notranslate"><span class="pre">POTENTIALS</span></code> in <code class="docutils literal notranslate"><span class="pre">potential.smk</span></code>, together
+with the eon-schema model of its options in <code class="docutils literal notranslate"><span class="pre">OPTIONS</span></code>. The tests in
+<code class="docutils literal notranslate"><span class="pre">tests/test_potential_switch.py</span></code> check the configuration that every rule writes.</p>
+</section>
 <section id="adding-to-target-rule">
-<h3>1.3 Adding to Target Rule<a class="headerlink" href="#adding-to-target-rule" title="Link to this heading">¶</a></h3>
+<h3>1.4 Adding to Target Rule<a class="headerlink" href="#adding-to-target-rule" title="Link to this heading">¶</a></h3>
 <p>Update <code class="docutils literal notranslate"><span class="pre">rule</span> <span class="pre">all</span></code> in <code class="docutils literal notranslate"><span class="pre">workflow/Snakefile</span></code> to include new outputs:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">rule</span> <span class="nb">all</span><span class="p">:</span>
 </span><span data-line="2">    <span class="nb">input</span><span class="p">:</span>
 </span><span data-line="3">        <span class="n">expand</span><span class="p">(</span>
 </span><span data-line="4">            <span class="p">[</span>
 </span><span data-line="5">                <span class="c1"># Existing outputs...</span>
-</span><span data-line="6">                <span class="n">config</span><span class="p">[</span><span class="s1">&#39;paths&#39;</span><span class="p">][</span><span class="s1">&#39;plots&#39;</span><span class="p">]</span> <span class="o">+</span> <span class="s1">&#39;/</span><span class="si">{system}</span><span class="s1">/my_new_plot.png&#39;</span><span class="p">,</span>
+</span><span data-line="6">                <span class="n">config</span><span class="p">[</span><span class="s1">'paths'</span><span class="p">][</span><span class="s1">'plots'</span><span class="p">]</span> <span class="o">+</span> <span class="s1">'/</span><span class="si">{system}</span><span class="s1">/my_new_plot.png'</span><span class="p">,</span>
 </span><span data-line="7">            <span class="p">],</span>
-</span><span data-line="8">            <span class="n">system</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;systems&#39;</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+</span><span data-line="8">            <span class="n">system</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'systems'</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
 </span><span data-line="9">        <span class="p">)</span>
 </span></pre></div>
 </div>
@@ -338,7 +365,9 @@ data-aria-dark="Switch to auto color mode">
 <ol class="arabic simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">config/config.yaml</span></code> - Global defaults</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">examples/*/config.yaml</span></code> - Example-specific overrides</p></li>
-<li><p>Command-line: <code class="docutils literal notranslate"><span class="pre">--config</span> <span class="pre">systems.my_system.param=value</span></code></p></li>
+<li><p>A second file after <code class="docutils literal notranslate"><span class="pre">--configfile</span></code>, which overrides the first</p></li>
+<li><p>Command line: <code class="docutils literal notranslate"><span class="pre">--config</span> <span class="pre">'neb={optimization:</span> <span class="pre">{images:</span> <span class="pre">24}}'</span></code>, which overrides
+the files. Snakemake passes the values inside the braces on as text.</p></li>
 </ol>
 </section>
 <section id="key-parameters">
@@ -375,7 +404,7 @@ data-aria-dark="Switch to auto color mode">
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plotting.figure</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">zoom_ratio</span></code></p></td>
-<td><p>0.3</p></td>
+<td><p>0.4</p></td>
 <td><p>Structure inset zoom</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">plotting</span></code></p></td>
@@ -392,10 +421,10 @@ data-aria-dark="Switch to auto color mode">
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="c1"># Dry-run to check DAG changes</span>
 </span><span data-line="2">pixi<span class="w"> </span>run<span class="w"> </span>validate
 </span><span data-line="3">
-</span><span data-line="4"><span class="c1"># Run single system</span>
+</span><span data-line="4"><span class="c1"># Run the systems of a configuration, or only what a changed parameter affects</span>
 </span><span data-line="5">snakemake<span class="w"> </span>--configfile<span class="w"> </span>my_config.yaml<span class="w"> </span>-c4
-</span><span data-line="6"><span class="c1"># Force re-run with new params</span>
-</span><span data-line="7">snakemake<span class="w"> </span>--configfile<span class="w"> </span>my_config.yaml<span class="w"> </span>-c4<span class="w"> </span>--use-conda<span class="w"> </span>--rerun-incomplete
+</span><span data-line="6"><span class="c1"># Run everything again</span>
+</span><span data-line="7">snakemake<span class="w"> </span>--configfile<span class="w"> </span>my_config.yaml<span class="w"> </span>-c4<span class="w"> </span>--forceall
 </span></pre></div>
 </div>
 </section>
@@ -407,8 +436,8 @@ data-aria-dark="Switch to auto color mode">
 <p>In your workflow’s <code class="docutils literal notranslate"><span class="pre">Snakefile</span></code>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="c1"># Import NEB Orchestrator as module</span>
 </span><span data-line="2"><span class="n">module</span> <span class="n">neb_orchestrator</span><span class="p">:</span>
-</span><span data-line="3">    <span class="n">snakefile</span><span class="p">:</span> <span class="s2">&quot;path/to/eon_orchestrator/workflow/Snakefile&quot;</span>
-</span><span data-line="4">    <span class="n">config</span><span class="p">:</span> <span class="n">config</span><span class="p">[</span><span class="s2">&quot;neb&quot;</span><span class="p">]</span>  <span class="c1"># Your NEB config section</span>
+</span><span data-line="3">    <span class="n">snakefile</span><span class="p">:</span> <span class="s2">"path/to/eon_orchestrator/workflow/Snakefile"</span>
+</span><span data-line="4">    <span class="n">config</span><span class="p">:</span> <span class="n">config</span><span class="p">[</span><span class="s2">"neb"</span><span class="p">]</span>  <span class="c1"># Your NEB config section</span>
 </span><span data-line="5">
 </span><span data-line="6"><span class="c1"># Use rules from module</span>
 </span><span data-line="7"><span class="n">use</span> <span class="n">rule</span> <span class="o">*</span> <span class="kn">from</span><span class="w"> </span><span class="nn">neb_orchestrator</span> <span class="k">as</span> <span class="n">neb_</span><span class="o">*</span>
@@ -426,16 +455,24 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="6"><span class="w">      </span><span class="nt">use_ira</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </span><span data-line="7">
 </span><span data-line="8"><span class="w">  </span><span class="nt">model</span><span class="p">:</span>
-</span><span data-line="9"><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pet-mad-xs-v1.5.0</span>
+</span><span data-line="9"><span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pet-mad-xs</span>
 </span><span data-line="10"><span class="w">    </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1.5.0</span>
 </span><span data-line="11">
 </span><span data-line="12"><span class="w">  </span><span class="nt">compute</span><span class="p">:</span>
 </span><span data-line="13"><span class="w">    </span><span class="nt">device</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cpu</span><span class="w">  </span><span class="c1"># or cuda</span>
 </span><span data-line="14">
-</span><span data-line="15"><span class="w">  </span><span class="nt">neb</span><span class="p">:</span>
-</span><span data-line="16"><span class="w">    </span><span class="nt">optimization</span><span class="p">:</span>
-</span><span data-line="17"><span class="w">      </span><span class="nt">images</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">18</span>
-</span><span data-line="18"><span class="w">      </span><span class="nt">converged_force</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0514221</span>
+</span><span data-line="15"><span class="w">  </span><span class="nt">paths</span><span class="p">:</span>
+</span><span data-line="16"><span class="w">    </span><span class="nt">models</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">results/models</span>
+</span><span data-line="17"><span class="w">    </span><span class="nt">endpoints</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">results/endpoints</span>
+</span><span data-line="18"><span class="w">    </span><span class="nt">neb</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">results/neb</span>
+</span><span data-line="19"><span class="w">    </span><span class="nt">idpp</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">results/idpp</span>
+</span><span data-line="20"><span class="w">    </span><span class="nt">plots</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">results/plots</span>
+</span><span data-line="21"><span class="w">    </span><span class="nt">cache</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">results/cache</span>
+</span><span data-line="22">
+</span><span data-line="23"><span class="w">  </span><span class="nt">neb</span><span class="p">:</span>
+</span><span data-line="24"><span class="w">    </span><span class="nt">optimization</span><span class="p">:</span>
+</span><span data-line="25"><span class="w">      </span><span class="nt">images</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">18</span>
+</span><span data-line="26"><span class="w">      </span><span class="nt">converged_force</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0514221</span>
 </span></pre></div>
 </div>
 </section>
@@ -444,16 +481,16 @@ data-aria-dark="Switch to auto color mode">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="c1"># Your workflow</span>
 </span><span data-line="2"><span class="n">rule</span> <span class="nb">all</span><span class="p">:</span>
 </span><span data-line="3">    <span class="nb">input</span><span class="p">:</span>
-</span><span data-line="4">        <span class="s2">&quot;analysis/my_reaction/summary.txt&quot;</span>
+</span><span data-line="4">        <span class="s2">"analysis/my_reaction/summary.txt"</span>
 </span><span data-line="5">
 </span><span data-line="6"><span class="c1"># Run NEB first</span>
 </span><span data-line="7"><span class="n">rule</span> <span class="n">run_neb</span><span class="p">:</span>
 </span><span data-line="8">    <span class="nb">input</span><span class="p">:</span>
 </span><span data-line="9">        <span class="n">neb_results</span><span class="o">=</span><span class="n">rules</span><span class="o">.</span><span class="n">neb_run_neb</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">results_dat</span>
 </span><span data-line="10">    <span class="n">output</span><span class="p">:</span>
-</span><span data-line="11">        <span class="s2">&quot;analysis/</span><span class="si">{system}</span><span class="s2">/summary.txt&quot;</span>
+</span><span data-line="11">        <span class="s2">"analysis/</span><span class="si">{system}</span><span class="s2">/summary.txt"</span>
 </span><span data-line="12">    <span class="n">script</span><span class="p">:</span>
-</span><span data-line="13">        <span class="s2">&quot;scripts/analyze_neb.py&quot;</span>
+</span><span data-line="13">        <span class="s2">"scripts/analyze_neb.py"</span>
 </span></pre></div>
 </div>
 </section>
@@ -467,9 +504,9 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="6">    <span class="nb">input</span><span class="p">:</span>
 </span><span data-line="7">        <span class="n">neb_run_neb</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">results_dat</span>
 </span><span data-line="8">    <span class="n">output</span><span class="p">:</span>
-</span><span data-line="9">        <span class="s2">&quot;plots/</span><span class="si">{system}</span><span class="s2">/custom.png&quot;</span>
+</span><span data-line="9">        <span class="s2">"plots/</span><span class="si">{system}</span><span class="s2">/custom.png"</span>
 </span><span data-line="10">    <span class="n">script</span><span class="p">:</span>
-</span><span data-line="11">        <span class="s2">&quot;scripts/my_viz.py&quot;</span>
+</span><span data-line="11">        <span class="s2">"scripts/my_viz.py"</span>
 </span></pre></div>
 </div>
 </section>
@@ -478,47 +515,41 @@ data-aria-dark="Switch to auto color mode">
 <h2>4 Directory Structure<a class="headerlink" href="#directory-structure" title="Link to this heading">¶</a></h2>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">workflow/
 </span><span data-line="2">├── Snakefile              # Main entry point, rule all
-</span><span data-line="3">├── rules/
-</span><span data-line="4">│   ├── get_model.smk      # Model retrieval
-</span><span data-line="5">│   ├── align_endpoints.smk # IRA alignment
-</span><span data-line="6">│   ├── minimize.smk       # Endpoint minimization
-</span><span data-line="7">│   ├── generate_idpp.smk  # IDPP path (optional)
-</span><span data-line="8">│   ├── run_neb.smk        # NEB optimization
-</span><span data-line="9">│   ├── visualize.smk      # Plotting
-</span><span data-line="10">│   └── validate_path.smk  # Path validation
-</span><span data-line="11">└── envs/
-</span><span data-line="12">    ├── model.yaml         # Model retrieval env
-</span><span data-line="13">    ├── alignment.yaml     # IRA alignment env
-</span><span data-line="14">    ├── minimize.yaml      # Minimization env
-</span><span data-line="15">    ├── idpp.yaml          # IDPP env
-</span><span data-line="16">    ├── neb.yaml           # NEB optimization env
-</span><span data-line="17">    └── visualize.yaml     # Plotting env
+</span><span data-line="3">└── rules/
+</span><span data-line="4">    ├── potential.smk      # Potential selection
+</span><span data-line="5">    ├── eonclient.smk      # Start of eonclient, check of its result
+</span><span data-line="6">    ├── get_model.smk      # Model retrieval
+</span><span data-line="7">    ├── align_endpoints.smk # IRA alignment
+</span><span data-line="8">    ├── minimize.smk       # Endpoint minimization
+</span><span data-line="9">    ├── generate_idpp.smk  # IDPP path (optional)
+</span><span data-line="10">    ├── run_neb.smk        # NEB optimization
+</span><span data-line="11">    ├── visualize.smk      # Plotting
+</span><span data-line="12">    └── validate_path.smk  # Path validation
 </span></pre></div>
 </div>
 </section>
-<section id="conda-environments">
-<h2>5 Conda Environments<a class="headerlink" href="#conda-environments" title="Link to this heading">¶</a></h2>
-<p>Each rule has its own environment in <code class="docutils literal notranslate"><span class="pre">workflow/envs/*.yaml</span></code>. Environments are:</p>
-<ul class="simple">
-<li><p>Minimal (only required dependencies)</p></li>
-<li><p>Pinned to specific versions for reproducibility</p></li>
-<li><p>Automatically managed by Snakemake <code class="docutils literal notranslate"><span class="pre">--use-conda</span></code></p></li>
-</ul>
+<section id="environments">
+<h2>5 Environments<a class="headerlink" href="#environments" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pixi.toml</span></code> holds the packages of all rules, and <code class="docutils literal notranslate"><span class="pre">pixi.lock</span></code> their exact
+versions:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">default</span></code></dt><dd><p>Validation, alignment, plots and tests</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">eon</span></code></dt><dd><p>The same with eOn and the packages of the metatomic models</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">docs</span></code></dt><dd><p>The same as <code class="docutils literal notranslate"><span class="pre">default</span></code> with the tools that build the documentation</p>
+</dd>
+</dl>
 <section id="adding-dependencies">
 <h3>5.1 Adding Dependencies<a class="headerlink" href="#adding-dependencies" title="Link to this heading">¶</a></h3>
-<p>Edit the appropriate <code class="docutils literal notranslate"><span class="pre">workflow/envs/*.yaml</span></code>:</p>
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">neb-optimization</span>
-</span><span data-line="2"><span class="nt">channels</span><span class="p">:</span>
-</span><span data-line="3"><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">conda-forge</span>
-</span><span data-line="4"><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">metatensor</span>
-</span><span data-line="5"><span class="nt">dependencies</span><span class="p">:</span>
-</span><span data-line="6"><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">python=3.11</span>
-</span><span data-line="7"><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pip</span>
-</span><span data-line="8"><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pip</span><span class="p">:</span>
-</span><span data-line="9"><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">eonclient&gt;=0.1.0</span>
-</span><span data-line="10"><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">your-new-package&gt;=1.0.0</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="c1"># For every rule</span>
+</span><span data-line="2">pixi<span class="w"> </span>add<span class="w"> </span>your-new-package
+</span><span data-line="3">
+</span><span data-line="4"><span class="c1"># Only for the rules that evaluate a potential</span>
+</span><span data-line="5">pixi<span class="w"> </span>add<span class="w"> </span>--feature<span class="w"> </span>eon<span class="w"> </span>your-new-package
 </span></pre></div>
 </div>
+<p>Both commands take <code class="docutils literal notranslate"><span class="pre">--pypi</span></code> for a package of PyPI.</p>
 </section>
 </section>
 <section id="debugging">
@@ -539,11 +570,8 @@ data-aria-dark="Switch to auto color mode">
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">RuleException</span></code></p></td>
 <td><p>Check rule docstring for expected inputs</p></td>
 </tr>
-<tr class="row-even"><td><p>Conda env fails</p></td>
-<td><p>Run <code class="docutils literal notranslate"><span class="pre">snakemake</span> <span class="pre">--conda-create-envs-only</span></code> first</p></td>
-</tr>
-<tr class="row-odd"><td><p>Plotting fails</p></td>
-<td><p>Check <code class="docutils literal notranslate"><span class="pre">RGPYCRUMBS_AUTO_DEPS=1</span></code> is set</p></td>
+<tr class="row-even"><td><p>Plotting fails</p></td>
+<td><p>Run it in a pixi environment, which holds the plotting packages</p></td>
 </tr>
 </tbody>
 </table>
@@ -552,12 +580,10 @@ data-aria-dark="Switch to auto color mode">
 <section id="verbose-output">
 <h3>6.2 Verbose Output<a class="headerlink" href="#verbose-output" title="Link to this heading">¶</a></h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="c1"># Show full traceback</span>
-</span><span data-line="2">snakemake<span class="w"> </span>--configfile<span class="w"> </span>config.yaml<span class="w"> </span>-c4<span class="w"> </span>--use-conda<span class="w"> </span>--verbose
+</span><span data-line="2">snakemake<span class="w"> </span>--configfile<span class="w"> </span>config.yaml<span class="w"> </span>-c4<span class="w"> </span>--verbose
 </span><span data-line="3">
-</span><span data-line="4"><span class="c1"># Show conda env creation</span>
-</span><span data-line="5">snakemake<span class="w"> </span>--conda-create-envs-only
-</span><span data-line="6"><span class="c1"># Dry-run with reasons</span>
-</span><span data-line="7">snakemake<span class="w"> </span>-n<span class="w"> </span>--configfile<span class="w"> </span>config.yaml<span class="w"> </span>--reason
+</span><span data-line="4"><span class="c1"># Show why each job would run</span>
+</span><span data-line="5">snakemake<span class="w"> </span>-n<span class="w"> </span>--configfile<span class="w"> </span>config.yaml
 </span></pre></div>
 </div>
 </section>
@@ -574,8 +600,18 @@ data-aria-dark="Switch to auto color mode">
 </span></pre></div>
 </div>
 </section>
+<section id="test-the-potential-selection">
+<h3>7.2 Test the Potential Selection<a class="headerlink" href="#test-the-potential-selection" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="c1"># Configuration of every rule for every potential, no eOn needed</span>
+</span><span data-line="2">pixi<span class="w"> </span>run<span class="w"> </span><span class="nb">test</span>
+</span><span data-line="3">
+</span><span data-line="4"><span class="c1"># Also runs the examples that need no model with eOn</span>
+</span><span data-line="5">pixi<span class="w"> </span>run<span class="w"> </span>-e<span class="w"> </span>eon<span class="w"> </span><span class="nb">test</span>
+</span></pre></div>
+</div>
+</section>
 <section id="test-single-system">
-<h3>7.2 Test Single System<a class="headerlink" href="#test-single-system" title="Link to this heading">¶</a></h3>
+<h3>7.3 Test Single System<a class="headerlink" href="#test-single-system" title="Link to this heading">¶</a></h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="c1"># Run HCN example (fastest)</span>
 </span><span data-line="2">pixi<span class="w"> </span>run<span class="w"> </span>-e<span class="w"> </span>eon<span class="w"> </span>hcn
 </span><span data-line="3">
@@ -589,7 +625,7 @@ data-aria-dark="Switch to auto color mode">
 <section id="citation">
 <h2>8 Citation<a class="headerlink" href="#citation" title="Link to this heading">¶</a></h2>
 <p>When extending or using this workflow:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1">R. Goswami, M. Gunde, and H. Jónsson, &quot;Enhanced climbing image nudged elastic band method with hessian eigenmode alignment,&quot; arXiv:2601.12630, Jan. 2026. doi: `10.48550/arXiv.2601.12630 &lt;https://doi.org/10.48550/arXiv.2601.12630&gt;`_.
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1">R. Goswami, M. Gunde, and H. Jónsson, "Enhanced climbing image nudged elastic band method with hessian eigenmode alignment," arXiv:2601.12630, Jan. 2026. doi: `10.48550/arXiv.2601.12630 &lt;https://doi.org/10.48550/arXiv.2601.12630&gt;`_.
 </span></pre></div>
 </div>
 </section>
@@ -602,7 +638,7 @@ data-aria-dark="Switch to auto color mode">
 <li><p>Copy example config: <code class="docutils literal notranslate"><span class="pre">cp</span> <span class="pre">examples/hcn_isom/config.yaml</span> <span class="pre">my_system.yaml</span></code></p></li>
 <li><p>Edit paths and system name</p></li>
 <li><p>Validate: <code class="docutils literal notranslate"><span class="pre">snakemake</span> <span class="pre">--configfile</span> <span class="pre">my_system.yaml</span> <span class="pre">-n</span></code></p></li>
-<li><p>Run: <code class="docutils literal notranslate"><span class="pre">snakemake</span> <span class="pre">--configfile</span> <span class="pre">my_system.yaml</span> <span class="pre">-c4</span> <span class="pre">--use-conda</span></code></p></li>
+<li><p>Run: <code class="docutils literal notranslate"><span class="pre">snakemake</span> <span class="pre">--configfile</span> <span class="pre">my_system.yaml</span> <span class="pre">-c4</span></code></p></li>
 </ol>
 </section>
 <section id="common-mistakes">

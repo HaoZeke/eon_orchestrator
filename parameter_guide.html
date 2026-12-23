@@ -58,10 +58,7 @@
                 <span>rgpycrumbs</span>
                 <small>Alignment and visualization tools</small>
               </a></li></ul>
-      </li><li class="link">
-          <a href="https://pypi.org/project/eon-orchestrator/">
-            <span>PyPI</span><i class="i-lucide external-link"></i></a>
-        </li></ul></nav>
+      </li></ul></nav>
       <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="search.html" method="get">
   <input type="text" name="q" placeholder="Search" />
   <kbd>/</kbd>
@@ -391,7 +388,7 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="2">        ↓
 </span><span data-line="3">Run workflow with default parameters
 </span><span data-line="4">        ↓
-</span><span data-line="5">Visualize IDPP path (ase gui results/idpp/*/path/*.xyz)
+</span><span data-line="5">Visualize IDPP path (ase gui results/cache/*/validation/*.xyz)
 </span><span data-line="6">        ↓
 </span><span data-line="7">    ┌───┴───┐
 </span><span data-line="8">    │       │
@@ -462,16 +459,19 @@ data-aria-dark="Switch to auto color mode">
 <section id="current-best-approach">
 <h3>5.4 Current Best Approach**<a class="headerlink" href="#current-best-approach" title="Link to this heading">¶</a></h3>
 <p>Simple grid search with visual inspection:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="c1"># Try 3 kmax values</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="c1"># Try 3 kmax values, each with its own results</span>
 </span><span data-line="2"><span class="k">for</span><span class="w"> </span>kmax<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">1</span>.5<span class="w"> </span><span class="m">2</span>.0<span class="w"> </span><span class="m">2</span>.5<span class="p">;</span><span class="w"> </span><span class="k">do</span>
-</span><span data-line="3"><span class="w">    </span>snakemake<span class="w"> </span>--config<span class="w"> </span>alignment.kmax<span class="o">=</span><span class="nv">$kmax</span><span class="w"> </span><span class="se">\</span>
-</span><span data-line="4"><span class="w">              </span>--wildcards<span class="w"> </span><span class="nv">system</span><span class="o">=</span>YourSystem
-</span><span data-line="5"><span class="k">done</span>
-</span><span data-line="6">
-</span><span data-line="7"><span class="c1"># Inspect all 3 paths</span>
-</span><span data-line="8">ase<span class="w"> </span>gui<span class="w"> </span>results/idpp/YourSystem_kmax*/path/*.xyz
+</span><span data-line="3"><span class="w">    </span><span class="nv">results</span><span class="o">=</span>results/kmax_<span class="nv">$kmax</span>
+</span><span data-line="4"><span class="w">    </span>snakemake<span class="w"> </span>-c4<span class="w"> </span>--configfile<span class="w"> </span>my_config.yaml<span class="w"> </span><span class="se">\</span>
+</span><span data-line="5"><span class="w">              </span>--config<span class="w"> </span><span class="s2">"alignment={kmax: </span><span class="nv">$kmax</span><span class="s2">}"</span><span class="w"> </span><span class="se">\</span>
+</span><span data-line="6"><span class="w">                       </span><span class="s2">"paths={endpoints: </span><span class="nv">$results</span><span class="s2">/endpoints, idpp: </span><span class="nv">$results</span><span class="s2">/idpp, cache: </span><span class="nv">$results</span><span class="s2">/cache}"</span><span class="w"> </span><span class="se">\</span>
+</span><span data-line="7"><span class="w">              </span>--<span class="w"> </span><span class="nv">$results</span>/cache/YourSystem/.validation_done
+</span><span data-line="8"><span class="k">done</span>
 </span><span data-line="9">
-</span><span data-line="10"><span class="c1"># Pick best, run full NEB</span>
+</span><span data-line="10"><span class="c1"># Inspect all 3 paths</span>
+</span><span data-line="11">ase<span class="w"> </span>gui<span class="w"> </span>results/kmax_1.5/cache/YourSystem/validation/*.xyz<span class="w">  </span><span class="c1"># and 2.0, 2.5</span>
+</span><span data-line="12">
+</span><span data-line="13"><span class="c1"># Pick best, run full NEB</span>
 </span></pre></div>
 </div>
 <p>Time: 3 × NEB runtime + 10 min inspection</p>
@@ -572,7 +572,7 @@ data-aria-dark="Switch to auto color mode">
 </section>
 <section id="problem-neb-doesn-t-converge">
 <h3>7.3 Problem: NEB doesn’t converge**<a class="headerlink" href="#problem-neb-doesn-t-converge" title="Link to this heading">¶</a></h3>
-<p><strong>Symptoms</strong>: Max iterations reached, forces still high</p>
+<p><strong>Symptoms</strong>: The workflow stops with <code class="docutils literal notranslate"><span class="pre">BAD_MAX_ITERATIONS</span></code>, forces still high</p>
 <p><strong>Solutions</strong>:</p>
 <ol class="arabic simple">
 <li><p>Increase max<sub>iterations</sub>(2000, 3000)</p></li>
@@ -606,8 +606,8 @@ data-aria-dark="Switch to auto color mode">
 <section id="see-also">
 <h2>9 See Also<a class="headerlink" href="#see-also" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p><a class="reference external" href="devnotes.rst">Permutation Sensitivity</a> - Detailed discussion of alignment limitations</p></li>
-<li><p><a class="reference external" href="../examples/wip/claisen/README.rst">Claisen Example</a> - Case study in permutation challenges</p></li>
+<li><p><a class="reference external" href="https://github.com/HaoZeke/eon_orchestrator#readme">README</a>, section “Permutation Sensitivity” - Limitations of the alignment</p></li>
+<li><p><a class="reference external" href="https://github.com/HaoZeke/eon_orchestrator/blob/main/examples/wip/claisen/README.org">Claisen Example</a> - Case study in permutation challenges</p></li>
 <li><p><a class="reference external" href="https://rgpycrumbs.rgoswami.me">rgpycrumbs documentation</a> - IRA alignment implementation details</p></li>
 </ul>
 </section>

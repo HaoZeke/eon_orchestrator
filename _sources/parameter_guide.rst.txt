@@ -370,6 +370,6 @@ Time: 3 × NEB runtime + 10 min inspection
 
 - `README <https://github.com/HaoZeke/eon_orchestrator#readme>`_, section "Permutation Sensitivity" - Limitations of the alignment
 
-- `Claisen Example <https://github.com/HaoZeke/eon_orchestrator/blob/main/examples/wip/claisen/README.org>`_ - Case study in permutation challenges
+- `Claisen Example <https://github.com/HaoZeke/eon_orchestrator/blob/main/examples/claisen/README.org>`_ - Ranks the atom assignment before a band
 
 - `rgpycrumbs documentation <https://rgpycrumbs.rgoswami.me>`_ - IRA alignment implementation details

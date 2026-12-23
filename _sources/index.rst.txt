@@ -4,7 +4,7 @@ NEB Orchestrator
 ================
 
 :Author: `Rohit Goswami <https://rgoswami.me>`_
-:Version: 0.2.0
+:Version: 0.3.0
 :License: MIT
 
 .. container:: badges

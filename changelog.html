@@ -128,28 +128,34 @@ data-aria-dark="Switch to auto color mode">
     </button>
     <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
 <li><a class="reference internal" href="#id1">1 Changelog</a></li>
-<li><a class="reference internal" href="#id2">2 [0.2.0] - 2026-12-23</a><ul>
+<li><a class="reference internal" href="#id2">2 [0.3.0] - 2026-12-23</a><ul>
 <li><a class="reference internal" href="#added">2.1 Added</a></li>
-<li><a class="reference internal" href="#changed">2.2 Changed</a></li>
-<li><a class="reference internal" href="#removed">2.3 Removed</a></li>
-<li><a class="reference internal" href="#fixed">2.4 Fixed</a></li>
+<li><a class="reference internal" href="#removed">2.2 Removed</a></li>
+<li><a class="reference internal" href="#fixed">2.3 Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id3">3 [0.1.0] - 2026-03-13</a><ul>
+<li><a class="reference internal" href="#id3">3 [0.2.0] - 2026-12-23</a><ul>
 <li><a class="reference internal" href="#id4">3.1 Added</a></li>
+<li><a class="reference internal" href="#changed">3.2 Changed</a></li>
+<li><a class="reference internal" href="#id5">3.3 Removed</a></li>
+<li><a class="reference internal" href="#id6">3.4 Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#version-history">4 Version History</a></li>
-<li><a class="reference internal" href="#upcoming-features-roadmap">5 Upcoming Features (Roadmap)</a><ul>
-<li><a class="reference internal" href="#planned">5.1 Planned</a></li>
-<li><a class="reference internal" href="#under-consideration">5.2 Under Consideration</a></li>
+<li><a class="reference internal" href="#id7">4 [0.1.0] - 2026-03-13</a><ul>
+<li><a class="reference internal" href="#id8">4.1 Added</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#migration-guide">6 Migration Guide</a><ul>
-<li><a class="reference internal" href="#from-v0-1-0-to-v0-2-0">6.1 From v0.1.0 to v0.2.0</a></li>
+<li><a class="reference internal" href="#version-history">5 Version History</a></li>
+<li><a class="reference internal" href="#upcoming-features-roadmap">6 Upcoming Features (Roadmap)</a><ul>
+<li><a class="reference internal" href="#planned">6.1 Planned</a></li>
+<li><a class="reference internal" href="#under-consideration">6.2 Under Consideration</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#contributors">7 Contributors</a></li>
+<li><a class="reference internal" href="#migration-guide">7 Migration Guide</a><ul>
+<li><a class="reference internal" href="#from-v0-1-0-to-v0-2-0">7.1 From v0.1.0 to v0.2.0</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#contributors">8 Contributors</a></li>
 </ul>
 </div><a class="js-repo-stats repo-stats flex items-center" href="https://github.com/HaoZeke/eon_orchestrator"
   data-type="github" data-user="HaoZeke" data-repo="eon_orchestrator">
@@ -254,9 +260,33 @@ data-aria-dark="Switch to auto color mode">
 and this project adheres to <a class="reference external" href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
 </section>
 <section id="id2">
-<h2>2 [0.2.0] - 2026-12-23<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<h2>2 [0.3.0] - 2026-12-23<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <section id="added">
 <h3>2.1 Added<a class="headerlink" href="#added" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Example of the Claisen rearrangement. Assignments are one linear sum
+assignment per element, each candidate is superposed by a proper rotation,
+and the candidates are ranked by the energy of the Cartesian midpoint.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tblite</span></code> in the default environment, so that ranking can use GFN2-xTB.</p></li>
+</ul>
+</section>
+<section id="removed">
+<h3>2.2 Removed<a class="headerlink" href="#removed" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>The unfinished Claisen example directory is removed.</p></li>
+</ul>
+</section>
+<section id="fixed">
+<h3>2.3 Fixed<a class="headerlink" href="#fixed" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">CITATION.cff</span></code> has the ORCID of the author. It named a record that does not exist.</p></li>
+</ul>
+</section>
+</section>
+<section id="id3">
+<h2>3 [0.2.0] - 2026-12-23<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<section id="id4">
+<h3>3.1 Added<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">model.type</span></code> selects the potential of every rule: PET-MAD (<code class="docutils literal notranslate"><span class="pre">pet-mad</span></code>,
 <code class="docutils literal notranslate"><span class="pre">pet-mad-xs</span></code>, <code class="docutils literal notranslate"><span class="pre">pet-mad-s</span></code>, <code class="docutils literal notranslate"><span class="pre">pet-mad-m</span></code>), any other <code class="docutils literal notranslate"><span class="pre">lab-cosmo/upet</span></code> checkpoint
@@ -269,7 +299,7 @@ Lennard-Jones (<code class="docutils literal notranslate"><span class="pre">lj</
 </ul>
 </section>
 <section id="changed">
-<h3>2.2 Changed<a class="headerlink" href="#changed" title="Link to this heading">¶</a></h3>
+<h3>3.2 Changed<a class="headerlink" href="#changed" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>An unknown <code class="docutils literal notranslate"><span class="pre">model.type</span></code>, a missing <code class="docutils literal notranslate"><span class="pre">version</span></code>, <code class="docutils literal notranslate"><span class="pre">name</span></code> or <code class="docutils literal notranslate"><span class="pre">path</span></code> and a wrong
 option stop the workflow before any job starts. <code class="docutils literal notranslate"><span class="pre">model.type</span></code> had no effect
@@ -290,16 +320,16 @@ releases</p></li>
 need</p></li>
 </ul>
 </section>
-<section id="removed">
-<h3>2.3 Removed<a class="headerlink" href="#removed" title="Link to this heading">¶</a></h3>
+<section id="id5">
+<h3>3.3 Removed<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>The rules <code class="docutils literal notranslate"><span class="pre">prepare_endpoints</span></code>, <code class="docutils literal notranslate"><span class="pre">run_neb_for_system</span></code> and
 <code class="docutils literal notranslate"><span class="pre">visualize_for_system</span></code>, which Snakemake refused to run. The README names the
 file that ends each stage instead.</p></li>
 </ul>
 </section>
-<section id="fixed">
-<h3>2.4 Fixed<a class="headerlink" href="#fixed" title="Link to this heading">¶</a></h3>
+<section id="id6">
+<h3>3.4 Fixed<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>The model conversion no longer moves every <code class="docutils literal notranslate"><span class="pre">.pt</span></code> file of the working directory</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">clean</span></code>, <code class="docutils literal notranslate"><span class="pre">clean_models</span></code> and <code class="docutils literal notranslate"><span class="pre">clean_neb</span></code> stopped with a <code class="docutils literal notranslate"><span class="pre">NameError</span></code></p></li>
@@ -312,10 +342,10 @@ The collision check now compares every pair of atoms with its limits.</p></li>
 </ul>
 </section>
 </section>
-<section id="id3">
-<h2>3 [0.1.0] - 2026-03-13<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
-<section id="id4">
-<h3>3.1 Added<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<section id="id7">
+<h2>4 [0.1.0] - 2026-03-13<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
+<section id="id8">
+<h3>4.1 Added<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Initial release</p></li>
 <li><p>Core workflow orchestration</p></li>
@@ -335,7 +365,7 @@ The collision check now compares every pair of atoms with its limits.</p></li>
 </section>
 </section>
 <section id="version-history">
-<h2>4 Version History<a class="headerlink" href="#version-history" title="Link to this heading">¶</a></h2>
+<h2>5 Version History<a class="headerlink" href="#version-history" title="Link to this heading">¶</a></h2>
 <div class="table-wrapper docutils container">
 <table class="docutils align-default">
 <thead>
@@ -345,11 +375,15 @@ The collision check now compares every pair of atoms with its limits.</p></li>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>0.2.0</p></td>
+<tr class="row-even"><td><p>0.3.0</p></td>
+<td><p>2026-12-23</p></td>
+<td><p>Atom assignment and ranking for the Claisen rearrangement</p></td>
+</tr>
+<tr class="row-odd"><td><p>0.2.0</p></td>
 <td><p>2026-12-23</p></td>
 <td><p>One setting selects the potential of every rule</p></td>
 </tr>
-<tr class="row-odd"><td><p>0.1.0</p></td>
+<tr class="row-even"><td><p>0.1.0</p></td>
 <td><p>2026-03-13</p></td>
 <td><p>Initial release</p></td>
 </tr>
@@ -358,9 +392,9 @@ The collision check now compares every pair of atoms with its limits.</p></li>
 </div>
 </section>
 <section id="upcoming-features-roadmap">
-<h2>5 Upcoming Features (Roadmap)<a class="headerlink" href="#upcoming-features-roadmap" title="Link to this heading">¶</a></h2>
+<h2>6 Upcoming Features (Roadmap)<a class="headerlink" href="#upcoming-features-roadmap" title="Link to this heading">¶</a></h2>
 <section id="planned">
-<h3>5.1 Planned<a class="headerlink" href="#planned" title="Link to this heading">¶</a></h3>
+<h3>6.1 Planned<a class="headerlink" href="#planned" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>DFT single-point validation step</p></li>
 <li><p>Multiple model ensemble support</p></li>
@@ -370,7 +404,7 @@ The collision check now compares every pair of atoms with its limits.</p></li>
 </ul>
 </section>
 <section id="under-consideration">
-<h3>5.2 Under Consideration<a class="headerlink" href="#under-consideration" title="Link to this heading">¶</a></h3>
+<h3>6.2 Under Consideration<a class="headerlink" href="#under-consideration" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>QM/MM support for enzymatic systems</p></li>
 <li><p>Surface reaction templates</p></li>
@@ -381,9 +415,9 @@ The collision check now compares every pair of atoms with its limits.</p></li>
 </section>
 </section>
 <section id="migration-guide">
-<h2>6 Migration Guide<a class="headerlink" href="#migration-guide" title="Link to this heading">¶</a></h2>
+<h2>7 Migration Guide<a class="headerlink" href="#migration-guide" title="Link to this heading">¶</a></h2>
 <section id="from-v0-1-0-to-v0-2-0">
-<h3>6.1 From v0.1.0 to v0.2.0<a class="headerlink" href="#from-v0-1-0-to-v0-2-0" title="Link to this heading">¶</a></h3>
+<h3>7.1 From v0.1.0 to v0.2.0<a class="headerlink" href="#from-v0-1-0-to-v0-2-0" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">model.type</span></code> now has an effect. v0.1.0 used the checkpoint in <code class="docutils literal notranslate"><span class="pre">model.name</span></code>,
 whatever <code class="docutils literal notranslate"><span class="pre">type</span></code> said. A PET-MAD release needs <code class="docutils literal notranslate"><span class="pre">type</span></code> and <code class="docutils literal notranslate"><span class="pre">version</span></code> only. For
@@ -400,7 +434,7 @@ last band in <code class="docutils literal notranslate"><span class="pre">result
 </section>
 </section>
 <section id="contributors">
-<h2>7 Contributors<a class="headerlink" href="#contributors" title="Link to this heading">¶</a></h2>
+<h2>8 Contributors<a class="headerlink" href="#contributors" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Built on eOn (<a class="reference external" href="https://eondocs.org">https://eondocs.org</a>)</p></li>
 <li><p>Uses PET-MAD (<a class="reference external" href="https://huggingface.co/lab-cosmo/pet-mad">https://huggingface.co/lab-cosmo/pet-mad</a>)</p></li>

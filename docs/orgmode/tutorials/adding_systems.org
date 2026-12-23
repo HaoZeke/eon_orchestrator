@@ -102,7 +102,8 @@ Expected output: Shows ~10 jobs in DAG
 
 #+begin_src bash
 # Full calculation (requires eOn)
-snakemake --configfile my_system.yaml -c4#+end_src
+snakemake --configfile my_system.yaml -c4
+#+end_src
 
 * Step 5: Check Results
 
@@ -194,7 +195,8 @@ neb:
 ** 3. Run
 
 #+begin_src bash
-snakemake --configfile formaldehyde/config.yaml -c4#+end_src
+snakemake --configfile formaldehyde/config.yaml -c4
+#+end_src
 
 * Next Steps
 

@@ -89,6 +89,5 @@ Alanine dipeptide demonstrates:
 
 * References
 
-- Alanine dipeptide benchmark: [[https://doi.org/10.1021/jp049114s][J. Phys. Chem. B 2004, 108, 10066]]
 - Ramachandran plot: [[https://doi.org/10.1016/S0022-2836(63)80023-6][J. Mol. Biol. 1963, 7, 95]]
 - IRA alignment: rgpycrumbs documentation

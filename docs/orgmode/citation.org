@@ -2,7 +2,6 @@
 #+AUTHOR: [[https://rgoswami.me][Rohit Goswami]]
 #+EMAIL: rgoswami@ieee.org
 #+OPTIONS: toc:nil num:nil
-#+BIBLIOGRAPHY: ~/Documents/zotLib.bib
 
 * How to Cite NEB Orchestrator
 
@@ -86,6 +85,6 @@ cite:[bigiMetatensorMetatomicFoundational2026]
 
 ** See Also
 
-- [[file:../index.org][Main Documentation]]
+- [[file:index.org][Main Documentation]]
 - [[file:tutorials/index.org][Tutorials]]
-- [[file:../README.org][README]]
+- [[https://github.com/HaoZeke/eon_orchestrator#readme][README]]

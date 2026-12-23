@@ -44,7 +44,7 @@ The included screen_permutations.py script:
 For complex reactions:
 1. Run IRA alignment (workflow handles this automatically)
 2. Generate IDPP path (workflow handles this)
-3. *Visually inspect* the path: =ase gui results/idpp/*/path/*.xyz=
+3. *Visually inspect* the path: =ase gui results/cache/*/validation/*.xyz=
 4. Check for atomic collisions or unphysical geometries
 5. If path looks wrong, try different IRA kmax values (1.5, 2.0, 3.0)
 6. Consider manual permutation based on chemical intuition

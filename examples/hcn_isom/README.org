@@ -57,7 +57,7 @@ systems:
 
 #+begin_src bash
 cd ../../  # Back to eon_orchestrator root
-snakemake --configfile my_hcn_config.yaml -c4 --use-conda
+snakemake --configfile my_hcn_config.yaml -c4
 #+end_src
 
 * Expected Results
@@ -152,12 +152,12 @@ rule analyze_hcn:
 #+end_src
 
 For complete module usage instructions, see:
-- [[file:../../docs/orgmode/tutorials/module-usage.org][Module Usage Tutorial]]
+- [[file:../../docs/orgmode/devnotes.org][Developer Notes]] → Using as Snakemake Module
 - [[file:../../README.org][Main README]] → Documentation section
 
 
 * Related Examples
 
 For complex reactions with non-trivial atom mapping (e.g., bond breaking,
-sigmatropic rearrangements), see [[file:../claisen/README.org][the Claisen rearrangement example]], which
+sigmatropic rearrangements), see [[file:../wip/claisen/README.org][the Claisen rearrangement example]], which
 demonstrates permutation screening.

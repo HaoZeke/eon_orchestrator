@@ -20,9 +20,9 @@ client/NudgedElasticBand.cpp in the eOn repository.
 References
 ----------
 - CI-NEB: https://doi.org/10.1063/1.1329672
-- Energy-weighted springs: https://doi.org/10.1021/acs.jpclett.1c00465
-- SIDPP: https://doi.org/10.1063/5.0209692
-- MMF: https://doi.org/10.1063/1.2140273
+- Energy-weighted springs: https://doi.org/10.1021/acs.jctc.1c00462
+- SIDPP: https://doi.org/10.1021/acs.jctc.3c01111
+- MMF: https://doi.org/10.1063/1.480097
 """
 
 from pathlib import Path

@@ -152,12 +152,14 @@ To quickly validate your installation, run the HCN isomerization example:
 snakemake --configfile examples/hcn_isom/config.yaml -n
 #+end_src
 
-This dry-run should show a DAG with ~10 jobs including:
+This dry-run should show a DAG with 10 jobs:
 - =get_upet_model=: Download the PET-MAD model
-- =align_endpoints=: IRA alignment for reactant and product
-- =minimize_endpoints=: Minimize both endpoints
+- =align_endpoints_pre=, =align_endpoints_post=: Align the product with the
+  reactant, before and after the minimization
+- =minimize_endpoints=: Minimize the endpoints, one job each
 - =run_neb=: NEB optimization
-- =visualize=: Generate 4 plots (1D path, index, RMSD, 2D landscape)
+- =plot_neb_1d_path=, =plot_neb_1d_index=, =plot_neb_2d_rmsd=: One plot each
+- =all=: Collect the results
 
 *Note*: Full execution requires the =eon= pixi environment:
 =pixi run -e eon hcn= runs the HCN example end-to-end.
@@ -166,8 +168,8 @@ This dry-run should show a DAG with ~10 jobs including:
 * Documentation
 
 - [[file:docs/orgmode/quickstart.org][Quickstart Guide]] - Get started in 5 minutes
-- [[file:docs/orgmode/tutorials/first-neb.org][Your First NEB Calculation]] - Step-by-step tutorial
-- [[file:docs/orgmode/tutorials/module-usage.org][Using as a Module]] - Integrate into your workflow
+- [[file:docs/orgmode/tutorials/hcn.org][Your First NEB Calculation]] - Step-by-step tutorial
+- [[file:docs/orgmode/devnotes.org][Developer Notes]] - Extend the workflow, or use it as a module of yours
 - [[file:docs/orgmode/][Full Documentation]] - Tutorials, reference, and developer notes
 - [[file:config/config.yaml][Configuration Example]] - All parameters with defaults
 
@@ -179,12 +181,14 @@ eon_orchestrator/
 │   ├── Snakefile              # Main entry point
 │   ├── rules/
 │   │   ├── potential.smk      # Potential selection
+│   │   ├── eonclient.smk      # Start of eonclient, check of its result
 │   │   ├── get_model.smk      # ML potential retrieval
 │   │   ├── align_endpoints.smk # IRA alignment
 │   │   ├── minimize.smk       # Endpoint minimization
 │   │   ├── generate_idpp.smk  # IDPP path (optional)
 │   │   ├── run_neb.smk        # NEB optimization
-│   │   └── visualize.smk      # Plotting
+│   │   ├── visualize.smk      # Plotting
+│   │   └── validate_path.smk  # Checks of an IDPP path (optional)
 ├── config/
 │   └── config.yaml            # Default configuration
 ├── docs/
@@ -273,7 +277,7 @@ Users should:
 3. *Compare multiple IRA kmax values* (1.5, 2.0, 3.0) for ambiguous cases
 4. *Validate saddles* with dimer searches when uncertain
 
-See [[file:docs/orgmode/devnotes.org][Developer Notes]] for detailed discussion and the Claisen test case.
+See the [[file:examples/wip/claisen/README.org][Claisen example]] for a detailed discussion and a test case.
 
 ** Scope
 
@@ -312,17 +316,10 @@ This recreates the =results/= directory with endpoints, NEB data, iteration
 traces, plots, model, and cache. All Snakemake targets will show as up-to-date.
 See =docs/orgmode/archive_readme.org= for the full data layout and format descriptions.
 
-* Citing
-
-If you use {{workflow}} in your research, please cite the following software:
-
 * Contributing
 
-Contributions are welcome! See [[file:docs/orgmode/devnotes.org][Developer Notes]] for:
-- Development setup
-- Adding new rule modules
-- Testing guidelines
-- Code style
+Contributions are welcome! The [[file:docs/orgmode/contributing/index.org][Contributing Guide]] has the development setup,
+the tests and the code style, and the [[file:docs/orgmode/devnotes.org][Developer Notes]] show how to add rules.
 
 * License
 

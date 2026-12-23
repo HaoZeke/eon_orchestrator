@@ -10,7 +10,7 @@ Rules are in =workflow/rules/*.smk=. Each rule should:
 1. Have clear docstring explaining purpose
 2. Use wildcards for system-agnostic operation
 3. Specify inputs/outputs explicitly
-4. Use conda environments for reproducibility
+4. Take its packages from =pixi.toml=
 
 Example rule template:
 
@@ -40,6 +40,7 @@ rule my_new_rule:
 ** Rule Categories
 
 - =potential.smk= - Potential selection, included before the others
+- =eonclient.smk= - Start of eonclient, check of its result
 - =get_model.smk= - Model retrieval
 - =align_endpoints.smk= - IRA alignment
 - =minimize.smk= - Geometry optimization
@@ -98,7 +99,9 @@ rule all:
 
 1. =config/config.yaml= - Global defaults
 2. =examples/*/config.yaml= - Example-specific overrides
-3. Command-line: =--config systems.my_system.param=value=
+3. A second file after =--configfile=, which overrides the first
+4. Command line: =--config 'neb={optimization: {images: 24}}'=, which overrides
+   the files. Snakemake passes the values inside the braces on as text.
 
 ** Key Parameters
 
@@ -108,7 +111,7 @@ rule all:
 | =neb.optimization= | =converged_force= | 0.0514 | Force tolerance (eV/Å) |
 | =neb.optimization= | =energy_weighted= | true | Energy-weighted springs |
 | =alignment= | =kmax= | 1.8 | IRA matching cutoff (Å⁻¹) |
-| =plotting.figure= | =zoom_ratio= | 0.3 | Structure inset zoom |
+| =plotting.figure= | =zoom_ratio= | 0.4 | Structure inset zoom |
 | =plotting= | =ira_kmax= | 14 | RMSD calculation kmax |
 
 ** Testing Parameter Changes
@@ -117,10 +120,10 @@ rule all:
 # Dry-run to check DAG changes
 pixi run validate
 
-# Run single system
+# Run the systems of a configuration, or only what a changed parameter affects
 snakemake --configfile my_config.yaml -c4
-# Force re-run with new params
-snakemake --configfile my_config.yaml -c4 --use-conda --rerun-incomplete
+# Run everything again
+snakemake --configfile my_config.yaml -c4 --forceall
 #+end_src
 
 * Using as Snakemake Module
@@ -211,48 +214,38 @@ rule my_custom_viz:
 #+begin_src text
 workflow/
 ├── Snakefile              # Main entry point, rule all
-├── rules/
-│   ├── potential.smk      # Potential selection
-│   ├── get_model.smk      # Model retrieval
-│   ├── align_endpoints.smk # IRA alignment
-│   ├── minimize.smk       # Endpoint minimization
-│   ├── generate_idpp.smk  # IDPP path (optional)
-│   ├── run_neb.smk        # NEB optimization
-│   ├── visualize.smk      # Plotting
-│   └── validate_path.smk  # Path validation
-└── envs/
-    ├── model.yaml         # Model retrieval env
-    ├── alignment.yaml     # IRA alignment env
-    ├── minimize.yaml      # Minimization env
-    ├── idpp.yaml          # IDPP env
-    ├── neb.yaml           # NEB optimization env
-    └── visualize.yaml     # Plotting env
+└── rules/
+    ├── potential.smk      # Potential selection
+    ├── eonclient.smk      # Start of eonclient, check of its result
+    ├── get_model.smk      # Model retrieval
+    ├── align_endpoints.smk # IRA alignment
+    ├── minimize.smk       # Endpoint minimization
+    ├── generate_idpp.smk  # IDPP path (optional)
+    ├── run_neb.smk        # NEB optimization
+    ├── visualize.smk      # Plotting
+    └── validate_path.smk  # Path validation
 #+end_src
 
-* Conda Environments
+* Environments
 
-Each rule has its own environment in =workflow/envs/*.yaml=. Environments are:
+=pixi.toml= holds the packages of all rules, and =pixi.lock= their exact
+versions:
 
-- Minimal (only required dependencies)
-- Pinned to specific versions for reproducibility
-- Automatically managed by Snakemake =--use-conda=
+- =default= :: Validation, alignment, plots and tests
+- =eon= :: The same with eOn and the packages of the metatomic models
+- =docs= :: The same as =default= with the tools that build the documentation
 
 ** Adding Dependencies
 
-Edit the appropriate =workflow/envs/*.yaml=:
+#+begin_src bash
+# For every rule
+pixi add your-new-package
 
-#+begin_src yaml
-name: neb-optimization
-channels:
-  - conda-forge
-  - metatensor
-dependencies:
-  - python=3.11
-  - pip
-  - pip:
-      - eonclient>=0.1.0
-      - your-new-package>=1.0.0
+# Only for the rules that evaluate a potential
+pixi add --feature eon your-new-package
 #+end_src
+
+Both commands take =--pypi= for a package of PyPI.
 
 * Debugging
 
@@ -262,19 +255,16 @@ dependencies:
 |---------+----------|
 | =MissingInputException= | Check file paths in config |
 | =RuleException= | Check rule docstring for expected inputs |
-| Conda env fails | Run =snakemake --conda-create-envs-only= first |
 | Plotting fails | Run it in a pixi environment, which holds the plotting packages |
 
 ** Verbose Output
 
 #+begin_src bash
 # Show full traceback
-snakemake --configfile config.yaml -c4 --use-conda --verbose
+snakemake --configfile config.yaml -c4 --verbose
 
-# Show conda env creation
-snakemake --conda-create-envs-only
-# Dry-run with reasons
-snakemake -n --configfile config.yaml --reason
+# Show why each job would run
+snakemake -n --configfile config.yaml
 #+end_src
 
 * Testing
@@ -326,7 +316,7 @@ R. Goswami, M. Gunde, and H. Jónsson, "Enhanced climbing image nudged elastic b
 2. Copy example config: =cp examples/hcn_isom/config.yaml my_system.yaml=
 3. Edit paths and system name
 4. Validate: =snakemake --configfile my_system.yaml -n=
-5. Run: =snakemake --configfile my_system.yaml -c4 --use-conda=
+5. Run: =snakemake --configfile my_system.yaml -c4=
 
 ** Common Mistakes
 

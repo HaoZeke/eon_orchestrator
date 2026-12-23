@@ -67,11 +67,6 @@ html_theme_options = {
                 },
             ],
         },
-        {
-            "title": "PyPI",
-            "url": "https://pypi.org/project/eon-orchestrator/",
-            "external": True,
-        },
     ],
     "footer_links": [
         {

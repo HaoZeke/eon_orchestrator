@@ -77,7 +77,7 @@ systems:
 
 #+begin_src bash
 cd ../../
-snakemake --configfile my_sn2_config.yaml -c4 --use-conda
+snakemake --configfile my_sn2_config.yaml -c4
 #+end_src
 
 ** Step 3: Analyze Results
@@ -140,7 +140,6 @@ If it's off-center:
 * References
 
 - S_N2 reaction mechanism: [[https://en.wikipedia.org/wiki/SN2_reaction][Wikipedia]]
-- Benchmark study: [[https://doi.org/10.1021/ct900315h][J. Chem. Theory Comput. 2009, 5, 2212]]
 - IRA alignment: rgpycrumbs documentation
 
 * Next Steps

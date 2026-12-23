@@ -11,8 +11,8 @@ The SIDPP approach (default) is preferred because:
 - Avoids separate path generation step
 - Produces collision-free initial guess with better convergence
 
-See: https://doi.org/10.1063/1.4868444 (IDPP)
-     https://doi.org/10.1063/5.0209692 (SIDPP)
+See: https://doi.org/10.1063/1.4878664 (IDPP)
+     https://doi.org/10.1021/acs.jctc.3c01111 (SIDPP)
 """
 
 import ase.io

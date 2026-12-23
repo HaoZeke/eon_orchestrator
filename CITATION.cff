@@ -5,7 +5,7 @@ abstract: "A modular Snakemake workflow for automated Nudged Elastic Band (NEB) 
 authors:
   - family-names: "Goswami"
     given-names: "Rohit"
-    orcid: "https://orcid.org/0000-0002-6753-6885"
+    orcid: "https://orcid.org/0000-0002-2393-8056"
     email: "rgoswami@ieee.org"
     affiliation: "EPFL"
 version: "0.2.0"

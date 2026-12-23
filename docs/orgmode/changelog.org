@@ -8,6 +8,11 @@ All notable changes to NEB Orchestrator are documented in this file.
 The format is based on [[https://keepachangelog.com/en/1.1.0/][Keep a Changelog]],
 and this project adheres to [[https://semver.org/spec/v2.0.0.html][Semantic Versioning]].
 
+* [Unreleased]
+
+** Fixed
+- =CITATION.cff= has the ORCID of the author. It named a record that does not exist.
+
 * [0.2.0] - 2026-12-23
 
 ** Added

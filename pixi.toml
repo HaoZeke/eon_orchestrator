@@ -35,7 +35,7 @@ yamllint = "*"
 jax = "*"
 jaxlib = "*"
 chemparseplot = ">=1.9.17"
-eon-schema = ">=0.2"
+eon-schema = ">=0.2.3"
 h5py = "*"
 rgpycrumbs = { version = ">=1.10.4", extras = ["eon"] }
 polars = "*"

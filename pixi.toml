@@ -13,6 +13,7 @@ plot-vinyl = "python -m rgpycrumbs.cli eon plt-neb --con-file results/neb/vinyl_
 clean = "rm -rf results/"
 lint = "yamllint config/config.yaml examples/*/config.yaml"
 test = "pytest tests"
+claisen = "python examples/claisen/screen_permutations.py --config examples/claisen/config.yaml --output results/claisen/candidates.txt"
 
 # Eon environment tasks (requires eonclient)
 [feature.eon.tasks]
@@ -23,7 +24,6 @@ vinyl-alcohol = "snakemake --configfile examples/vinyl_alcohol/config.yaml -c4"
 alanine = "snakemake --configfile examples/alanine_dipeptide/config.yaml -c4"
 lj7 = "snakemake --configfile examples/lj7_cluster/config.yaml -c4"
 archive = "snakemake -c4 archive"
-claisen = "python examples/claisen/screen_permutations.py --config examples/claisen/config.yaml --output results/claisen/candidates.txt"
 
 [dependencies]
 python = ">=3.11,<3.13"

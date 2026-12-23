@@ -1,5 +1,5 @@
 #+title: Changelog
-#+date: 2026-03-13
+#+date: 2026-12-23
 
 * Changelog
 
@@ -8,7 +8,7 @@ All notable changes to NEB Orchestrator are documented in this file.
 The format is based on [[https://keepachangelog.com/en/1.1.0/][Keep a Changelog]],
 and this project adheres to [[https://semver.org/spec/v2.0.0.html][Semantic Versioning]].
 
-* [Unreleased]
+* [0.2.0] - 2026-12-23
 
 ** Added
 - =model.type= selects the potential of every rule: PET-MAD (=pet-mad=,
@@ -76,6 +76,7 @@ and this project adheres to [[https://semver.org/spec/v2.0.0.html][Semantic Vers
 
 | Version | Date | Description |
 |---------+------------+-------------|
+| 0.2.0 | 2026-12-23 | One setting selects the potential of every rule |
 | 0.1.0 | 2026-03-13 | Initial release |
 
 * Upcoming Features (Roadmap)

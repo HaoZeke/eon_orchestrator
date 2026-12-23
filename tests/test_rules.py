@@ -2,8 +2,17 @@
 
 import re
 
+import numpy as np
 import pytest
-from helpers import PATHS, needs_eonclient, run_snakemake, snakemake, write_module
+from ase.io import read, write
+from helpers import PATHS, ROOT, needs_eonclient, run_snakemake, snakemake, write_module
+from matplotlib.image import imread
+
+PLOTS = {
+    "plot_neb_1d_path": "1D_path.png",
+    "plot_neb_1d_index": "1D_index.png",
+    "plot_neb_2d_rmsd": "2D_rmsd.png",
+}
 
 CLEANED = {
     "clean": set(PATHS),
@@ -36,6 +45,48 @@ def write_results(directory):
 
 def results_left(directory):
     return {path.parent.name for path in directory.glob("*/*.pt")}
+
+
+def write_band(directory, images=7):
+    """
+    Files of run_neb for a band between the end points of the LJ7 example.
+
+    The images are on a straight line, and their energies on a parabola with a
+    barrier of 1.
+    """
+    start, end = (
+        read(ROOT / "examples" / "lj7_cluster" / f"{name}.xyz")
+        for name in ("reactant", "product")
+    )
+    for atoms in (start, end):
+        atoms.set_cell([25, 25, 25])
+        atoms.center()
+    step = end.positions - start.positions
+    length = np.linalg.norm(step)
+    band = []
+    rows = ["img    rxn_coord       energy       f_para"]
+    for i, x in enumerate(np.linspace(0, 1, images)):
+        image = start.copy()
+        image.positions += x * step
+        band.append(image)
+        energy = 4 * x * (1 - x)
+        slope = 4 * (1 - 2 * x) / length
+        rows.append(f"{i:3d} {x * length:12.6f} {energy:12.6f} {-slope:12.6f}")
+    directory.mkdir(parents=True)
+    write(directory / "neb.con", band, format="eon")
+    write(directory / "neb_path_000.con", band, format="eon")
+    (directory / "neb_000.dat").write_text("\n".join(rows) + "\n")
+
+
+def draw_plots(project):
+    """Run the plot rules on the band in results/neb/lj7_cluster."""
+    return run_snakemake(
+        project,
+        "--keep-going",
+        "--allowed-rules", *PLOTS,
+        "--configfile", "examples/lj7_cluster/config.yaml",
+        "--", *(f"results/plots/lj7_cluster/{name}" for name in PLOTS.values()),
+    )
 
 
 @pytest.mark.parametrize("job", UNCONVERGED)
@@ -82,6 +133,25 @@ def test_new_band_replaces_all_iterations_of_the_old_one(project, recording_clie
     )
     assert run.returncode == 0, run.stdout
     assert not list(directory.glob("neb_*099*"))
+
+
+def test_plots_of_a_band_are_drawn(project):
+    write_band(project / "results" / "neb" / "lj7_cluster")
+    run = draw_plots(project)
+    assert run.returncode == 0, run.stdout
+    for name in PLOTS.values():
+        image = imread(project / "results" / "plots" / "lj7_cluster" / name)
+        assert image.std() > 0, f"{name} is empty"
+
+
+def test_failed_landscape_stops_the_workflow(project):
+    band = project / "results" / "neb" / "lj7_cluster"
+    write_band(band)
+    (band / "neb_path_000.con").write_text("no band")
+    run = draw_plots(project)
+    assert run.returncode != 0
+    assert "Error in rule plot_neb_2d_rmsd" in run.stdout
+    assert not (project / "results/plots/lj7_cluster/2D_rmsd.png").exists()
 
 
 @pytest.mark.parametrize("rule", CLEANED)

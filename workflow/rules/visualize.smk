@@ -218,5 +218,5 @@ rule plot_neb_2d_rmsd:
             --fontsize-base {params.fontsize_base} \
             --title "{params.title}" \
             --ira-kmax {params.ira_kmax} \
-            --show-legend || touch "$ROOT_DIR/{output.plot}"
+            --show-legend
         """

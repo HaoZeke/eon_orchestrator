@@ -263,7 +263,7 @@ dependencies:
 | =MissingInputException= | Check file paths in config |
 | =RuleException= | Check rule docstring for expected inputs |
 | Conda env fails | Run =snakemake --conda-create-envs-only= first |
-| Plotting fails | Check =RGPYCRUMBS_AUTO_DEPS=1= is set |
+| Plotting fails | Run it in a pixi environment, which holds the plotting packages |
 
 ** Verbose Output
 

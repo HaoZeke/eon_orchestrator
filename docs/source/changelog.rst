@@ -14,10 +14,32 @@ All notable changes to NEB Orchestrator are documented in this file.
 The format is based on `Keep a Changelog <https://keepachangelog.com/en/1.1.0/>`_,
 and this project adheres to `Semantic Versioning <https://semver.org/spec/v2.0.0.html>`_.
 
-2 [0.2.0] - 2026-12-23
-----------------------
+2 [Unreleased]
+--------------
 
 2.1 Added
+~~~~~~~~~
+
+- Example of the Claisen rearrangement. Assignments are one linear sum
+  assignment per element, each candidate is superposed by a proper rotation,
+  and the candidates are ranked by the energy of the Cartesian midpoint.
+
+- ``tblite`` in the default environment, so that ranking can use GFN2-xTB.
+
+2.2 Removed
+~~~~~~~~~~~
+
+- The unfinished Claisen example directory is removed.
+
+2.3 Fixed
+~~~~~~~~~
+
+- ``CITATION.cff`` has the ORCID of the author. It named a record that does not exist.
+
+3 [0.2.0] - 2026-12-23
+----------------------
+
+3.1 Added
 ~~~~~~~~~
 
 - ``model.type`` selects the potential of every rule: PET-MAD (``pet-mad``,
@@ -33,7 +55,7 @@ and this project adheres to `Semantic Versioning <https://semver.org/spec/v2.0.0
 
 - Tests of the potential selection and of the rules (``pixi run test``)
 
-2.2 Changed
+3.2 Changed
 ~~~~~~~~~~~
 
 - An unknown ``model.type``, a missing ``version``, ``name`` or ``path`` and a wrong
@@ -62,14 +84,14 @@ and this project adheres to `Semantic Versioning <https://semver.org/spec/v2.0.0
 - The environments hold the packages that the 2D landscape and its structures
   need
 
-2.3 Removed
+3.3 Removed
 ~~~~~~~~~~~
 
 - The rules ``prepare_endpoints``, ``run_neb_for_system`` and
   ``visualize_for_system``, which Snakemake refused to run. The README names the
   file that ends each stage instead.
 
-2.4 Fixed
+3.4 Fixed
 ~~~~~~~~~
 
 - The model conversion no longer moves every ``.pt`` file of the working directory
@@ -87,10 +109,10 @@ and this project adheres to `Semantic Versioning <https://semver.org/spec/v2.0.0
 
 - Links, references and commands in the documentation that led nowhere
 
-3 [0.1.0] - 2026-03-13
+4 [0.1.0] - 2026-03-13
 ----------------------
 
-3.1 Added
+4.1 Added
 ~~~~~~~~~
 
 - Initial release
@@ -121,7 +143,7 @@ and this project adheres to `Semantic Versioning <https://semver.org/spec/v2.0.0
 
 - Example system (HCN isomerization)
 
-4 Version History
+5 Version History
 -----------------
 
 .. table::
@@ -134,10 +156,10 @@ and this project adheres to `Semantic Versioning <https://semver.org/spec/v2.0.0
     |   0.1.0 | 2026-03-13 | Initial release                                 |
     +---------+------------+-------------------------------------------------+
 
-5 Upcoming Features (Roadmap)
+6 Upcoming Features (Roadmap)
 -----------------------------
 
-5.1 Planned
+6.1 Planned
 ~~~~~~~~~~~
 
 - DFT single-point validation step
@@ -150,7 +172,7 @@ and this project adheres to `Semantic Versioning <https://semver.org/spec/v2.0.0
 
 - Performance benchmarks
 
-5.2 Under Consideration
+6.2 Under Consideration
 ~~~~~~~~~~~~~~~~~~~~~~~
 
 - QM/MM support for enzymatic systems
@@ -163,10 +185,10 @@ and this project adheres to `Semantic Versioning <https://semver.org/spec/v2.0.0
 
 - Real-time workflow monitoring dashboard
 
-6 Migration Guide
+7 Migration Guide
 -----------------
 
-6.1 From v0.1.0 to v0.2.0
+7.1 From v0.1.0 to v0.2.0
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - ``model.type`` now has an effect. v0.1.0 used the checkpoint in ``model.name``,
@@ -184,7 +206,7 @@ and this project adheres to `Semantic Versioning <https://semver.org/spec/v2.0.0
 
 - Snakemake computes the results of v0.1.0 again, because the rules changed.
 
-7 Contributors
+8 Contributors
 --------------
 
 - Built on eOn (`https://eondocs.org <https://eondocs.org>`_)

@@ -21,11 +21,11 @@ rule validate_initial_path:
     - Smooth structural evolution
     
     Usage:
-        snakemake validate_initial_path --wildcards system=YourSystem
+        snakemake -c1 -- results/cache/YourSystem/.validation_done
     """
     input:
         idpp_path=expand(
-            config['paths']['idpp'] + '/{system}/path/{{i:02d}}.con',
+            config['paths']['idpp'] + '/{system}/path/{i:02d}.con',
             system="{system}", i=range(config.get('neb', {}).get('idpp', {}).get('number_of_intermediate_imgs', 10) + 2)
         ),
     output:
@@ -63,19 +63,17 @@ rule check_path_collisions:
     A "clean" collision check does NOT mean the permutation is correct.
     
     Usage:
-        snakemake check_path_collisions --wildcards system=YourSystem
+        snakemake -c1 -- results/cache/YourSystem/collision_report.txt
     """
     input:
         idpp_path=expand(
-            config['paths']['idpp'] + '/{system}/path/{{i:02d}}.con',
+            config['paths']['idpp'] + '/{system}/path/{i:02d}.con',
             system="{system}", i=range(config.get('neb', {}).get('idpp', {}).get('number_of_intermediate_imgs', 10) + 2)
         ),
     output:
         done=touch(config['paths']['cache'] + '/{system}/.collision_check_done'),
         report=config['paths']['cache'] + '/{system}/collision_report.txt',
     run:
-        from ase.io import read
-        
         # Minimum distance thresholds (Å)
         MIN_HH = 0.5      # H-H minimum
         MIN_HEAVY = 0.8   # Heavy atom minimum  
@@ -86,25 +84,21 @@ rule check_path_collisions:
         
         for con_file in input.idpp_path:
             atoms = read(con_file)
-            distances = atoms.get_all_distances(mic=True)
-            np.fill_diagonal(distances, np.inf)
-            
-            min_dist = distances.min()
-            min_pair = np.unravel_index(distances.argmin(), distances.shape)
-            
-            # Get atom types for the closest pair
-            atom1_type = atoms.symbols[min_pair[0]]
-            atom2_type = atoms.symbols[min_pair[1]]
-            
-            # Check for severe collisions
-            if min_dist < MIN_ABSOLUTE:
-                severe_warnings.append(
-                    f"SEVERE: {con_file} - {atom1_type}-{atom2_type} at {min_dist:.3f} Å"
+            first, second = np.triu_indices(len(atoms), k=1)
+            distances = atoms.get_all_distances(mic=True)[first, second]
+            hydrogen = (atoms.numbers == 1).astype(int)
+            # Threshold by the number of hydrogen atoms in the pair
+            limits = np.array([MIN_HEAVY, MIN_ABSOLUTE, MIN_HH])
+            limits = limits[hydrogen[first] + hydrogen[second]]
+            for pair in np.flatnonzero(distances < limits):
+                close = (
+                    f"{con_file} - {atoms.symbols[first[pair]]}-"
+                    f"{atoms.symbols[second[pair]]} at {distances[pair]:.3f} Å"
                 )
-            elif min_dist < MIN_HH:
-                warnings.append(
-                    f"WARNING: {con_file} - {atom1_type}-{atom2_type} at {min_dist:.3f} Å"
-                )
+                if distances[pair] < MIN_ABSOLUTE:
+                    severe_warnings.append(f"SEVERE: {close}")
+                else:
+                    warnings.append(f"WARNING: {close}")
         
         # Write report
         with open(output.report, "w") as f:

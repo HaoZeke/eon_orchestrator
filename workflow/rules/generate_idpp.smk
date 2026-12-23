@@ -42,7 +42,7 @@ rule generate_idpp_path_ase:
         product=config['paths']['endpoints'] + '/{system}/product.con',
     output:
         path=expand(
-            config['paths']['idpp'] + '/{system}/path/{{i:02d}}.con',
+            config['paths']['idpp'] + '/{system}/path/{i:02d}.con',
             system="{system}", i=range(config.get('neb', {}).get('idpp', {}).get('number_of_intermediate_imgs', 10) + 2)
         ),
     params:
@@ -74,7 +74,7 @@ rule collect_idpp_paths:
     """
     input:
         paths=expand(
-            config['paths']['idpp'] + '/{system}/path/{{i:02d}}.con',
+            config['paths']['idpp'] + '/{system}/path/{i:02d}.con',
             system="{system}", i=range(config.get('neb', {}).get('idpp', {}).get('number_of_intermediate_imgs', 10) + 2)
         ),
     output:

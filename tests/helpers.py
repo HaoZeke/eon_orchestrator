@@ -67,6 +67,17 @@ def snakemake(project, model, *args, env=None):
     )
 
 
+def run_lj7(project, *targets, options=(), env=None):
+    """Write `targets` of the LJ7 example."""
+    return run_snakemake(
+        project,
+        *options,
+        "--configfile", "examples/lj7_cluster/config.yaml",
+        "--", *targets,
+        env=env,
+    )
+
+
 def write_module(project, results="results"):
     """
     A workflow that takes its rules from this one, as in docs/orgmode/devnotes.org.

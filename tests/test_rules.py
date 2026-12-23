@@ -4,8 +4,17 @@ import re
 
 import numpy as np
 import pytest
+from ase import Atoms
 from ase.io import read, write
-from helpers import PATHS, ROOT, needs_eonclient, run_snakemake, snakemake, write_module
+from helpers import (
+    PATHS,
+    ROOT,
+    needs_eonclient,
+    run_lj7,
+    run_snakemake,
+    snakemake,
+    write_module,
+)
 from matplotlib.image import imread
 
 PLOTS = {
@@ -80,13 +89,8 @@ def write_band(directory, images=7):
 
 def draw_plots(project):
     """Run the plot rules on the band in results/neb/lj7_cluster."""
-    return run_snakemake(
-        project,
-        "--keep-going",
-        "--allowed-rules", *PLOTS,
-        "--configfile", "examples/lj7_cluster/config.yaml",
-        "--", *(f"results/plots/lj7_cluster/{name}" for name in PLOTS.values()),
-    )
+    plots = [f"results/plots/lj7_cluster/{name}" for name in PLOTS.values()]
+    return run_lj7(project, *plots, options=["--allowed-rules", *PLOTS])
 
 
 @pytest.mark.parametrize("job", UNCONVERGED)
@@ -133,6 +137,69 @@ def test_new_band_replaces_all_iterations_of_the_old_one(project, recording_clie
     )
     assert run.returncode == 0, run.stdout
     assert not list(directory.glob("neb_*099*"))
+
+
+@pytest.mark.parametrize(
+    "target",
+    [
+        "results/endpoints/lj7_cluster/product.con",
+        "results/neb/lj7_cluster/results.dat",
+        "results/plots/lj7_cluster/.neb_plots.done",
+        "results/cache/lj7_cluster/.validation_done",
+        "results/cache/lj7_cluster/collision_report.txt",
+    ],
+)
+def test_one_stage_of_a_system_is_a_target(target, project):
+    """The targets that README.org names, for the system lj7_cluster."""
+    run = run_lj7(project, target, options=["--dry-run"])
+    assert run.returncode == 0, run.stdout
+
+
+def test_every_image_of_the_idpp_path_is_checked(project, recording_client):
+    results = project / "results"
+    run = run_lj7(
+        project,
+        "results/cache/lj7_cluster/collision_report.txt",
+        "results/cache/lj7_cluster/.validation_done",
+        env=recording_client,
+    )
+    assert run.returncode == 0, run.stdout
+    names = [f"{i:02d}" for i in range(12)]
+    written = (results / "idpp/lj7_cluster/path").glob("*.con")
+    assert sorted(path.stem for path in written) == names
+    readable = (results / "cache/lj7_cluster/validation").glob("*.xyz")
+    assert sorted(path.stem for path in readable) == names
+    report = (results / "cache/lj7_cluster/collision_report.txt").read_text()
+    assert "Images checked: 12" in report
+
+
+def test_collision_report_names_the_pairs_that_are_too_close(project):
+    path = project / "results" / "idpp" / "lj7_cluster" / "path"
+    path.mkdir(parents=True)
+    # Pairs of atoms at a distance along one axis, 5 apart from each other.
+    pairs = {
+        "HH": (0.49, 0.51),
+        "CO": (0.79, 0.81),
+        "HC": (0.39, 0.41),
+        "NN": (0.30, 1.10),
+    }
+    for i in range(12):
+        image = Atoms(cell=[25, 25, 25])
+        for row, (symbols, distances) in enumerate(pairs.items()):
+            distance = distances[0] if i == 5 else distances[1]
+            image += Atoms(symbols, [[5, 5 * row, 0], [5 + distance, 5 * row, 0]])
+        write(path / f"{i:02d}.con", image, format="eon")
+
+    report = "results/cache/lj7_cluster/collision_report.txt"
+    run = run_lj7(project, report, options=["--allowed-rules", "check_path_collisions"])
+    assert run.returncode == 0, run.stdout
+    text = (project / report).read_text()
+    assert {line.strip() for line in text.splitlines() if ".con - " in line} == {
+        "WARNING: results/idpp/lj7_cluster/path/05.con - H-H at 0.490 Å",
+        "WARNING: results/idpp/lj7_cluster/path/05.con - C-O at 0.790 Å",
+        "SEVERE: results/idpp/lj7_cluster/path/05.con - H-C at 0.390 Å",
+        "SEVERE: results/idpp/lj7_cluster/path/05.con - N-N at 0.300 Å",
+    }
 
 
 def test_plots_of_a_band_are_drawn(project):

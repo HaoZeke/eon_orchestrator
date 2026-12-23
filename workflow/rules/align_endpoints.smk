@@ -12,6 +12,7 @@ from rgpycrumbs.geom.api.alignment import (
     align_structure_robust,
     IRAConfig,
     AlignmentMethod,
+    ira_mod,
 )
 import numpy as np
 
@@ -36,6 +37,12 @@ def align_structures(ref_atm, target_atm, use_ira=True, kmax=1.8):
     ase.Atoms
         Aligned target structure
     """
+    if use_ira and ira_mod is None:
+        print(
+            "WARNING: use_ira is true, but the IRA library (package ira of "
+            "conda-forge) is not installed. The atoms keep their order."
+        )
+
     config = IRAConfig(enabled=use_ira, kmax=kmax)
     result = align_structure_robust(ref_atm, target_atm, config)
 
@@ -66,7 +73,7 @@ rule align_endpoints_pre:
         reactant=config['paths']['endpoints'] + '/{system}/reactant_pre_aligned.con',
         product=config['paths']['endpoints'] + '/{system}/product_pre_aligned.con',
     params:
-        kmax=config.get("alignment", {}).get("kmax", 1.8),
+        kmax=float(config.get("alignment", {}).get("kmax", 1.8)),
         use_ira=lambda wildcards: config["systems"][wildcards.system].get("use_ira", True),
     run:
         reactant_atm = ase.io.read(input.reactant)
@@ -112,7 +119,7 @@ rule align_endpoints_post:
         reactant=config['paths']['endpoints'] + '/{system}/reactant.con',
         product=config['paths']['endpoints'] + '/{system}/product.con',
     params:
-        kmax=config.get("alignment", {}).get("kmax", 1.8),
+        kmax=float(config.get("alignment", {}).get("kmax", 1.8)),
         use_ira=lambda wildcards: config["systems"][wildcards.system].get("use_ira", True),
     run:
         try:

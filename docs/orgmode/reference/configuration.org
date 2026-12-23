@@ -32,6 +32,11 @@ systems:
 | =use_ira= | boolean | No | =true= | Enable IRA alignment |
 | =saddle= | string | No | - | Path to saddle point (for 2D plots) |
 
+=use_ira= needs the IRA library, the package =ira= of conda-forge. The
+environments of this repository do not hold it. Without it the workflow prints a
+warning and only moves and rotates the product onto the reactant, so both files
+have to list the atoms in the same order.
+
 *** Example
 
 #+begin_src yaml

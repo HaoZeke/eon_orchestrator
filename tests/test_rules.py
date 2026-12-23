@@ -16,6 +16,7 @@ from helpers import (
     write_module,
 )
 from matplotlib.image import imread
+from rgpycrumbs.geom.api.alignment import ira_mod
 
 PLOTS = {
     "plot_neb_1d_path": "1D_path.png",
@@ -91,6 +92,17 @@ def draw_plots(project):
     """Run the plot rules on the band in results/neb/lj7_cluster."""
     plots = [f"results/plots/lj7_cluster/{name}" for name in PLOTS.values()]
     return run_lj7(project, *plots, options=["--allowed-rules", *PLOTS])
+
+
+@pytest.mark.skipif(ira_mod is not None, reason="the IRA library is installed")
+@pytest.mark.parametrize("use_ira", [True, False])
+def test_missing_ira_library_is_reported(use_ira, project):
+    # The LJ7 example turns the alignment off.
+    options = ["--config", "systems={lj7_cluster: {use_ira: true}}"] if use_ira else []
+    target = "results/endpoints/lj7_cluster/product_pre_aligned.con"
+    run = run_lj7(project, target, options=options)
+    assert run.returncode == 0, run.stdout
+    assert ("WARNING: use_ira is true" in run.stdout) == use_ira
 
 
 @pytest.mark.parametrize("job", UNCONVERGED)

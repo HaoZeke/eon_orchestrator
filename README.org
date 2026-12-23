@@ -252,8 +252,11 @@ Projection of the path onto structural coordinates:
 
 ** Permutation Sensitivity
 
-The IRA alignment ensures consistent atom mapping between endpoints, but does
-not guarantee correct permutations along the entire path. For reactions with:
+The IRA alignment needs the package =ira= of conda-forge, which the environments
+of this repository do not hold. Without it the workflow prints a warning, and
+the atoms keep the order of the input files. With it the atoms of the end points
+are mapped onto each other, but that does not guarantee correct permutations
+along the entire path. For reactions with:
 
 - Multiple equivalent atoms (e.g., H atoms on methyl groups)
 - Soft rotational modes

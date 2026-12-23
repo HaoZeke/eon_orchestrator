@@ -57,7 +57,9 @@ compute:
 # =============================================================================
 # Alignment Parameters
 # =============================================================================
-# IRA (Iterative Rotational Alignment) for atom mapping
+# IRA (Iterative Rotational Alignment) for atom mapping. It needs the package
+# ira of conda-forge, which the environments do not hold. Without it the atoms
+# keep the order of the input files, and the workflow prints a warning.
 
 alignment:
   kmax: 1.8            # Rotation matching cutoff (Å⁻¹)

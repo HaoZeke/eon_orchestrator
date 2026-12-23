@@ -173,6 +173,11 @@ rule run_neb:
         shutil.copy2(os.path.abspath(input.reactant), out_path / "reactant.con")
         shutil.copy2(os.path.abspath(input.product), out_path / "product.con")
 
+        # The plots read the bands of all iterations. eonclient overwrites those
+        # of an earlier run only up to its own number of iterations.
+        for old in [*out_path.glob("neb_*.dat"), *out_path.glob("neb_path_*.con")]:
+            old.unlink()
+
         run_eonclient(
             out_path,
             f"The band of {wildcards.system}",

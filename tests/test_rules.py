@@ -69,6 +69,21 @@ def test_eonclient_stops_the_workflow_at_its_iteration_limit(job, project):
     assert not (project / target).exists()
 
 
+def test_new_band_replaces_all_iterations_of_the_old_one(project, recording_client):
+    directory = project / "results" / "neb" / "hcn_isom"
+    directory.mkdir(parents=True)
+    for name in ("neb_099.dat", "neb_path_099.con"):
+        (directory / name).write_text("iteration of a longer run")
+    run = snakemake(
+        project,
+        {"type": "lj"},
+        "results/neb/hcn_isom/results.dat",
+        env=recording_client,
+    )
+    assert run.returncode == 0, run.stdout
+    assert not list(directory.glob("neb_*099*"))
+
+
 @pytest.mark.parametrize("rule", CLEANED)
 def test_clean_rule_removes_its_results(rule, project):
     write_results(project / "results")

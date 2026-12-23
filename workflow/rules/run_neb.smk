@@ -10,6 +10,9 @@ and saddle point between reactant and product states. Uses:
 - Sequential IDPP (SIDPP) for collision-free initial path
 - Optional MMF (Minimum Mode Following) refinement at saddle
 
+Energies and forces come from the potential selected in config['model'] (see
+potential.smk).
+
 The workflow orchestrates eOn's NEB job but does not modify the NEB
 algorithm itself. For algorithmic changes, see eon/schema.py and
 client/NudgedElasticBand.cpp in the eOn repository.
@@ -90,13 +93,13 @@ rule run_neb:
     input:
         reactant=config['paths']['endpoints'] + '/{system}/reactant.con',
         product=config['paths']['endpoints'] + '/{system}/product.con',
-        model=f"{config['paths']['models']}/{config['model']['name']}.pt",
+        model=POTENTIAL["file"] or [],
     output:
         results_dat=config['paths']['neb'] + '/{system}/results.dat',
         neb_con=config['paths']['neb'] + '/{system}/neb.con',
         neb_dat=config['paths']['neb'] + '/{system}/neb.dat',
     params:
-        device=config['compute']['device'],
+        potential=POTENTIAL["sections"],
         opath=config['paths']['neb'] + "/{system}",
         # NEB optimization parameters with defaults
         images=config.get('neb', {}).get('optimization', {}).get('images', 18),
@@ -124,13 +127,7 @@ rule run_neb:
                 "job": "nudged_elastic_band",
                 "random_seed": 706253457,  # Reproducible random seed
             },
-            "Potential": {
-                "potential": "metatomic",
-            },
-            "Metatomic": {
-                "model_path": str(Path(input.model).absolute()),
-                "device": params.device,
-            },
+            **potential_sections(params.potential, input.model),
             "Nudged Elastic Band": {
                 "images": params.images,
                 # Energy-weighted springs for better barrier resolution

@@ -91,9 +91,8 @@ Edit ``my_system.yaml``:
         use_ira: true  # Enable IRA alignment
 
     model:
-      name: pet-mad-xs-v1.5.0
+      type: pet-mad-xs  # or pet-mad-s, upet, metatomic, xtb, lj
       version: v1.5.0
-      type: pet-mad-xs
 
     compute:
       device: cpu  # or cuda if you have GPU
@@ -219,7 +218,7 @@ Create ``formaldehyde/reactant.xyz`` and ``formaldehyde/product.xyz``
         use_ira: true
 
     model:
-      name: pet-mad-xs-v1.5.0
+      type: pet-mad-xs
       version: v1.5.0
 
     compute:

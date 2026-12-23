@@ -12,6 +12,7 @@ plot-diels = "python -m rgpycrumbs.cli eon plt-neb --con-file results/neb/diels_
 plot-vinyl = "python -m rgpycrumbs.cli eon plt-neb --con-file results/neb/vinyl_alcohol/neb.con --plot-type landscape --project-path --show-pts --landscape-path all --plot-structures crit_points --surface-type grad_imq --ira-kmax 14 --show-legend"
 clean = "rm -rf results/"
 lint = "yamllint config/config.yaml examples/*/config.yaml"
+test = "pytest tests"
 
 # Eon environment tasks (requires eonclient)
 [feature.eon.tasks]
@@ -20,20 +21,23 @@ sn2 = "snakemake --configfile examples/sn2_f_ch3f/config.yaml -c4"
 diels-alder = "snakemake --configfile examples/diels_alder/config.yaml -c4"
 vinyl-alcohol = "snakemake --configfile examples/vinyl_alcohol/config.yaml -c4"
 alanine = "snakemake --configfile examples/alanine_dipeptide/config.yaml -c4"
+lj7 = "snakemake --configfile examples/lj7_cluster/config.yaml -c4"
 archive = "snakemake -c4 archive"
 
 [dependencies]
 python = ">=3.11,<3.13"
 pip = "*"
 conda = ">=26.1.1,<27"
+pytest = ">=8"
 yamllint = "*"
 
 [pypi-dependencies]
 jax = "*"
 jaxlib = "*"
-chemparseplot = ">=1.4.2"
+chemparseplot = ">=1.9.17"
+eon-schema = ">=0.2"
 h5py = "*"
-rgpycrumbs = ">=1.4.1"
+rgpycrumbs = { version = ">=1.10.4", extras = ["eon"] }
 polars = "*"
 adjustText = "*"
 ase = ">=3.24"
@@ -43,13 +47,18 @@ scipy = ">=1.14"
 snakemake = ">=9.0"
 
 [feature.eon.dependencies]
-eon = ">=2.12.0,<3"
+# 2.12 subtracts a shift from the energies of `lj` that it never sets, so they
+# depend on what is in memory. 2.16 needs MKL 2026, whose eigenvalue solver
+# divides by zero for linear molecules with xTB. A 2.x client traps the division
+# and then repeats it forever.
+eon = ">=2.14.0,<2.16"
 
 [feature.eon.pypi-dependencies]
 torch = ">=2.5"
 metatomic-torch = ">=0.1.7"
 metatensor-torch = ">=0.8"
-metatrain = ">=2026.2.1"
+# eOn 2.15 aborts on the models that metatrain 2026.3.1 and later export.
+metatrain = ">=2026.2.1,<2026.3"
 vesin = ">=0.4"
 vesin-torch = ">=0.4"
 

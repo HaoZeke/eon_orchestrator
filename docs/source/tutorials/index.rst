@@ -29,9 +29,22 @@ Beginner (1-5 atoms)
 
   - Validates installation
 
-  - Expected barrier: ~1.8 eV
+  - Expected barrier: 2.46 eV
 
   - Run: ``pixi run -e eon hcn``
+
+Without a Model
+~~~~~~~~~~~~~~~
+
+- `LJ7 Cluster Rearrangement <https://github.com/HaoZeke/eon_orchestrator/tree/main/examples/lj7_cluster>`_
+
+  - 7 atoms, Lennard-Jones potential
+
+  - Downloads nothing, runs in seconds
+
+  - Expected barrier: 1.0607 epsilon
+
+  - Run: ``pixi run -e eon lj7``
 
 Intermediate (6-10 atoms)
 ~~~~~~~~~~~~~~~~~~~~~~~~~

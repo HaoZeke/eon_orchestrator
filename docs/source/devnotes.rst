@@ -49,6 +49,8 @@ Example rule template:
 1.2 Rule Categories
 ~~~~~~~~~~~~~~~~~~~
 
+- ``potential.smk`` - Potential selection, included before the others
+
 - ``get_model.smk`` - Model retrieval
 
 - ``align_endpoints.smk`` - IRA alignment
@@ -63,7 +65,36 @@ Example rule template:
 
 - ``validate_path.smk`` - Path validation
 
-1.3 Adding to Target Rule
+1.3 Rules that Evaluate a Potential
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+No rule names a potential. ``potential.smk`` resolves the ``model`` section of the
+configuration to ``POTENTIAL``, and a rule that starts eOn uses it like this:
+
+.. code:: python
+
+    rule my_eon_rule:
+        input:
+            structure=config['paths']['endpoints'] + '/{system}/reactant.con',
+            model=POTENTIAL["file"] or [],
+        output:
+            results=config['paths']['neb'] + '/{system}/my_results.dat',
+        params:
+            potential=POTENTIAL["sections"],
+        run:
+            write_eon_config(
+                Path("."),
+                {
+                    "Main": {"job": "point"},
+                    **potential_sections(params.potential, input.model),
+                },
+            )
+
+To add a potential, add its type to ``POTENTIALS`` in ``potential.smk``, together
+with the eon-schema model of its options in ``OPTIONS``. The tests in
+``tests/test_potential_switch.py`` check the configuration that every rule writes.
+
+1.4 Adding to Target Rule
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Update ``rule all`` in ``workflow/Snakefile`` to include new outputs:
@@ -159,11 +190,19 @@ In your ``config.yaml``:
           use_ira: true
 
       model:
-        name: pet-mad-xs-v1.5.0
+        type: pet-mad-xs
         version: v1.5.0
 
       compute:
         device: cpu  # or cuda
+
+      paths:
+        models: results/models
+        endpoints: results/endpoints
+        neb: results/neb
+        idpp: results/idpp
+        plots: results/plots
+        cache: results/cache
 
       neb:
         optimization:
@@ -214,6 +253,7 @@ In your ``config.yaml``:
     workflow/
     ├── Snakefile              # Main entry point, rule all
     ├── rules/
+    │   ├── potential.smk      # Potential selection
     │   ├── get_model.smk      # Model retrieval
     │   ├── align_endpoints.smk # IRA alignment
     │   ├── minimize.smk       # Endpoint minimization
@@ -305,7 +345,18 @@ Edit the appropriate ``workflow/envs/*.yaml``:
     # Validate workflow DAG
     pixi run validate
 
-7.2 Test Single System
+7.2 Test the Potential Selection
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code:: bash
+
+    # Configuration of every rule for every potential, no eOn needed
+    pixi run test
+
+    # Also runs the examples that need no model with eOn
+    pixi run -e eon test
+
+7.3 Test Single System
 ~~~~~~~~~~~~~~~~~~~~~~
 
 .. code:: bash

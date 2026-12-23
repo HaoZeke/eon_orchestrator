@@ -23,7 +23,7 @@ known barrier of approximately 1.5-2.0 eV depending on the level of theory.
 
 ** Transition State
 - Bent geometry
-- Barrier height: ~1.8 eV (PET-MAD prediction)
+- Barrier height: 2.46 eV with PET-MAD-XS v1.5.0, the default potential
 - Imaginary frequency: ~2000i cm^-1
 
 * Files
@@ -66,9 +66,9 @@ snakemake --configfile my_hcn_config.yaml -c4 --use-conda
 
 The 1D energy profile should show:
 - Reactant (HCN) at 0.0 eV (reference)
-- Product (HNC) at ~0.6 eV
-- Saddle point at ~1.8 eV
-- Barrier height: ~1.8 eV (forward), ~1.2 eV (reverse)
+- Product (HNC) at 0.57 eV
+- Saddle point at 2.46 eV
+- Barrier height: 2.46 eV (forward), 1.89 eV (reverse)
 
 ** Key Outputs
 
@@ -76,13 +76,33 @@ The 1D energy profile should show:
 - =results/plots/hcn_isom/1D_path.png=: Energy profile
 - =results/plots/hcn_isom/2D_rmsd.png=: 2D landscape
 
+* Other Potentials
+
+=model.type= selects another potential, for example GFN2-xTB:
+
+#+begin_src bash
+pixi run -e eon -- snakemake -c4 --configfile examples/hcn_isom/config.yaml \
+  --config 'model={type: xtb}'
+#+end_src
+
+Barrier, energy of HNC and force calls of the NEB with eOn 2.15.0, all relative
+to HCN:
+
+| Potential           | =model=                                    | Barrier (eV) | HNC (eV) | Force calls |
+|---------------------+--------------------------------------------+--------------+----------+-------------|
+| PET-MAD-XS v1.5.0   | =type: pet-mad-xs=, =version: v1.5.0=      |        2.461 |    0.574 |         289 |
+| PET-MAD-S v1.5.0    | =type: pet-mad-s=, =version: v1.5.0=       |        2.154 |    0.522 |         284 |
+| PET-MAD v1.1.0      | =type: pet-mad=, =version: v1.1.0=         |        2.919 |    0.008 |         259 |
+| PET-OMAD-XS v1.0.0  | =type: upet=, =name: pet-omad-xs-v1.0.0=   |        2.334 |    0.798 |         301 |
+| GFN2-xTB            | =type: xtb=                                |        3.175 |    0.868 |         245 |
+
 * Validation
 
 Compare with literature values:
 
 | Method | Barrier (eV) | Reference |
 |--------+--------------+-----------|
-| PET-MAD | ~1.8 | This work |
+| PET-MAD-XS v1.5.0 | 2.46 | This work |
 | CCSD(T)/CBS | 1.79 | Bowman et al. (2003) |
 | DFT/B3LYP | 1.85 | Standard benchmark |
 

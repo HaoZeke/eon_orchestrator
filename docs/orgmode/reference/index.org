@@ -25,24 +25,30 @@ systems:
 
 #+begin_src yaml
 model:
-  name: pet-mad-xs-v1.5.0
-  version: v1.5.0
   type: pet-mad-xs
+  version: v1.5.0
 #+end_src
 
 | Parameter | Type | Default | Description |
 |-----------+------+---------+-------------|
-| =name= | string | =pet-mad-xs-v1.5.0= | Model name |
-| =version= | string | =v1.5.0= | HuggingFace version |
-| =type= | string | =pet-mad-xs= | Model type |
+| =type= | string | =pet-mad-xs= | Potential |
+| =version= | string | =v1.5.0= | Release of a PET-MAD model |
+| =name= | string | - | Checkpoint, for =upet= |
+| =path= | string | - | Exported model, for =metatomic= |
+| =options= | mapping | - | Settings of the potential |
 
-** Available Models
+** Available Potentials
 
-| Model | Size | Accuracy | Use Case |
-|-------+------+----------+----------|
-| =pet-mad-xs= | Extra small | Good | Quick testing |
-| =pet-mad-s= | Small | Better | Production |
-| =pet-mad= | Medium | Best | High accuracy |
+| Type | Potential |
+|------+-----------|
+| =pet-mad-xs=, =pet-mad-s=, =pet-mad-m= | PET-MAD by size (extra small, small, medium) |
+| =pet-mad= | PET-MAD release of =lab-cosmo/pet-mad= |
+| =upet= | Any checkpoint of =lab-cosmo/upet= |
+| =metatomic= | Your own exported model |
+| =xtb= | GFN-xTB |
+| =lj= | Lennard-Jones in reduced units |
+
+See [[file:configuration.org][the full reference]] for the options of each potential.
 
 * Compute Settings
 
@@ -53,7 +59,7 @@ compute:
 
 | Parameter | Type | Default | Description |
 |-----------+------+---------+-------------|
-| =device= | string | =cuda= | Compute device |
+| =device= | string | =cpu= | Device of the metatomic potentials |
 
 * Alignment Parameters
 

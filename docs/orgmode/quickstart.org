@@ -46,6 +46,7 @@ ls -lh results/plots/hcn_isom/
 | =pixi run -e eon sn2= | F⁻ + CH₃F | 6 | 3 min |
 | =pixi run -e eon vinyl-alcohol= | Enol → Keto | 8 | 5 min |
 | =pixi run -e eon diels-alder= | Diels-Alder | 16 | 10 min |
+| =pixi run -e eon lj7= | LJ7 cluster, no model | 7 | 1 min |
 
 * Your Own System
 
@@ -63,13 +64,21 @@ systems:
     use_ira: true
 #+end_src
 
-3. Run:
+3. Choose the potential, if PET-MAD-XS does not fit:
+#+begin_src yaml
+model:
+  type: xtb  # or pet-mad-s, upet, metatomic, lj
+#+end_src
+
+4. Run:
 #+begin_src bash
-snakemake --configfile my_system.yaml -c4#+end_src
+snakemake --configfile my_system.yaml -c4
+#+end_src
 
 * Next Steps
 
 - [[file:tutorials/hcn.org][HCN Tutorial]] - Detailed walkthrough
+- [[file:reference/configuration.org][Configuration Reference]] - All potentials and their options
 - [[file:parameter_guide.org][Parameter Guide]] - Choosing NEB parameters
 - [[file:devnotes.org][Developer Notes]] - Extending the workflow
 

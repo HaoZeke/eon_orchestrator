@@ -37,10 +37,33 @@ and this project adheres to `Semantic Versioning <https://semver.org/spec/v2.0.0
 
 - Sphinx documentation with Shibuya theme
 
+- ``model.type`` selects the potential of every rule: PET-MAD (``pet-mad``,
+  ``pet-mad-xs``, ``pet-mad-s``, ``pet-mad-m``), any other ``lab-cosmo/upet`` checkpoint
+  (``upet``), your own exported model (``metatomic``), GFN-xTB (``xtb``) and
+  Lennard-Jones (``lj``)
+
+- ``model.options`` sets the options of the potential, checked by eon-schema
+
+- Example LJ7 cluster rearrangement, which needs no model download
+
+- Tests of the potential selection (``pixi run test``)
+
 2.2 Changed
 ~~~~~~~~~~~
 
-- None yet
+- An unknown ``model.type``, a missing ``version``, ``name`` or ``path`` and a wrong
+  option stop the workflow before any job starts. ``model.type`` had no effect
+  before, ``model.name`` selected the model.
+
+- ``model.name`` is only read by ``upet``. The PET-MAD types follow from ``type`` and
+  ``version``, and a ``name`` that contradicts them is an error.
+
+- A changed potential reruns the minimizations and the NEB
+
+- eOn 2.15 replaces 2.12, whose ``lj`` energies depend on uninitialized memory
+
+- metatrain stays below 2026.3, because eOn 2.15 aborts on the models of later
+  releases
 
 2.3 Deprecated
 ~~~~~~~~~~~~~~
@@ -55,7 +78,9 @@ and this project adheres to `Semantic Versioning <https://semver.org/spec/v2.0.0
 2.5 Fixed
 ~~~~~~~~~
 
-- None yet
+- The model conversion no longer moves every ``.pt`` file of the working directory
+
+- Expected barrier of the HCN example, 2.46 eV with PET-MAD-XS v1.5.0
 
 2.6 Security
 ~~~~~~~~~~~~

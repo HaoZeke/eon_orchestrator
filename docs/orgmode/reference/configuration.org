@@ -52,42 +52,98 @@ systems:
 
 ** =model=
 
-Machine learning potential settings.
+The potential for every rule that evaluates energies and forces: the endpoint
+minimizations and the NEB.
 
 *** Parameters
 
-| Parameter | Type | Required | Default | Description |
-|-----------+------+----------+---------+-------------|
-| =name= | string | Yes | =pet-mad-v1.1.0= | Model filename |
-| =version= | string | Yes | =v1.1.0= | HuggingFace version tag |
-| =type= | string | No | =pet-mad= | Model type (=pet-mad= or =upet=) |
+| Parameter | Type | Read by | Default | Description |
+|-----------+------+---------+---------+-------------|
+| =type= | string | all | =pet-mad-xs= | Potential, see the next table |
+| =version= | string | =pet-mad=, =pet-mad-xs=, =pet-mad-s=, =pet-mad-m= | =v1.5.0= | Release of the model |
+| =name= | string | =upet= | - | Checkpoint in =models/= of the repository, without =.ckpt= |
+| =path= | string | =metatomic= | - | Exported model (=.pt=) |
+| =options= | mapping | all but =lj= | - | Settings of the potential, see below |
 
-*** Available Models
+*** Types
 
-- =pet-mad-v1.1.0=: PET-MAD v1.1.0 (recommended)
-- =pet-mad-v1.0.0=: PET-MAD v1.0.0 (legacy)
-- =upet=: Universal PET (experimental)
+| =type= | Potential | eOn potential |
+|--------+-----------+---------------|
+| =pet-mad= | PET-MAD release from [[https://huggingface.co/lab-cosmo/pet-mad][lab-cosmo/pet-mad]] | =metatomic= |
+| =pet-mad-xs=, =pet-mad-s=, =pet-mad-m= | PET-MAD by size from [[https://huggingface.co/lab-cosmo/upet][lab-cosmo/upet]] | =metatomic= |
+| =upet= | Any checkpoint of [[https://huggingface.co/lab-cosmo/upet][lab-cosmo/upet]] | =metatomic= |
+| =metatomic= | Your own exported metatomic model | =metatomic= |
+| =xtb= | GFN-xTB | =xtb= |
+| =lj= | Lennard-Jones in reduced units (epsilon = sigma = 1) | =lj= |
 
-*** Example
+The workflow downloads and exports the first three. The other types download
+nothing.
+
+An unknown type, an unknown option, a value outside its range or a missing
+=version=, =name= or =path= stops the workflow before any job starts. A key that
+the selected type does not read has no effect, so a configuration that only
+changes =type= works.
+
+*** Options
+
+=options= takes the keys of the potential's section in eOn's =config.ini=, as
+defined by eon-schema:
+
+- =xtb= :: =[XTBPot]=: =paramset= (=GFNFF=, =GFN0xTB=, =GFN1xTB= or =GFN2xTB=),
+  =accuracy=, =electronic_temperature=, =max_iterations=, =uhf=, =charge=.
+- metatomic types :: =[Metatomic]=: for example =variant_base=,
+  =check_consistency= or =non_conservative=. =compute.device= sets the device and
+  the workflow sets =model_path=.
+
+The workflow uses GFN2-xTB ([[https://doi.org/10.1021/acs.jctc.8b01176][Bannwarth et al. 2019]]) unless =paramset= says
+otherwise. eOn's own default, GFN-FF ([[https://doi.org/10.1002/anie.202004239][Spicher and Grimme 2020]]), takes the bonds
+from the first structure, so it cannot describe a reaction that forms one.
+
+The self-consistent charges of GFN1-xTB do not converge on the paths of the HCN
+and vinyl alcohol examples. The NEB then stops with an error, or runs into its
+iteration limit, which =results.dat= reports as =BAD_MAX_ITERATIONS=. GFN2-xTB
+converges on both.
+
+*** Examples
+
+A PET-MAD release:
 
 #+begin_src yaml
 model:
-  name: pet-mad-v1.1.0
-  version: v1.1.0
-  type: pet-mad
+  type: pet-mad-s
+  version: v1.5.0
+#+end_src
+
+GFN2-xTB for an anion:
+
+#+begin_src yaml
+model:
+  type: xtb
+  options:
+    charge: -1
+#+end_src
+
+Your own model, evaluated with its PBEsol variant:
+
+#+begin_src yaml
+model:
+  type: metatomic
+  path: /data/model.pt
+  options:
+    variant_base: pbesol
 #+end_src
 
 * Compute Settings
 
 ** =compute=
 
-Hardware and device configuration.
+Device of the metatomic potentials. =xtb= and =lj= run on the CPU.
 
 *** Parameters
 
 | Parameter | Type | Required | Default | Options |
 |-----------+------+----------+---------+---------|
-| =device= | string | No | =cuda= | =cuda=, =cpu=, =mps= |
+| =device= | string | No | =cpu= | =cuda=, =cpu=, =mps= |
 
 *** Device Selection
 
@@ -351,9 +407,8 @@ systems:
     use_ira: true
 
 model:
-  name: pet-mad-v1.1.0
-  version: v1.1.0
-  type: pet-mad
+  type: pet-mad-xs
+  version: v1.5.0
 
 compute:
   device: cuda

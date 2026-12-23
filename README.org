@@ -3,7 +3,7 @@
 #+options: toc:2 num:t
 
 #+macro: workflow NEB Orchestrator
-#+macro: version 0.2.0
+#+macro: version 0.3.0
 
 [[https://github.com/HaoZeke/eon_orchestrator/actions/workflows/ci.yml][https://github.com/HaoZeke/eon_orchestrator/actions/workflows/ci.yml/badge.svg]]
 [[https://opensource.org/licenses/MIT][https://img.shields.io/badge/License-MIT-yellow.svg]]
@@ -366,7 +366,7 @@ When using GP-accelerated searches: cite:[goswami2025gpr goswami2025pruning]
   author = {Goswami, Rohit},
   year = {2026},
   url = {https://github.com/HaoZeke/eon_orchestrator},
-  version = {0.2.0}
+  version = {0.3.0}
 }
 #+end_src
 

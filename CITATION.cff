@@ -8,7 +8,7 @@ authors:
     orcid: "https://orcid.org/0000-0002-2393-8056"
     email: "rgoswami@ieee.org"
     affiliation: "EPFL"
-version: "0.2.0"
+version: "0.3.0"
 date-released: "2026-12-23"
 url: "https://github.com/HaoZeke/eon_orchestrator"
 license: MIT

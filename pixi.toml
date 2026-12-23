@@ -13,6 +13,7 @@ plot-vinyl = "python -m rgpycrumbs.cli eon plt-neb --con-file results/neb/vinyl_
 clean = "rm -rf results/"
 lint = "yamllint config/config.yaml examples/*/config.yaml"
 test = "pytest tests"
+claisen = "python examples/claisen/screen_permutations.py --config examples/claisen/config.yaml --output results/claisen/candidates.txt"
 
 # Eon environment tasks (requires eonclient)
 [feature.eon.tasks]
@@ -45,6 +46,7 @@ matplotlib = ">=3.9"
 numpy = ">=2.0"
 scipy = ">=1.14"
 snakemake = ">=9.0"
+tblite = ">=0.8.0, <0.9"
 
 [feature.eon.dependencies]
 # 2.12 subtracts a shift from the energies of `lj` that it never sets, so they

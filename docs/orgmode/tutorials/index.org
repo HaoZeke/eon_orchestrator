@@ -27,6 +27,13 @@ then work through increasing complexity.
   - Expected barrier: 2.46 eV
   - Run: =pixi run -e eon hcn=
 
+** Assignment before a band
+
+- [[https://github.com/HaoZeke/eon_orchestrator/tree/main/examples/claisen][Claisen rearrangement]]
+  - Allyl vinyl ether to 4-pentenal
+  - Ranks atom assignments and does not run a band
+  - Run: =pixi run claisen=
+
 ** Without a Model
 
 - [[https://github.com/HaoZeke/eon_orchestrator/tree/main/examples/lj7_cluster][LJ7 Cluster Rearrangement]]

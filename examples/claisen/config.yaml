@@ -1,0 +1,24 @@
+# Allyl vinyl ether to 4-pentenal.
+# The screening ranks atom assignments before a band is built.
+
+systems:
+  claisen:
+    reactant: examples/claisen/reactant.con
+    product: examples/claisen/product.con
+    use_ira: false
+
+model:
+  type: xtb
+
+screening:
+  seed: 1
+  rotations: 16
+  calculator:
+    module: tblite.ase
+    class: TBLite
+    kwargs:
+      method: GFN2-xTB
+      verbosity: 0
+
+plotting:
+  title: "Claisen rearrangement"

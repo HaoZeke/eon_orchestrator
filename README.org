@@ -199,7 +199,7 @@ eon_orchestrator/
 
 * Examples
 
-Three of the examples demonstrate different use cases:
+The examples demonstrate different use cases:
 
 ** HCN Isomerization (Quick Start)
 
@@ -232,6 +232,13 @@ The =examples/lj7_cluster/= example rearranges a cluster of seven Lennard-Jones
 atoms:
 - Needs no model download and runs in seconds on one CPU core
 - Barrier of 1.0607 epsilon, known from a direct saddle point search
+
+** Claisen Rearrangement
+
+The =examples/claisen/= example ranks assignments of allyl vinyl ether onto
+4-pentenal before a band is built. The rank is the energy of the Cartesian
+midpoint relative to the reactant, from the ASE calculator named in the
+configuration. The shipped file uses GFN2-xTB. The command is =pixi run claisen=.
 
 
 * Example Results
@@ -277,14 +284,14 @@ Users should:
 3. *Compare multiple IRA kmax values* (1.5, 2.0, 3.0) for ambiguous cases
 4. *Validate saddles* with dimer searches when uncertain
 
-See the [[file:examples/wip/claisen/README.org][Claisen example]] for a detailed discussion and a test case.
+See the [[file:examples/claisen/README.org][Claisen example]] for a detailed discussion and a test case.
 
 ** Scope
 
 This workflow focuses on *orchestration of best practices* for NEB calculations.
-Advanced permutation algorithms (substructure matching, CSHDA integration, etc.)
-are active research topics and not included. See examples/wip/claisen/ for
-experimental tools and discussion.
+Substructure matching and CSHDA integration are not in this repository. The
+Claisen example ranks the end-point assignment by one linear assignment per
+element and a proper rotation. The command is =pixi run claisen=.
 
 
 * Data Archive

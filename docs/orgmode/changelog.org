@@ -10,6 +10,15 @@ and this project adheres to [[https://semver.org/spec/v2.0.0.html][Semantic Vers
 
 * [Unreleased]
 
+** Added
+- Example of the Claisen rearrangement. Assignments are one linear sum
+  assignment per element, each candidate is superposed by a proper rotation,
+  and the candidates are ranked by the energy of the Cartesian midpoint.
+- =tblite= in the default environment, so that ranking can use GFN2-xTB.
+
+** Removed
+- The unfinished Claisen example directory is removed.
+
 ** Fixed
 - =CITATION.cff= has the ORCID of the author. It named a record that does not exist.
 

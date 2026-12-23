@@ -34,6 +34,17 @@ Beginner (1-5 atoms)
 
   - Run: ``pixi run -e eon hcn``
 
+Assignment before a band
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+- `Claisen rearrangement <https://github.com/HaoZeke/eon_orchestrator/tree/main/examples/claisen>`_
+
+  - Allyl vinyl ether to 4-pentenal
+
+  - Ranks atom assignments and does not run a band
+
+  - Run: ``pixi run claisen``
+
 Without a Model
 ~~~~~~~~~~~~~~~
 

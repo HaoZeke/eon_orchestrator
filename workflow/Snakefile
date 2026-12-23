@@ -159,6 +159,10 @@ rule archive:
 # =============================================================================
 # Utility Rules
 # =============================================================================
+#
+# f-strings take the paths from this workflow's configuration. A placeholder
+# would be filled in when the command runs, and for a module that is with the
+# configuration of the workflow that uses it.
 
 rule clean:
     """
@@ -167,7 +171,7 @@ rule clean:
     Keeps config files and input structures, removes all computation outputs.
     """
     shell:
-        """
+        f"""
         rm -rf {config['paths']['models']}/*
         rm -rf {config['paths']['endpoints']}/*
         rm -rf {config['paths']['neb']}/*
@@ -182,7 +186,7 @@ rule clean_models:
     Remove only downloaded models (useful for testing different versions).
     """
     shell:
-        """
+        f"""
         rm -f {config['paths']['models']}/*.pt
         rm -f {config['paths']['models']}/*.ckpt
         """
@@ -193,7 +197,7 @@ rule clean_neb:
     Remove NEB outputs but keep endpoints (useful for re-running NEB with different parameters).
     """
     shell:
-        """
+        f"""
         rm -rf {config['paths']['neb']}/*
         rm -rf {config['paths']['idpp']}/*
         rm -rf {config['paths']['plots']}/*

@@ -2,6 +2,7 @@
 Changelog
 =========
 
+    :Author: Rohit Goswami
     :Date: 2026-03-13
 
 
@@ -19,24 +20,6 @@ and this project adheres to `Semantic Versioning <https://semver.org/spec/v2.0.0
 2.1 Added
 ~~~~~~~~~
 
-- Initial workflow structure with modular Snakemake rules
-
-- PET-MAD/uPET model retrieval from HuggingFace
-
-- IRA alignment for endpoint preparation
-
-- CI-NEB optimization with energy-weighted springs
-
-- MMF refinement at climbing image
-
-- 1D and 2D visualization with rgpycrumbs
-
-- Example HCN isomerization system
-
-- GitHub Actions CI/CD workflows
-
-- Sphinx documentation with Shibuya theme
-
 - ``model.type`` selects the potential of every rule: PET-MAD (``pet-mad``,
   ``pet-mad-xs``, ``pet-mad-s``, ``pet-mad-m``), any other ``lab-cosmo/upet`` checkpoint
   (``upet``), your own exported model (``metatomic``), GFN-xTB (``xtb``) and
@@ -46,7 +29,9 @@ and this project adheres to `Semantic Versioning <https://semver.org/spec/v2.0.0
 
 - Example LJ7 cluster rearrangement, which needs no model download
 
-- Tests of the potential selection (``pixi run test``)
+- Rule ``archive`` for the data of the examples
+
+- Tests of the potential selection and of the rules (``pixi run test``)
 
 2.2 Changed
 ~~~~~~~~~~~
@@ -60,32 +45,47 @@ and this project adheres to `Semantic Versioning <https://semver.org/spec/v2.0.0
 
 - A changed potential reruns the minimizations and the NEB
 
+- A minimization or an NEB that ends at its iteration limit stops the workflow
+  and names the setting of the limit. Such structures passed as results before.
+
+- A 2D landscape that cannot be drawn stops the workflow. An empty image took its
+  place before.
+
+- The alignment prints a warning when ``use_ira`` is true and the IRA library is
+  missing. The environments do not hold it, so the atoms keep their order.
+
 - eOn 2.15 replaces 2.12, whose ``lj`` energies depend on uninitialized memory
 
 - metatrain stays below 2026.3, because eOn 2.15 aborts on the models of later
   releases
 
-2.3 Deprecated
-~~~~~~~~~~~~~~
+- The environments hold the packages that the 2D landscape and its structures
+  need
 
-- None yet
-
-2.4 Removed
+2.3 Removed
 ~~~~~~~~~~~
 
-- None yet
+- The rules ``prepare_endpoints``, ``run_neb_for_system`` and
+  ``visualize_for_system``, which Snakemake refused to run. The README names the
+  file that ends each stage instead.
 
-2.5 Fixed
+2.4 Fixed
 ~~~~~~~~~
 
 - The model conversion no longer moves every ``.pt`` file of the working directory
 
+- ``clean``, ``clean_models`` and ``clean_neb`` stopped with a ``NameError``
+
+- A new NEB removes the iterations of an earlier one. The plots showed both.
+
+- The IDPP path of ASE, its validation and its collision check could not run.
+  The collision check now compares every pair of atoms with its limits.
+
+- A ``kmax`` from the command line reaches the alignment as a number
+
 - Expected barrier of the HCN example, 2.46 eV with PET-MAD-XS v1.5.0
 
-2.6 Security
-~~~~~~~~~~~~
-
-- None yet
+- Links, references and commands in the documentation that led nowhere
 
 3 [0.1.0] - 2026-03-13
 ----------------------
@@ -97,9 +97,21 @@ and this project adheres to `Semantic Versioning <https://semver.org/spec/v2.0.0
 
 - Core workflow orchestration
 
-- Seven modular rule files
+- PET-MAD/uPET model retrieval from HuggingFace
 
-- Six conda environment specifications
+- IRA alignment for endpoint preparation
+
+- CI-NEB optimization with energy-weighted springs
+
+- MMF refinement at climbing image
+
+- 1D and 2D visualization with rgpycrumbs
+
+- GitHub Actions CI/CD workflows
+
+- Sphinx documentation with Shibuya theme
+
+- Seven modular rule files
 
 - Comprehensive configuration with defaults
 
@@ -123,8 +135,8 @@ and this project adheres to `Semantic Versioning <https://semver.org/spec/v2.0.0
 5 Upcoming Features (Roadmap)
 -----------------------------
 
-5.1 Planned for v0.2.0
-~~~~~~~~~~~~~~~~~~~~~~
+5.1 Planned
+~~~~~~~~~~~
 
 - DFT single-point validation step
 
@@ -152,10 +164,23 @@ and this project adheres to `Semantic Versioning <https://semver.org/spec/v2.0.0
 6 Migration Guide
 -----------------
 
-6.1 From v0.1.0 to v0.2.0 (Planned)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6.1 From v0.1.0 to v0.2.0
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
-No breaking changes expected. New features will be additive.
+- ``model.type`` now has an effect. v0.1.0 used the checkpoint in ``model.name``,
+  whatever ``type`` said. A PET-MAD release needs ``type`` and ``version`` only. For
+  any other checkpoint of ``lab-cosmo/upet``, set ``type: upet`` and ``name``.
+
+- A minimization or an NEB that does not converge stops the workflow. Raise
+  ``max_iterations`` in ``neb.minimization`` or ``neb.optimization``, or look at the
+  last band in ``results/neb/SYSTEM/``.
+
+- Replace the target ``prepare_endpoints`` by
+  ``results/endpoints/SYSTEM/{reactant,product}.con``, ``run_neb_for_system`` by
+  ``results/neb/SYSTEM/results.dat`` and ``visualize_for_system`` by
+  ``results/plots/SYSTEM/.neb_plots.done``.
+
+- Snakemake computes the results of v0.1.0 again, because the rules changed.
 
 7 Contributors
 --------------

@@ -2,6 +2,7 @@
 HCN Isomerization Tutorial
 ==========================
 
+    :Author: Rohit Goswami
     :Date: 2026-03-14
 
 

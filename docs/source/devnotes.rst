@@ -2,6 +2,7 @@
 Developer Notes
 ===============
 
+    :Author: Rohit Goswami
     :Date: 2026-03-14
 
 
@@ -19,7 +20,7 @@ Rules are in ``workflow/rules/*.smk``. Each rule should:
 
 3. Specify inputs/outputs explicitly
 
-4. Use conda environments for reproducibility
+4. Take its packages from ``pixi.toml``
 
 Example rule template:
 
@@ -50,6 +51,8 @@ Example rule template:
 ~~~~~~~~~~~~~~~~~~~
 
 - ``potential.smk`` - Potential selection, included before the others
+
+- ``eonclient.smk`` - Start of eonclient, check of its result
 
 - ``get_model.smk`` - Model retrieval
 
@@ -121,7 +124,10 @@ Update ``rule all`` in ``workflow/Snakefile`` to include new outputs:
 
 2. ``examples/*/config.yaml`` - Example-specific overrides
 
-3. Command-line: ``--config systems.my_system.param=value``
+3. A second file after ``--configfile``, which overrides the first
+
+4. Command line: ``--config 'neb={optimization: {images: 24}}'``, which overrides
+   the files. Snakemake passes the values inside the braces on as text.
 
 2.2 Key Parameters
 ~~~~~~~~~~~~~~~~~~
@@ -139,7 +145,7 @@ Update ``rule all`` in ``workflow/Snakefile`` to include new outputs:
     +----------------------+---------------------+---------+---------------------------+
     | ``alignment``        | ``kmax``            |     1.8 | IRA matching cutoff (Å⁻¹) |
     +----------------------+---------------------+---------+---------------------------+
-    | ``plotting.figure``  | ``zoom_ratio``      |     0.3 | Structure inset zoom      |
+    | ``plotting.figure``  | ``zoom_ratio``      |     0.4 | Structure inset zoom      |
     +----------------------+---------------------+---------+---------------------------+
     | ``plotting``         | ``ira_kmax``        |      14 | RMSD calculation kmax     |
     +----------------------+---------------------+---------+---------------------------+
@@ -152,10 +158,10 @@ Update ``rule all`` in ``workflow/Snakefile`` to include new outputs:
     # Dry-run to check DAG changes
     pixi run validate
 
-    # Run single system
+    # Run the systems of a configuration, or only what a changed parameter affects
     snakemake --configfile my_config.yaml -c4
-    # Force re-run with new params
-    snakemake --configfile my_config.yaml -c4 --use-conda --rerun-incomplete
+    # Run everything again
+    snakemake --configfile my_config.yaml -c4 --forceall
 
 3 Using as Snakemake Module
 ---------------------------
@@ -252,51 +258,44 @@ In your ``config.yaml``:
 
     workflow/
     ├── Snakefile              # Main entry point, rule all
-    ├── rules/
-    │   ├── potential.smk      # Potential selection
-    │   ├── get_model.smk      # Model retrieval
-    │   ├── align_endpoints.smk # IRA alignment
-    │   ├── minimize.smk       # Endpoint minimization
-    │   ├── generate_idpp.smk  # IDPP path (optional)
-    │   ├── run_neb.smk        # NEB optimization
-    │   ├── visualize.smk      # Plotting
-    │   └── validate_path.smk  # Path validation
-    └── envs/
-        ├── model.yaml         # Model retrieval env
-        ├── alignment.yaml     # IRA alignment env
-        ├── minimize.yaml      # Minimization env
-        ├── idpp.yaml          # IDPP env
-        ├── neb.yaml           # NEB optimization env
-        └── visualize.yaml     # Plotting env
+    └── rules/
+        ├── potential.smk      # Potential selection
+        ├── eonclient.smk      # Start of eonclient, check of its result
+        ├── get_model.smk      # Model retrieval
+        ├── align_endpoints.smk # IRA alignment
+        ├── minimize.smk       # Endpoint minimization
+        ├── generate_idpp.smk  # IDPP path (optional)
+        ├── run_neb.smk        # NEB optimization
+        ├── visualize.smk      # Plotting
+        └── validate_path.smk  # Path validation
 
-5 Conda Environments
---------------------
+5 Environments
+--------------
 
-Each rule has its own environment in ``workflow/envs/*.yaml``. Environments are:
+``pixi.toml`` holds the packages of all rules, and ``pixi.lock`` their exact
+versions:
 
-- Minimal (only required dependencies)
+``default``
+    Validation, alignment, plots and tests
 
-- Pinned to specific versions for reproducibility
+``eon``
+    The same with eOn and the packages of the metatomic models
 
-- Automatically managed by Snakemake ``--use-conda``
+``docs``
+    The same as ``default`` with the tools that build the documentation
 
 5.1 Adding Dependencies
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-Edit the appropriate ``workflow/envs/*.yaml``:
+.. code:: bash
 
-.. code:: yaml
+    # For every rule
+    pixi add your-new-package
 
-    name: neb-optimization
-    channels:
-      - conda-forge
-      - metatensor
-    dependencies:
-      - python=3.11
-      - pip
-      - pip:
-          - eonclient>=0.1.0
-          - your-new-package>=1.0.0
+    # Only for the rules that evaluate a potential
+    pixi add --feature eon your-new-package
+
+Both commands take ``--pypi`` for a package of PyPI.
 
 6 Debugging
 -----------
@@ -306,17 +305,15 @@ Edit the appropriate ``workflow/envs/*.yaml``:
 
 .. table::
 
-    +---------------------------+--------------------------------------------------+
-    | Problem                   | Solution                                         |
-    +===========================+==================================================+
-    | ``MissingInputException`` | Check file paths in config                       |
-    +---------------------------+--------------------------------------------------+
-    | ``RuleException``         | Check rule docstring for expected inputs         |
-    +---------------------------+--------------------------------------------------+
-    | Conda env fails           | Run ``snakemake --conda-create-envs-only`` first |
-    +---------------------------+--------------------------------------------------+
-    | Plotting fails            | Check ``RGPYCRUMBS_AUTO_DEPS=1`` is set          |
-    +---------------------------+--------------------------------------------------+
+    +---------------------------+-----------------------------------------------------------------+
+    | Problem                   | Solution                                                        |
+    +===========================+=================================================================+
+    | ``MissingInputException`` | Check file paths in config                                      |
+    +---------------------------+-----------------------------------------------------------------+
+    | ``RuleException``         | Check rule docstring for expected inputs                        |
+    +---------------------------+-----------------------------------------------------------------+
+    | Plotting fails            | Run it in a pixi environment, which holds the plotting packages |
+    +---------------------------+-----------------------------------------------------------------+
 
 6.2 Verbose Output
 ~~~~~~~~~~~~~~~~~~
@@ -324,12 +321,10 @@ Edit the appropriate ``workflow/envs/*.yaml``:
 .. code:: bash
 
     # Show full traceback
-    snakemake --configfile config.yaml -c4 --use-conda --verbose
+    snakemake --configfile config.yaml -c4 --verbose
 
-    # Show conda env creation
-    snakemake --conda-create-envs-only
-    # Dry-run with reasons
-    snakemake -n --configfile config.yaml --reason
+    # Show why each job would run
+    snakemake -n --configfile config.yaml
 
 7 Testing
 ---------
@@ -391,7 +386,7 @@ When extending or using this workflow:
 
 4. Validate: ``snakemake --configfile my_system.yaml -n``
 
-5. Run: ``snakemake --configfile my_system.yaml -c4 --use-conda``
+5. Run: ``snakemake --configfile my_system.yaml -c4``
 
 9.2 Common Mistakes
 ~~~~~~~~~~~~~~~~~~~

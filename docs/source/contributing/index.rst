@@ -2,6 +2,7 @@
 Contributing Guide
 ==================
 
+    :Author: Rohit Goswami
     :Date: 2026-03-13
 
 .. contents::
@@ -36,13 +37,15 @@ Thank you for your interest in contributing to NEB Orchestrator!
 3.2 Set Up Development Environment
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+`pixi <https://pixi.sh>`_ installs everything from ``pixi.lock``:
+
 .. code:: bash
 
-    # Install development dependencies
-    pip install snakemake>=7.0 pre-commit
+    # Validation, plots and tests
+    pixi install
 
-    # Install pre-commit hooks
-    pre-commit install
+    # Also eOn, to run the examples
+    pixi install -e eon
 
 4 How to Contribute
 -------------------
@@ -80,7 +83,7 @@ Enhancement suggestions are welcome! Please provide:
 4.3 Pull Requests
 ~~~~~~~~~~~~~~~~~
 
-1. Create a feature branch from ``main``
+1. Create a feature branch from ``develop``
 
 2. Make your changes
 
@@ -88,9 +91,9 @@ Enhancement suggestions are welcome! Please provide:
 
 4. Update documentation
 
-5. Run pre-commit checks
+5. Run ``pixi run lint``, ``pixi run validate`` and ``pixi run test``
 
-6. Submit PR with clear description
+6. Submit PR to ``develop`` with clear description
 
 5 Development Workflow
 ----------------------
@@ -142,11 +145,11 @@ When adding a new workflow rule:
 
 4. Use parameters for configurability
 
-5. Add conda environment in ``workflow/envs/``
+5. Add the packages it needs to ``pixi.toml``
 
 6. Update main Snakefile
 
-7. Document in ``docs/orgmode/reference/rules.org``
+7. Document its parameters in ``docs/orgmode/reference/configuration.org``
 
 8. Add tests in ``tests/``
 
@@ -180,8 +183,6 @@ When adding a new workflow rule:
             # Output files
         params:
             # Parameters from config
-        conda:
-            "envs/your_env.yaml"
         run:
             # Implementation
 
@@ -204,9 +205,8 @@ When adding a new workflow rule:
 
 .. code:: bash
 
-    # Test with HCN example
-    cd examples/hcn_isom
-    snakemake -n --configfile config.yaml
+    # Test with HCN example, from the root of the repository
+    snakemake -n --configfile examples/hcn_isom/config.yaml
 
 8 Documentation
 ---------------
@@ -216,9 +216,11 @@ When adding a new workflow rule:
 
 .. code:: bash
 
-    cd docs/source
-    pip install sphinx shibuya
-    sphinx-build -b html . _build/html
+    pixi run -e docs docbld
+
+This writes the pages of ``docs/source/`` from the files in ``docs/orgmode/`` and
+builds the site in ``docs/build/``. Edit the files in ``docs/orgmode/`` and commit
+both.
 
 8.2 Documentation Standards
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -249,4 +251,4 @@ Please read and follow our `Code of Conduct <code_of_conduct.rst>`_.
 ----------
 
 By contributing, you agree that your contributions will be licensed under the
-MIT License. See `LICENSE <../../LICENSE>`_ file for details.
+MIT License. See `LICENSE <https://github.com/HaoZeke/eon_orchestrator/blob/main/LICENSE>`_ file for details.

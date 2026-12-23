@@ -2,6 +2,7 @@
 Adding Your Own System
 ======================
 
+    :Author: Rohit Goswami
     :Date: 2026-03-14
 
 
@@ -118,9 +119,10 @@ Expected output: Shows ~10 jobs in DAG
 6 Step 4: Run NEB Calculation
 -----------------------------
 
-#+begin\ :sub:`src`\ bash
+.. code:: bash
 
-snakemake --configfile my\ :sub:`system.yaml`\ -c4#+end\ :sub:`src`\
+    # Full calculation (requires eOn)
+    snakemake --configfile my_system.yaml -c4
 
 7 Step 5: Check Results
 -----------------------
@@ -169,11 +171,16 @@ Most likely cause: wrong atom permutation
 
 Solution:
 
-1. Visualize IDPP path: ``ase gui results/idpp/my_reaction/path/*.xyz``
+1. Write the IDPP path and look for atoms that are too close:
 
-2. Check for atomic collisions
+   .. code:: bash
 
-3. Manually reorder atoms if needed
+       snakemake -c1 --configfile my_system.yaml -- \
+           results/cache/my_reaction/.validation_done \
+           results/cache/my_reaction/collision_report.txt
+       ase gui results/cache/my_reaction/validation/*.xyz
+
+2. Manually reorder atoms if needed
 
 8.2 NEB Doesn't Converge
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -231,8 +238,9 @@ Create ``formaldehyde/reactant.xyz`` and ``formaldehyde/product.xyz``
 9.3 3. Run
 ~~~~~~~~~~
 
-#+begin\ :sub:`src`\ bash
-snakemake --configfile formaldehyde/config.yaml -c4#+end\ :sub:`src`\
+.. code:: bash
+
+    snakemake --configfile formaldehyde/config.yaml -c4
 
 10 Next Steps
 -------------

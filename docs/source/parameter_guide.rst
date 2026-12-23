@@ -2,6 +2,7 @@
 Parameter Selection Guide
 =========================
 
+    :Author: Rohit Goswami
     :Date: 2026-03-13
 
 
@@ -114,7 +115,7 @@ Step size for adding new images in Sequential IDPP.
             ↓
     Run workflow with default parameters
             ↓
-    Visualize IDPP path (ase gui results/idpp/*/path/*.xyz)
+    Visualize IDPP path (ase gui results/cache/*/validation/*.xyz)
             ↓
         ┌───┴───┐
         │       │
@@ -196,14 +197,17 @@ Simple grid search with visual inspection:
 
 .. code:: bash
 
-    # Try 3 kmax values
+    # Try 3 kmax values, each with its own results
     for kmax in 1.5 2.0 2.5; do
-        snakemake --config alignment.kmax=$kmax \
-                  --wildcards system=YourSystem
+        results=results/kmax_$kmax
+        snakemake -c4 --configfile my_config.yaml \
+                  --config "alignment={kmax: $kmax}" \
+                           "paths={endpoints: $results/endpoints, idpp: $results/idpp, cache: $results/cache}" \
+                  -- $results/cache/YourSystem/.validation_done
     done
 
     # Inspect all 3 paths
-    ase gui results/idpp/YourSystem_kmax*/path/*.xyz
+    ase gui results/kmax_1.5/cache/YourSystem/validation/*.xyz  # and 2.0, 2.5
 
     # Pick best, run full NEB
 
@@ -322,7 +326,7 @@ Time: 3 × NEB runtime + 10 min inspection
 7.3 Problem: NEB doesn't converge\*\*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-**Symptoms**: Max iterations reached, forces still high
+**Symptoms**: The workflow stops with ``BAD_MAX_ITERATIONS``, forces still high
 
 **Solutions**:
 
@@ -365,8 +369,8 @@ Time: 3 × NEB runtime + 10 min inspection
 9 See Also
 ----------
 
-- `Permutation Sensitivity <devnotes.rst>`_ - Detailed discussion of alignment limitations
+- `README <https://github.com/HaoZeke/eon_orchestrator#readme>`_, section "Permutation Sensitivity" - Limitations of the alignment
 
-- `Claisen Example <../examples/wip/claisen/README.rst>`_ - Case study in permutation challenges
+- `Claisen Example <https://github.com/HaoZeke/eon_orchestrator/blob/main/examples/wip/claisen/README.org>`_ - Case study in permutation challenges
 
 - `rgpycrumbs documentation <https://rgpycrumbs.rgoswami.me>`_ - IRA alignment implementation details

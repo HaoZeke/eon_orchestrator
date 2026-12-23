@@ -2,6 +2,7 @@
 Configuration Reference
 =======================
 
+    :Author: Rohit Goswami
     :Date: 2026-03-13
 
 .. contents::
@@ -48,6 +49,11 @@ Dictionary of chemical systems to process.
     +--------------+---------+----------+----------+-------------------------------------+
     | ``saddle``   | string  | No       | -        | Path to saddle point (for 2D plots) |
     +--------------+---------+----------+----------+-------------------------------------+
+
+``use_ira`` needs the IRA library, the package ``ira`` of conda-forge. The
+environments of this repository do not hold it. Without it the workflow prints a
+warning and only moves and rotates the product onto the reactant, so both files
+have to list the atoms in the same order.
 
 2.1.3 Example
 ^^^^^^^^^^^^^
@@ -144,8 +150,7 @@ from the first structure, so it cannot describe a reaction that forms one.
 
 The self-consistent charges of GFN1-xTB do not converge on the paths of the HCN
 and vinyl alcohol examples. The NEB then stops with an error, or runs into its
-iteration limit, which ``results.dat`` reports as ``BAD_MAX_ITERATIONS``. GFN2-xTB
-converges on both.
+iteration limit, which stops the workflow. GFN2-xTB converges on both.
 
 3.1.4 Examples
 ^^^^^^^^^^^^^^
@@ -258,6 +263,11 @@ IRA (Iterative Rotational Alignment) settings.
 ~~~~~~~~~~~
 
 Complete NEB calculation settings.
+
+The workflow stops with an error when a minimization or the NEB reaches its
+``max_iterations``, and removes the files the rule declares. The band of the last
+iteration stays in ``results/neb/SYSTEM/``, as the ``neb_*.dat`` and
+``neb_path_*.con`` with the highest number.
 
 6.1.1 ``neb.minimization``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^

@@ -2,6 +2,7 @@
 Tutorials
 =========
 
+    :Author: Rohit Goswami
 
 Step-by-step guides for running NEB calculations.
 
@@ -100,17 +101,17 @@ Common Issues
 
 .. table::
 
-    +----------------------+--------------------------------------+
-    | Problem              | Solution                             |
-    +======================+======================================+
-    | eonclient not found  | Install with ``pixi install -e eon`` |
-    +----------------------+--------------------------------------+
-    | Plotting fails       | Check ``RGPYCRUMBS_AUTO_DEPS=1``     |
-    +----------------------+--------------------------------------+
-    | High barrier (>5 eV) | Check atom permutation               |
-    +----------------------+--------------------------------------+
-    | NEB doesn't converge | Increase images, reduce max\_move    |
-    +----------------------+--------------------------------------+
+    +----------------------+-----------------------------------------------------------------+
+    | Problem              | Solution                                                        |
+    +======================+=================================================================+
+    | eonclient not found  | Install with ``pixi install -e eon``                            |
+    +----------------------+-----------------------------------------------------------------+
+    | Plotting fails       | Run it in a pixi environment, which holds the plotting packages |
+    +----------------------+-----------------------------------------------------------------+
+    | High barrier (>5 eV) | Check atom permutation                                          |
+    +----------------------+-----------------------------------------------------------------+
+    | NEB doesn't converge | Increase images, reduce max\_move                               |
+    +----------------------+-----------------------------------------------------------------+
 
 Next Steps
 ----------

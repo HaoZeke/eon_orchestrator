@@ -1,6 +1,8 @@
 [version]
 files = [
   "README.org",
-  { path = "docs/orgmode/index.org", text = ":Version: {version}" },
-  { path = "docs/source/index.rst", text = ":Version: {version}" },
 ]
+
+[antics]
+site_token = "b9539570adff456094ebdd152fb8faec"
+share_token = "589125bf-4c6e-4984-b770-675f0279a3ee"

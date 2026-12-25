@@ -1,6 +1,5 @@
 # Checks the commit messages since the last tag: cog check --from-latest-tag.
-# The version is in CITATION.cff, README.org and docs/orgmode/index.org, and
-# docs/orgmode/changelog.org is written by hand.
+# CHANGELOG.md is written by hand.
 from_latest_tag = true
 ignore_merge_commits = true
 ignore_fixup_commits = true
@@ -9,7 +8,7 @@ branch_whitelist = ["main"]
 tag_prefix = "v"
 
 pre_bump_hooks = [
-  "uv run -q https://raw.githubusercontent.com/stackhands/.github/3a6e71bfc27ba019d768fbd91511a2feb149cd07/tools/release/prepare.py {{version}}",
+  "uv run -q https://raw.githubusercontent.com/stackhands/.github/5f32bbaf32c05f02b53ee0672ddd13ac9c021e3d/tools/release/prepare.py {{version}}",
 ]
 
 [commit_types]

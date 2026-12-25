@@ -111,7 +111,7 @@ When adding a new workflow rule:
 
 ** Example Rule Structure
 
-#+begin_src snakemake
+#+begin_src python
 # -*- mode: snakemake; -*-
 """
 Rule description with purpose and methodology.
@@ -168,9 +168,7 @@ snakemake -n --configfile examples/hcn_isom/config.yaml
 pixi run -e docs docbld
 #+end_src
 
-This writes the pages of =docs/source/= from the files in =docs/orgmode/= and
-builds the site in =docs/build/=. Edit the files in =docs/orgmode/= and commit
-both.
+This writes the site into =docs/build/=. Edit the pages in =docs/orgmode/=.
 
 ** Documentation Standards
 
@@ -187,7 +185,7 @@ Please read and follow our [[file:code_of_conduct.org][Code of Conduct]].
 
 - Open an issue on [[https://github.com/HaoZeke/eon_orchestrator/issues][GitHub]]
 - Check [[file:../tutorials/index.org][Tutorials]] for usage guides
-- Review [[file:../reference/index.org][Reference]] for technical details
+- Review [[file:../reference/configuration.org][Reference]] for technical details
 
 * License
 

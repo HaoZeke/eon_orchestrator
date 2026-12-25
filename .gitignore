@@ -72,8 +72,7 @@ results/
 *.dot
 
 # Documentation build
-docs/source/_build/
-docs/source/autoapi/
+docs/build/
 
 # Testing
 .pytest_cache/
@@ -100,10 +99,6 @@ local_config.yaml
 # Archives
 *.tar.xz
 *.tar.gz
-
-# Claude Code
-.claude/
-CLAUDE.md
 
 # Pixi
 .pixi/

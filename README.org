@@ -170,7 +170,7 @@ This dry-run should show a DAG with 10 jobs:
 - [[file:docs/orgmode/quickstart.org][Quickstart Guide]] - Get started in 5 minutes
 - [[file:docs/orgmode/tutorials/hcn.org][Your First NEB Calculation]] - Step-by-step tutorial
 - [[file:docs/orgmode/devnotes.org][Developer Notes]] - Extend the workflow, or use it as a module of yours
-- [[file:docs/orgmode/][Full Documentation]] - Tutorials, reference, and developer notes
+- [[https://neb-orchestrator.rgoswami.me/][Full Documentation]] - Tutorials, reference, and developer notes
 - [[file:config/config.yaml][Configuration Example]] - All parameters with defaults
 
 * Workflow Structure

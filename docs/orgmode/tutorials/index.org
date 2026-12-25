@@ -85,4 +85,4 @@ then work through increasing complexity.
 
 - [[file:../parameter_guide.org][Parameter Guide]] - Choosing NEB parameters
 - [[file:../devnotes.org][Developer Notes]] - Extending the workflow
-- [[file:../reference/][Reference]] - API documentation
+- [[file:../reference/configuration.org][Configuration reference]] - Every parameter

@@ -2,8 +2,6 @@
 #+date: 2026-03-13
 #+options: toc:2 num:t
 
-* Configuration Reference
-
 Complete reference for =config/config.yaml= parameters.
 
 * System Definitions

@@ -3,15 +3,13 @@
 #+EMAIL: rgoswami@ieee.org
 #+OPTIONS: toc:nil num:nil
 
-* How to Cite NEB Orchestrator
-
 If you use NEB Orchestrator in your research, please cite the relevant papers based on methodology used.
 
-** Software Citation
+* Software Citation
 
 cite:[goswami2026neborchestrator]
 
-** NEB Methods
+* NEB Methods
 
 When using the enhanced CI-NEB workflow:
 
@@ -19,7 +17,7 @@ cite:[goswami2026neb]
 
 Enhanced Climbing Image NEB method with Hessian eigenmode alignment for improved saddle point convergence.
 
-** Visualization Methods
+* Visualization Methods
 
 When using 2D reaction valley projection for visualization:
 
@@ -30,7 +28,7 @@ permutation-corrected RMSD from reactant and product configurations, with a
 rotated coordinate frame decomposing into reaction progress (=s=) and orthogonal
 deviation (=d=).
 
-** Gaussian Process Methods
+* Gaussian Process Methods
 
 When using GP-accelerated saddle searches or surface fitting:
 
@@ -39,19 +37,19 @@ cite:[goswami2025gpr goswami2025pruning]
 - GPR-accelerated saddle point searches with efficient implementation
 - Adaptive pruning for increased robustness and reduced computational overhead
 
-** Statistical Analysis
+* Statistical Analysis
 
 When using Bayesian hierarchical models for performance analysis:
 
 cite:[goswami2025bayesian]
 
-** Combined Citation
+* Combined Citation
 
 For papers using the complete workflow with all features:
 
 cite:[goswami2026neborchestrator goswami2026neb goswami2026valley goswami2025gpr goswami2025pruning goswami2025bayesian]
 
-** Acknowledgments
+* Acknowledgments
 
 #+begin_src text
 NEB calculations were performed using the NEB Orchestrator workflow 
@@ -61,29 +59,29 @@ visualization used the 2D reaction valley projection method [cite:@goswami2026va
 Gaussian process acceleration followed [cite:@goswami2025gpr @goswami2025pruning].
 #+end_src
 
-** Related Software
+* Related Software
 
-*** eOn
+** eOn
 
 cite:[peterson2016]
 
-*** PET-MAD
+** PET-MAD
 
 cite:[peterson2023petmad]
 
-*** rgpycrumbs
+** rgpycrumbs
 
 cite:[goswami2024rgpycrumbs]
 
-*** chemparseplot
+** chemparseplot
 
 cite:[goswami2024chemparseplot]
 
-*** metatensor/metatomic
+** metatensor/metatomic
 
 cite:[bigiMetatensorMetatomicFoundational2026]
 
-** See Also
+* See Also
 
 - [[file:index.org][Main Documentation]]
 - [[file:tutorials/index.org][Tutorials]]

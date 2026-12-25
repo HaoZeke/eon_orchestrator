@@ -202,4 +202,4 @@ snakemake --configfile formaldehyde/config.yaml -c4
 
 - [[file:../parameter_guide.org][Parameter Guide]] - Fine-tune parameters
 - [[file:../devnotes.org][Developer Notes]] - Advanced usage
-- [[file:../reference/][Reference]] - Full parameter documentation
+- [[file:../reference/configuration.org][Configuration reference]] - Every parameter

@@ -1,0 +1,6 @@
+[version]
+files = [
+  "README.org",
+  { path = "docs/orgmode/index.org", text = ":Version: {version}" },
+  { path = "docs/source/index.rst", text = ":Version: {version}" },
+]

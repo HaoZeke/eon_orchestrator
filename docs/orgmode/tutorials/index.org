@@ -1,4 +1,5 @@
 #+TITLE: Tutorials
+#+author: Rohit Goswami
 #+OPTIONS: toc:nil num:nil ^:nil
 
 Step-by-step guides for running NEB calculations.

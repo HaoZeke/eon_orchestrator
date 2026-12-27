@@ -48,6 +48,20 @@ pixi run -e eon hcn
 - 1D energy profiles and 2D RMSD landscape visualization
 - Tested on six example systems (3 to 22 atoms)
 
+* Reading the 2D plot
+
+Two images can lie at the same distance along the horizontal axis
+and have different energies. The coordinates come from the RMSDs
+to the two end structures. Progress depends on their difference.
+Orthogonal deviation measures the excess of their sum over the
+end-to-end RMSD, divided by the square root of two.
+
+[[https://rgoswami.me/posts/neb-rmsd-projection/][Part I derives both coordinates]] for a cycloaddition and compares
+the projected separation with a direct fit to a saddle point.
+[[https://rgoswami.me/posts/neb-rmsd-paths/][Part II follows the images of a Grignard addition]] and shows why the
+image with the greatest deviation and the one with the highest
+energy can differ.
+
 * System Applicability
 
 Optimized for gas-phase molecular systems (5-50 atoms):

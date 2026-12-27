@@ -1,0 +1,16 @@
+# NEB Orchestrator
+
+> Set up an eOn nudged elastic band calculation with Snakemake, starting with example reactions and the parameters for each run.
+
+## Running a path
+
+- [Quick start](https://neb-orchestrator.rgoswami.me/quickstart.html)
+- [HCN isomerization](https://neb-orchestrator.rgoswami.me/tutorials/hcn.html)
+- [SN2 substitution](https://neb-orchestrator.rgoswami.me/tutorials/sn2.html)
+- [Diels-Alder reaction](https://neb-orchestrator.rgoswami.me/tutorials/diels_alder.html)
+
+## Reference
+
+- [Changing the parameters](https://neb-orchestrator.rgoswami.me/parameter_guide.html)
+- [Configuration](https://neb-orchestrator.rgoswami.me/reference/configuration.html)
+- [Citing the workflow](https://neb-orchestrator.rgoswami.me/citation.html)

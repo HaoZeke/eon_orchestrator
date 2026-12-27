@@ -2,6 +2,7 @@
 Tutorials
 =========
 
+    :Author: Rohit Goswami
 
 Step-by-step guides for running NEB calculations.
 

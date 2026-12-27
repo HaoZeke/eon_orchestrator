@@ -50,6 +50,21 @@ Features
 
 - Tested on six example systems (3 to 22 atoms)
 
+Reading the 2D plot
+-------------------
+
+Two images can lie at the same distance along the horizontal axis
+and have different energies. The coordinates come from the RMSDs
+to the two end structures. Progress depends on their difference.
+Orthogonal deviation measures the excess of their sum over the
+end-to-end RMSD, divided by the square root of two.
+
+`Part I derives both coordinates <https://rgoswami.me/posts/neb-rmsd-projection/>`_ for a cycloaddition and compares
+the projected separation with a direct fit to a saddle point.
+`Part II follows the images of a Grignard addition <https://rgoswami.me/posts/neb-rmsd-paths/>`_ and shows why the
+image with the greatest deviation and the one with the highest
+energy can differ.
+
 System Applicability
 --------------------
 

@@ -20,9 +20,29 @@
 </style>
     <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://neb-orchestrator.rgoswami.me/"/>
-  <meta property="og:title" content="NEB Orchestrator"/>
-    <meta name="twitter:card" content="summary"/>
-  <!-- Manual favicon handling with favicon.io -->
+  <meta property="og:title" content="NEB Orchestrator"/><meta property="og:image" content="https://neb-orchestrator.rgoswami.me/_static/preview.png"/>
+    <meta name="description" content="Set up an eOn nudged elastic band calculation with Snakemake, starting with example reactions and the parameters for each run."/>
+    <meta property="og:description" content="Set up an eOn nudged elastic band calculation with Snakemake, starting with example reactions and the parameters for each run."/><meta name="twitter:card" content="summary_large_image"/>
+  
+<meta name="twitter:image" content="https://neb-orchestrator.rgoswami.me/_static/preview.png">
+
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NEB Orchestrator documentation">
+<meta name="twitter:image:alt" content="NEB Orchestrator documentation">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "NEB Orchestrator",
+  "description": "Set up an eOn nudged elastic band calculation with Snakemake, starting with example reactions and the parameters for each run.",
+  "url": "https://neb-orchestrator.rgoswami.me/",
+  "image": "https://neb-orchestrator.rgoswami.me/_static/preview.png",
+  "codeRepository": "https://github.com/HaoZeke/eon_orchestrator"
+}
+</script>
+
+<!-- Manual favicon handling with favicon.io -->
 <!-- since sphinx-favicon doesn't work with shibuya -->
 <link rel="icon" type="image/png" sizes="16x16" href="_static/favicons/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="_static/favicons/favicon-32x32.png">
@@ -146,6 +166,7 @@ data-aria-dark="Switch to auto color mode">
     <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
 <li><a class="reference internal" href="#quick-start">Quick Start</a></li>
 <li><a class="reference internal" href="#features">Features</a></li>
+<li><a class="reference internal" href="#reading-the-2d-plot">Reading the 2D plot</a></li>
 <li><a class="reference internal" href="#system-applicability">System Applicability</a><ul>
 </ul>
 </li>
@@ -279,6 +300,19 @@ metatomic model, GFN-xTB or Lennard-Jones</p></li>
 <li><p>1D energy profiles and 2D RMSD landscape visualization</p></li>
 <li><p>Tested on six example systems (3 to 22 atoms)</p></li>
 </ul>
+</section>
+<section id="reading-the-2d-plot">
+<h2>Reading the 2D plot<a class="headerlink" href="#reading-the-2d-plot" title="Link to this heading">¶</a></h2>
+<p>Two images can lie at the same distance along the horizontal axis
+and have different energies. The coordinates come from the RMSDs
+to the two end structures. Progress depends on their difference.
+Orthogonal deviation measures the excess of their sum over the
+end-to-end RMSD, divided by the square root of two.</p>
+<p><a class="reference external" href="https://rgoswami.me/posts/neb-rmsd-projection/">Part I derives both coordinates</a> for a cycloaddition and compares
+the projected separation with a direct fit to a saddle point.
+<a class="reference external" href="https://rgoswami.me/posts/neb-rmsd-paths/">Part II follows the images of a Grignard addition</a> and shows why the
+image with the greatest deviation and the one with the highest
+energy can differ.</p>
 </section>
 <section id="system-applicability">
 <h2>System Applicability<a class="headerlink" href="#system-applicability" title="Link to this heading">¶</a></h2>

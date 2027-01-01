@@ -40,6 +40,7 @@ jobs:
         with:
           name: documentation
           path: docs/build
+          include-hidden-files: true
 
   # Only the push of a release to main changes the site.
   deploy:

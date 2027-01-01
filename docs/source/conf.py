@@ -18,7 +18,7 @@ extensions = [
 ]
 
 templates_path = ["_templates"]
-exclude_patterns = []
+exclude_patterns = [".well-known"]
 
 intersphinx_mapping = {
     "python": ("https://docs.python.org/3", None),
@@ -121,5 +121,20 @@ def _manual_preview(app, pagename, templatename, context, doctree):
     context["meta"] = meta
 
 
+def _publish_well_known(app, exception):
+    """Copy .well-known discovery assets and .nojekyll into the HTML output."""
+    if exception is not None or app.builder.name not in ("html", "dirhtml"):
+        return
+    import shutil
+    from pathlib import Path as _Path
+
+    src_dir = _Path(app.confdir) / ".well-known"
+    out_dir = _Path(app.outdir)
+    if src_dir.is_dir():
+        shutil.copytree(src_dir, out_dir / ".well-known", dirs_exist_ok=True)
+    (out_dir / ".nojekyll").touch()
+
+
 def setup(app):
     app.connect("html-page-context", _manual_preview, priority=620)
+    app.connect("build-finished", _publish_well_known)

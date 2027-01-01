@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "neb-orchestrator",
+      "type": "skill-md",
+      "description": "Snakemake workflow documentation for setting up and running eOn nudged elastic band calculations.",
+      "url": "https://neb-orchestrator.rgoswami.me/.well-known/agent-skills/neb-orchestrator/SKILL.md",
+      "digest": "sha256:2305d0a607c68733a64983354585280b6f88ea2ffee76c08a7abbf4e7aaeb585"
+    }
+  ]
+}
